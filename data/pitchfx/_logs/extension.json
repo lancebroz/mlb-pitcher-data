@@ -1,0 +1,134 @@
+{
+ "train_pitcher_seasons": 1055,
+ "measured_sd_ft": 0.419,
+ "cv_pitcher_held_out": {
+  "n": 1055,
+  "r": 0.643,
+  "rmse_ft": 0.322,
+  "mae_ft": 0.255,
+  "bias_ft": -0.006,
+  "within_0.25ft": 0.581,
+  "within_0.5ft": 0.881
+ },
+ "baseline_league_average": {
+  "n": 1055,
+  "r": 0.096,
+  "rmse_ft": 0.419,
+  "mae_ft": 0.332,
+  "bias_ft": 0.0,
+  "within_0.25ft": 0.456,
+  "within_0.5ft": 0.765
+ },
+ "calc_vs_later_measured_by_season": {
+  "2008": {
+   "n": 136,
+   "r": 0.556,
+   "rmse_ft": 0.358,
+   "mae_ft": 0.287,
+   "bias_ft": 0.029,
+   "within_0.25ft": 0.493,
+   "within_0.5ft": 0.853
+  },
+  "2009": {
+   "n": 177,
+   "r": 0.533,
+   "rmse_ft": 0.361,
+   "mae_ft": 0.286,
+   "bias_ft": 0.084,
+   "within_0.25ft": 0.508,
+   "within_0.5ft": 0.853
+  },
+  "2010": {
+   "n": 209,
+   "r": 0.602,
+   "rmse_ft": 0.367,
+   "mae_ft": 0.29,
+   "bias_ft": 0.132,
+   "within_0.25ft": 0.507,
+   "within_0.5ft": 0.837
+  },
+  "2011": {
+   "n": 252,
+   "r": 0.645,
+   "rmse_ft": 0.357,
+   "mae_ft": 0.278,
+   "bias_ft": 0.063,
+   "within_0.25ft": 0.556,
+   "within_0.5ft": 0.849
+  },
+  "2012": {
+   "n": 312,
+   "r": 0.705,
+   "rmse_ft": 0.331,
+   "mae_ft": 0.267,
+   "bias_ft": 0.071,
+   "within_0.25ft": 0.561,
+   "within_0.5ft": 0.862
+  },
+  "2013": {
+   "n": 376,
+   "r": 0.71,
+   "rmse_ft": 0.32,
+   "mae_ft": 0.246,
+   "bias_ft": 0.034,
+   "within_0.25ft": 0.574,
+   "within_0.5ft": 0.896
+  },
+  "2014": {
+   "n": 427,
+   "r": 0.762,
+   "rmse_ft": 0.295,
+   "mae_ft": 0.228,
+   "bias_ft": 0.015,
+   "within_0.25ft": 0.658,
+   "within_0.5ft": 0.918
+  }
+ },
+ "calc_mean_by_season": {
+  "2008": 5.976,
+  "2009": 6.022,
+  "2010": 6.085,
+  "2011": 6.062,
+  "2012": 6.055,
+  "2013": 6.066,
+  "2014": 6.028,
+  "2015": 6.036,
+  "2016": 6.04
+ },
+ "small_samples_100_to_299_pitches": {
+  "n": 235,
+  "r": 0.614,
+  "rmse_ft": 0.338,
+  "mae_ft": 0.263,
+  "bias_ft": -0.027,
+  "within_0.25ft": 0.557,
+  "within_0.5ft": 0.847
+ },
+ "rows": 6121,
+ "basis_counts": {
+  "2008_calculated": 595,
+  "2008_carryback": 2,
+  "2008_none": 54,
+  "2009_calculated": 607,
+  "2009_carryback": 6,
+  "2009_none": 51,
+  "2010_calculated": 567,
+  "2010_carryback": 9,
+  "2010_none": 59,
+  "2011_calculated": 605,
+  "2011_carryback": 14,
+  "2011_none": 43,
+  "2012_calculated": 596,
+  "2012_carryback": 16,
+  "2012_none": 50,
+  "2013_calculated": 604,
+  "2013_carryback": 14,
+  "2013_none": 61,
+  "2014_calculated": 599,
+  "2014_carryback": 24,
+  "2014_none": 68,
+  "2015_measured": 736,
+  "2016_calculated": 1,
+  "2016_measured": 740
+ }
+}
