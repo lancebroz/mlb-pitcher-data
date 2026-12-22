@@ -1,0 +1,78 @@
+name: Fetch Savant Reference Season
+
+on:
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "Season to pull from Baseball Savant (2008-2022)"
+        required: true
+        type: string
+      start:
+        description: "Optional start date YYYY-MM-DD"
+        required: false
+        type: string
+        default: ""
+      end:
+        description: "Optional end date YYYY-MM-DD"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout (scripts and pitchfx folder only)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            data/pitchfx/savant_ref
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests pandas pyarrow
+
+      - name: Pull season
+        env:
+          SEASON: ${{ inputs.season }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: |
+          case "$SEASON" in
+            20[0-2][0-9]) ;;
+            *) echo "bad season"; exit 1 ;;
+          esac
+          ARGS="--season $SEASON"
+          if [ -n "$START" ]; then ARGS="$ARGS --start $START"; fi
+          if [ -n "$END" ]; then ARGS="$ARGS --end $END"; fi
+          python src/fetch_savant_ref.py $ARGS
+
+      - name: Commit and push
+        env:
+          SEASON: ${{ inputs.season }}
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add --sparse "data/pitchfx/savant_ref/${SEASON}.parquet" "data/pitchfx/savant_ref/_logs/${SEASON}.json"
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "Savant reference values for ${SEASON}"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep $((RANDOM % 20 + 5))
+          done
+          echo "push failed after retries"
+          exit 1
