@@ -1,0 +1,27 @@
+{
+ "season": 2008,
+ "window": [
+  "2008-03-20",
+  "2008-11-10"
+ ],
+ "days_failed": [],
+ "pitches": 723761,
+ "games": 2460,
+ "file_mb": 2.9,
+ "by_game_type": {
+  "R": 714139,
+  "D": 4511,
+  "L": 3687,
+  "W": 1424
+ },
+ "share_filled": {
+  "game_pk": 1.0,
+  "at_bat_number": 1.0,
+  "pitch_number": 1.0,
+  "release_speed": 0.9657,
+  "pfx_x": 0.9656,
+  "pfx_z": 0.9656,
+  "release_extension": 0.0,
+  "release_spin_rate": 0.0
+ }
+}
