@@ -8,6 +8,7 @@ and postseason (`game_type`: R, F, D, L, W).
 | `{season}.parquet` | Stats API live feed (same as `data/raw/`) | `src/backfill_pitchfx.py` |
 | `savant/{season}.parquet` | Baseball Savant Statcast search | `src/fetch_savant_ref.py` |
 | `extension.csv` | measured where it exists, model otherwise, see below | `src/pitchfx_extension.py` |
+| `park_adjust.csv` | per-game camera offset and per-park-season scale, see below | `src/pitchfx_park.py` |
 | (helpers) | movement formula, season loader | `src/pitchfx_tools.py` |
 | `_logs/` | run summaries: games, pitch counts, share of each column filled | |
 
@@ -31,11 +32,8 @@ at-bat numbering).
   y = 54.5 ft to the front of the plate, with gravity removed and drag removed along the
   velocity direction at 54.5 ft. It matches Savant's vertical movement within 0.12 in
   (the rounding step) on 97% of pitches and within 0.25 in on 99.4-99.7%.
-- Park calibration is the real limit on per-pitch accuracy. Holding pitcher and pitch
-  type fixed, vertical movement shifts from park to park by 1.1-1.5 in (one standard
-  deviation) within a season, with extremes near -6 in (Safeco Field 2014) and +4 in
-  (Dodger Stadium 2009). Coors Field's -3 to -4 in is real (altitude); most of the rest
-  is camera calibration. Nothing in these files corrects for it.
+- Park and camera effects are large (see "Park adjustment" below). `pfx_x_adj` and
+  `pfx_z_adj` from `load_season()` remove them; `pfx_x`, `pfx_z` stay as published.
 - `pfx_x_orig_in`, `pfx_z_orig_in`: PITCHf/x's own movement in inches, measured over
   the last 40 ft only. Not comparable to modern movement.
 - `spin_rate`, `spin_direction`: inferred from movement, not measured. Measured spin
@@ -45,6 +43,32 @@ at-bat numbering).
 - Pitches the cameras missed are kept, with an empty `pitch_type` and no tracking
   values (3.4% in 2008, 1.2% in 2009, under 1% after).
 - `pitcher_height_in` comes from the feed's player record.
+
+## Park adjustment
+
+PITCHf/x movement depends on where the pitch was thrown, for two separate reasons:
+
+- **Scale (air).** Coors Field reads 19-21% low on every pitch type, every season, on
+  both vertical and horizontal movement. No other park's scale is far from zero.
+- **Offset (cameras).** A park's cameras add or subtract the same number of inches on
+  every pitch type, and the number drifts from game to game. Safeco Field ran 3-6 in
+  low on vertical movement from 2011 to 2016.
+
+`park_adjust.csv` has one row per game: `scale_z`, `offset_z_in`, `scale_x`,
+`offset_x_in`. Each pitcher's own pitch types are the yardstick (what his pitch does
+across all parks), scale is fitted per park-season, and offset per game from every
+pitcher in that game.
+
+    adjusted = (published - offset) / scale        # inches; load_season() does this
+
+Adjusted movement is the neutral-park equivalent, so it also removes the real altitude
+effect at Coors. It will not match Savant's published numbers.
+
+Hold-out test (effects estimated from half the pitchers, scored on the other half's
+four-seamers), by season: a pitcher's start-to-start spread in vertical movement falls
+from 1.6-2.5 in to 1.0-1.6 in, and his home/away gap from 1.1-1.7 in to 0.5-0.8 in.
+Season averages for four-seam vertical movement change by more than 1 in for 19% of
+pitcher-seasons. Details in `_logs/park_adjust.json`.
 
 ## extension.csv
 

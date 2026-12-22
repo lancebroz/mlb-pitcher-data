@@ -3,7 +3,8 @@
 Helpers for the PITCHf/x-era data in data/pitchfx/.
 
 savant_movement()   Savant's pfx_x / pfx_z, recomputed from the trajectory fit
-load_season()       one season with Savant-convention columns filled in
+load_season()       one season with Savant-convention columns filled in, plus
+                    park-adjusted movement
 
 Savant's movement for these seasons is the spin-induced (Magnus) deflection between
 y = 54.5 ft and the front of the plate: take the fitted acceleration, remove gravity,
@@ -61,6 +62,7 @@ def load_season(season, root=ROOT):
     release_pos_x/_z         trajectory fit at 54.5 ft (what Savant shows for these seasons)
     extension                Savant's measured extension (2015-16), else empty
     spin_rate_measured       Savant's measured spin (2015-16), else empty
+    pfx_x_adj, pfx_z_adj     movement adjusted to a league-average park (see add_park_adjusted)
 
     The season file's own formula columns are kept as pfx_x_simple / pfx_z_simple.
     """
@@ -80,4 +82,23 @@ def load_season(season, root=ROOT):
     df["release_speed"] = df.sv_release_speed.where(df.sv_release_speed.notna(), df.release_speed)
     df["release_pos_x"], df["release_pos_z"] = rx.astype("float32"), rz.astype("float32")
     df["extension"] = df.sv_extension.where(df.sv_extension.notna(), df.extension)
-    return df.drop(columns=["sv_pfx_x", "sv_pfx_z", "sv_release_speed", "sv_extension"])
+    df = df.drop(columns=["sv_pfx_x", "sv_pfx_z", "sv_release_speed", "sv_extension"])
+    return add_park_adjusted(df, root)
+
+
+def add_park_adjusted(df, root=ROOT):
+    """Add pfx_x_adj / pfx_z_adj (ft): movement as it would read in a league-average park.
+
+    Uses data/pitchfx/park_adjust.csv (built by src/pitchfx_park.py): a per-game camera
+    offset and a per-park-season scale. Pitches from games with no entry are left as is.
+    """
+    path = Path(root) / "park_adjust.csv"
+    if not path.exists():
+        return df
+    adj = pd.read_csv(path, usecols=["game_pk", "scale_z", "offset_z_in", "scale_x", "offset_x_in"])
+    df = df.merge(adj, on="game_pk", how="left")
+    sz, sx = df.scale_z.fillna(1.0), df.scale_x.fillna(1.0)
+    oz, ox = df.offset_z_in.fillna(0.0) / 12.0, df.offset_x_in.fillna(0.0) / 12.0
+    df["pfx_z_adj"] = ((df.pfx_z - oz) / sz).astype("float32")
+    df["pfx_x_adj"] = ((df.pfx_x - ox) / sx).astype("float32")
+    return df.drop(columns=["scale_z", "offset_z_in", "scale_x", "offset_x_in"])
