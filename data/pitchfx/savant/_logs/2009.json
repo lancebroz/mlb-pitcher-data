@@ -1,0 +1,27 @@
+{
+ "season": 2009,
+ "window": [
+  "2009-03-20",
+  "2009-11-10"
+ ],
+ "days_failed": [],
+ "pitches": 726152,
+ "games": 2460,
+ "file_mb": 2.8,
+ "by_game_type": {
+  "R": 717058,
+  "D": 3853,
+  "L": 3471,
+  "W": 1770
+ },
+ "share_filled": {
+  "game_pk": 1.0,
+  "at_bat_number": 1.0,
+  "pitch_number": 1.0,
+  "release_speed": 0.9878,
+  "pfx_x": 0.9878,
+  "pfx_z": 0.9878,
+  "release_extension": 0.0,
+  "release_spin_rate": 0.0
+ }
+}
