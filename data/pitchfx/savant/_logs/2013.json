@@ -1,0 +1,28 @@
+{
+ "season": 2013,
+ "window": [
+  "2013-03-20",
+  "2013-11-10"
+ ],
+ "days_failed": [],
+ "pitches": 720711,
+ "games": 2469,
+ "file_mb": 2.8,
+ "by_game_type": {
+  "R": 709917,
+  "D": 5130,
+  "L": 3437,
+  "W": 1672,
+  "F": 555
+ },
+ "share_filled": {
+  "game_pk": 1.0,
+  "at_bat_number": 1.0,
+  "pitch_number": 1.0,
+  "release_speed": 0.9985,
+  "pfx_x": 0.9985,
+  "pfx_z": 0.9985,
+  "release_extension": 0.0,
+  "release_spin_rate": 0.0
+ }
+}
