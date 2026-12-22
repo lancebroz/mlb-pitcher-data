@@ -1,0 +1,27 @@
+{
+ "season": 2011,
+ "window": [
+  "2011-03-20",
+  "2011-11-10"
+ ],
+ "days_failed": [],
+ "pitches": 718982,
+ "games": 2467,
+ "file_mb": 2.9,
+ "by_game_type": {
+  "R": 707843,
+  "D": 5390,
+  "L": 3616,
+  "W": 2133
+ },
+ "share_filled": {
+  "game_pk": 1.0,
+  "at_bat_number": 1.0,
+  "pitch_number": 1.0,
+  "release_speed": 0.9967,
+  "pfx_x": 0.9967,
+  "pfx_z": 0.9967,
+  "release_extension": 0.0,
+  "release_spin_rate": 0.0
+ }
+}
