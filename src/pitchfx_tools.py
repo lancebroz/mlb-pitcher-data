@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""
+Helpers for the PITCHf/x-era data in data/pitchfx/.
+
+savant_movement()   Savant's pfx_x / pfx_z, recomputed from the trajectory fit
+load_season()       one season with Savant-convention columns filled in
+
+Savant's movement for these seasons is the spin-induced (Magnus) deflection between
+y = 54.5 ft and the front of the plate: take the fitted acceleration, remove gravity,
+remove drag along the velocity direction at 54.5 ft, and apply 0.5 * a * t^2 over that
+flight. Checked pitch by pitch against Savant for 2008, 2010, 2013, 2015 and 2016:
+vertical movement within 0.12 in (Savant's rounding step) on 97% of pitches and
+within 0.25 in on 99.4-99.7%. With the measured release distance in place of 54.5 ft,
+the same formula lands within 0.3 in (one standard deviation) of the 2026 feed's
+induced break.
+"""
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+G = 32.174
+SAVANT_RELEASE_Y = 54.5
+PLATE_Y = 17.0 / 12.0
+ROOT = Path("data/pitchfx")
+
+
+def _t_at(y, y0, vy0, ay):
+    return (-vy0 - np.sqrt(vy0 * vy0 - 2.0 * ay * (y0 - y))) / ay
+
+
+def savant_movement(y0, vx0, vy0, vz0, ax, ay, az, release_y=SAVANT_RELEASE_Y, plate_y=PLATE_Y):
+    """(pfx_x, pfx_z) in feet, catcher's view, on Savant's convention.
+
+    Inputs are the nine-parameter fit as the feed gives it (position and velocity at
+    y0, normally 50 ft). release_y may be a scalar or an array of per-pitch distances.
+    """
+    y0, vx0, vy0, vz0, ax, ay, az = (np.asarray(v, dtype=float) for v in (y0, vx0, vy0, vz0, ax, ay, az))
+    t_rel = _t_at(release_y, y0, vy0, ay)
+    T = _t_at(plate_y, y0, vy0, ay) - t_rel
+    vx, vy, vz = vx0 + ax * t_rel, vy0 + ay * t_rel, vz0 + az * t_rel
+    v = np.sqrt(vx * vx + vy * vy + vz * vz)
+    drag = -(ax * vx + ay * vy + az * vz) / v
+    return 0.5 * (ax + drag * vx / v) * T * T, 0.5 * (az + G + drag * vz / v) * T * T
+
+
+def release_at(y, y0, x0, z0, vx0, vy0, vz0, ax, ay, az):
+    """(x, z, speed_mph) of the fitted trajectory at distance y from the plate."""
+    y0, x0, z0, vx0, vy0, vz0, ax, ay, az = (np.asarray(v, dtype=float) for v in (y0, x0, z0, vx0, vy0, vz0, ax, ay, az))
+    t = _t_at(y, y0, vy0, ay)
+    speed = np.sqrt((vx0 + ax * t) ** 2 + (vy0 + ay * t) ** 2 + (vz0 + az * t) ** 2) * 0.681818
+    return x0 + vx0 * t + 0.5 * ax * t * t, z0 + vz0 * t + 0.5 * az * t * t, speed
+
+
+def load_season(season, root=ROOT):
+    """Season file joined to its Savant companion, with these columns on Savant's convention:
+
+    pfx_x, pfx_z             Savant's published value; the formula above where Savant has none
+    release_speed            Savant's published value; the season file's where Savant has none
+    release_pos_x/_z         trajectory fit at 54.5 ft (what Savant shows for these seasons)
+    extension                Savant's measured extension (2015-16), else empty
+    spin_rate_measured       Savant's measured spin (2015-16), else empty
+
+    The season file's own formula columns are kept as pfx_x_simple / pfx_z_simple.
+    """
+    root = Path(root)
+    df = pd.read_parquet(root / f"{season}.parquet")
+    sv = pd.read_parquet(root / "savant" / f"{season}.parquet").rename(columns={
+        "pfx_x": "sv_pfx_x", "pfx_z": "sv_pfx_z", "release_speed": "sv_release_speed",
+        "release_extension": "sv_extension", "release_spin_rate": "spin_rate_measured"})
+    df = df.merge(sv, on=["game_pk", "at_bat_number", "pitch_number"], how="left")
+    fit = [df[c].values for c in ("release_y", "vx0", "vy0", "vz0", "ax", "ay", "az")]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        fx, fz = savant_movement(*fit)
+        rx, rz, _ = release_at(SAVANT_RELEASE_Y, df.release_y.values, df.release_x.values, df.release_z.values, *fit[1:])
+    df = df.rename(columns={"pfx_x": "pfx_x_simple", "pfx_z": "pfx_z_simple"})
+    df["pfx_x"] = df.sv_pfx_x.where(df.sv_pfx_x.notna(), fx).astype("float32")
+    df["pfx_z"] = df.sv_pfx_z.where(df.sv_pfx_z.notna(), fz).astype("float32")
+    df["release_speed"] = df.sv_release_speed.where(df.sv_release_speed.notna(), df.release_speed)
+    df["release_pos_x"], df["release_pos_z"] = rx.astype("float32"), rz.astype("float32")
+    df["extension"] = df.sv_extension.where(df.sv_extension.notna(), df.extension)
+    return df.drop(columns=["sv_pfx_x", "sv_pfx_z", "sv_release_speed", "sv_extension"])

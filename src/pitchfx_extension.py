@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Estimate one extension number per pitcher-season for the PITCHf/x era (2008-2014).
+One extension number per pitcher-season for the PITCHf/x era (2008-2016).
 
 PITCHf/x never measured release distance. This trains a model on 2015-16, where the
 same PITCHf/x trajectory fits exist alongside Savant's measured (TrackMan) extension,
@@ -10,6 +10,9 @@ Inputs per pitcher-season, all from the trajectory fit plus height:
   * where his pitches' back-projected paths bunch most tightly (several variants:
     all pitches, within game, within pitch type, within game and pitch type,
     horizontal only, vertical only), and how tight that bunch is
+  * the same idea scored by the area of the release-point ellipse, with stray
+    pitches trimmed and with home games only (after Matthew Mata's Hardball Times
+    method)
   * the within-game-and-pitch-type variances and covariance of position at 50 ft
     and trajectory slope
   * mean release position and release angles at 55 ft, velocity, their spreads,
@@ -22,9 +25,15 @@ Writes:
     data/pitchfx/extension.csv
     data/pitchfx/_logs/extension.json
 
-`extension` in the output is the headline number: measured for 2015-16, calculated
-for 2008-2014. `ext_carryback` (his 2015 or 2016 measured value) is kept alongside for
-reference only; the calculated value wins when the two differ.
+`extension` in the output is the headline number, and `basis` says where it came from:
+
+    measured       his measured average for that season (2015-16)
+    later_season   2008-14, his measured average from 2015 (else 2016); the season
+                   used is in `basis_season`, so displays can note the later date
+    calculated     2008-14, no measured season exists, so the model's estimate
+    none           fewer than 100 tracked pitches and no measured season
+
+`ext_calc` is kept for every pitcher-season, whatever the headline uses.
 
 Usage (from repo root):
     python src/pitchfx_extension.py
@@ -46,7 +55,7 @@ MIN_CALC = 100      # pitches for a calculated value to be written at all
 DROP_TYPES = {"", "PO", "IN", "EP", "FA", "UN", "AB"}
 FB = {"FF", "SI", "FC"}
 COLS = ["season", "game_pk", "at_bat_number", "pitch_number", "pitcher_id", "pitcher_name", "pitcher_hand",
-        "pitcher_height_in", "pitch_type", "release_x", "release_y", "release_z",
+        "pitcher_height_in", "pitch_type", "top_bottom", "release_x", "release_y", "release_z",
         "vx0", "vy0", "vz0", "ax", "ay", "az"]
 
 GEOM = ["x55s", "z55", "vra", "hras", "v55"]
@@ -54,7 +63,8 @@ SPREAD = ["x55_sd", "z55_sd", "vra_sd", "hra_sd", "fb_share"]
 CLUS = ["v_x50", "v_thx", "c_xth", "piv_x", "v_z50", "v_thz", "c_zth", "piv_z",
         "yc_all", "yc_game", "yc_type", "yc_gametype", "yc_xgt", "yc_zgt",
         "min_gametype", "min_zgt", "min_xgt"]
-FEATURES = ["hft", "zrel", "xrel"] + GEOM + SPREAD + CLUS
+ELLIPSE = [f"m_{tag}_{nm}" for nm in ("all", "trim", "home", "hometrim") for tag in ("det", "tr", "z")]
+FEATURES = ["hft", "zrel", "xrel"] + GEOM + SPREAD + CLUS + ELLIPSE
 
 
 def load():
@@ -134,7 +144,42 @@ def features(df):
         res["c_" + nm + "th"] = wcov(pos, th, gtki, len(gtk))
         res["piv_" + nm] = 50 - res["c_" + nm + "th"] / res["v_th" + nm].replace(0, np.nan)
 
+    # Ellipse-area variants: within game and pitch type, optionally trimmed to the 95%
+    # ellipse of his release cloud at 55 ft, optionally home games only.
+    def demean(v, m):
+        sm = np.bincount(gtki[m], v[m], minlength=len(gtk))
+        c = np.bincount(gtki[m], minlength=len(gtk))
+        return v - (sm / np.maximum(c, 1))[gtki]
+
+    allm = np.ones(n, bool)
     x55, z55, t55 = at(55.0)
+    rx, rz = demean(x55, allm), demean(z55, allm)
+    fc = np.maximum(cnt, 1).astype(float)
+    sxx, szz, sxz = (np.bincount(psi, a * b, minlength=P) / fc for a, b in ((rx, rx), (rz, rz), (rx, rz)))
+    det = np.maximum(sxx * szz - sxz ** 2, 1e-12)[psi]
+    keep = (szz[psi] * rx * rx - 2 * sxz[psi] * rx * rz + sxx[psi] * rz * rz) / det < 5.99
+    home = df.top_bottom.values == "Top"
+    masks = {"all": allm, "trim": keep, "home": home, "hometrim": home & keep}
+    Ye = np.arange(50, 62.01, 0.2)
+    V = {(nm, tag): np.zeros((len(Ye), P)) for nm in masks for tag in ("det", "tr", "z")}
+    for i, Y in enumerate(Ye):
+        x, z, _ = at(Y)
+        for nm, m in masks.items():
+            c = np.maximum(np.bincount(psi[m], minlength=P), 1).astype(float)
+            ex, ez = demean(x, m), demean(z, m)
+            a = np.bincount(psi[m], (ex * ex)[m], minlength=P) / c
+            b = np.bincount(psi[m], (ez * ez)[m], minlength=P) / c
+            ab = np.bincount(psi[m], (ex * ez)[m], minlength=P) / c
+            V[(nm, "det")][i], V[(nm, "tr")][i], V[(nm, "z")][i] = a * b - ab ** 2, a + b, b
+    for (nm, tag), v in V.items():
+        j = np.argmin(v, axis=0)
+        est = Ye[j].astype(float)
+        ok = (j > 0) & (j < len(Ye) - 1)
+        a, b, c = v[j[ok] - 1, cols[ok]], v[j[ok], cols[ok]], v[j[ok] + 1, cols[ok]]
+        den = a - 2 * b + c
+        est[ok] += np.where(den > 0, 0.5 * (a - c) / np.where(den > 0, den, 1), 0) * 0.2
+        res[f"m_{tag}_{nm}"] = est
+
     vxr, vyr, vzr = vx + ax * t55, vy + ay * t55, vz + az * t55
     sign = np.where(df.pitcher_hand.values == "L", -1.0, 1.0)
     d = pd.DataFrame({
@@ -193,6 +238,9 @@ def main():
     log["measured_sd_ft"] = round(float(y.std()), 3)
     log["cv_pitcher_held_out"] = score(cv, y)
     log["baseline_league_average"] = score(np.full(len(y), y.mean()) + 1e-9 * np.arange(len(y)), y)
+    far = np.abs(y - y.mean()) > 0.6
+    log["cv_pitchers_over_0.6ft_from_average"] = score(cv[far], y[far])
+    log["baseline_pitchers_over_0.6ft_from_average"] = {"n": int(far.sum()), "rmse_ft": round(float(np.sqrt(((y[far] - y.mean()) ** 2).mean())), 3)}
 
     model = make_model().fit(X, y)
     ok = r.pitches >= MIN_CALC
@@ -202,7 +250,7 @@ def main():
     held = dict(zip(train.ps, cv))
     r.loc[r.ps.isin(held), "ext_calc"] = r.loc[r.ps.isin(held), "ps"].map(held)
 
-    # Carry-back reference: nearest measured season (2015, else 2016).
+    # Later measured season for 2008-14 pitchers: 2015, else 2016.
     meas = r[r.ext_measured.notna() & (r.pitches >= MIN_CALC)].sort_values("season")
     first = meas.drop_duplicates("pitcher_id")[["pitcher_id", "season", "ext_measured"]]
     first.columns = ["pitcher_id", "carryback_from", "ext_carryback"]
@@ -223,19 +271,22 @@ def main():
     if len(small) >= 30:
         log["small_samples_100_to_299_pitches"] = score(small.ext_calc.values, small.ext_measured.values)
 
-    # Headline: measured where it exists, otherwise calculated; carry-back only if nothing was calculated.
-    r["extension"] = np.where(~pre & r.ext_measured.notna(), r.ext_measured, r.ext_calc)
-    r["basis"] = np.where(~pre & r.ext_measured.notna(), "measured", np.where(r.ext_calc.notna(), "calculated", ""))
-    fill = r.extension.isna() & r.ext_carryback.notna()
-    r.loc[fill, "extension"] = r.loc[fill, "ext_carryback"]
-    r.loc[fill, "basis"] = "carryback"
-    r.loc[r.extension.isna(), "basis"] = "none"
+    # Headline: a real measurement whenever one exists (same season, else his later
+    # season), and the calculated value only for pitchers who were never measured.
+    same = ~pre & r.ext_measured.notna()
+    later = pre & r.ext_carryback.notna()
+    r["extension"] = np.where(same, r.ext_measured, np.where(later, r.ext_carryback, r.ext_calc))
+    r["basis"] = np.where(same, "measured", np.where(later, "later_season",
+                          np.where(r.ext_calc.notna(), "calculated", "none")))
+    r["basis_season"] = np.where(same, r.season, np.where(later, r.carryback_from, np.nan))
 
     out = r[["season", "pitcher_id", "pitcher_name", "hand", "height_in", "pitches", "games",
-             "extension", "basis", "ext_calc", "ext_measured", "ext_carryback", "carryback_from"]].copy()
+             "extension", "basis", "basis_season", "ext_calc", "ext_measured", "ext_carryback",
+             "carryback_from"]].copy()
     for c in ("extension", "ext_calc", "ext_measured", "ext_carryback"):
         out[c] = out[c].round(2)
     out["carryback_from"] = out.carryback_from.astype("Int64")
+    out["basis_season"] = out.basis_season.astype("Int64")
     out["height_in"] = out.height_in.astype("Int64")
     out = out.sort_values(["season", "pitcher_name", "pitcher_id"])
     out.to_csv(ROOT / "extension.csv", index=False)
