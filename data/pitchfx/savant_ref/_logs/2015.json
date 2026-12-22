@@ -1,0 +1,43 @@
+{
+ "season": 2015,
+ "window": [
+  "2015-06-16",
+  "2015-06-18"
+ ],
+ "days_failed": [],
+ "pitches": 12442,
+ "games": 44,
+ "file_mb": 0.6,
+ "by_game_type": {
+  "R": 12442
+ },
+ "share_filled": {
+  "game_pk": 1.0,
+  "game_date": 1.0,
+  "game_type": 1.0,
+  "at_bat_number": 1.0,
+  "pitch_number": 1.0,
+  "pitcher": 1.0,
+  "player_name": 1.0,
+  "p_throws": 1.0,
+  "pitch_type": 0.9986,
+  "release_speed": 1.0,
+  "effective_speed": 0.9868,
+  "release_pos_x": 0.9987,
+  "release_pos_y": 0.9987,
+  "release_pos_z": 0.9987,
+  "release_extension": 0.9869,
+  "pfx_x": 0.9987,
+  "pfx_z": 0.9987,
+  "release_spin_rate": 0.9295,
+  "spin_axis": 0.0,
+  "plate_x": 0.9987,
+  "plate_z": 0.9987,
+  "vx0": 0.9987,
+  "vy0": 0.9987,
+  "vz0": 0.9987,
+  "ax": 0.9987,
+  "ay": 0.9987,
+  "az": 0.9987
+ }
+}
