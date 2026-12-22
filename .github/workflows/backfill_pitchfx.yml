@@ -1,0 +1,95 @@
+name: Backfill PITCHf/x-era Season
+
+on:
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "Season to backfill (2008-2016)"
+        required: true
+        type: string
+      start:
+        description: "Optional start date YYYY-MM-DD (default Mar 1)"
+        required: false
+        type: string
+        default: ""
+      end:
+        description: "Optional end date YYYY-MM-DD (default Nov 15)"
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        description: "Upload the output as an artifact instead of committing it"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout (scripts and pitchfx folder only)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            data/pitchfx
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests pyarrow
+
+      - name: Run backfill
+        env:
+          SEASON: ${{ inputs.season }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          case "$SEASON" in
+            2008|2009|2010|2011|2012|2013|2014|2015|2016) ;;
+            *) echo "season must be 2008-2016"; exit 1 ;;
+          esac
+          ARGS="--season $SEASON"
+          if [ -n "$START" ]; then ARGS="$ARGS --start $START"; fi
+          if [ -n "$END" ]; then ARGS="$ARGS --end $END"; fi
+          if [ "$DRY_RUN" = "true" ]; then ARGS="$ARGS --out-dir smoke_out"; fi
+          python src/backfill_pitchfx.py $ARGS
+
+      - name: Upload dry-run output
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pitchfx-smoke-${{ inputs.season }}
+          path: smoke_out
+          retention-days: 3
+
+      - name: Commit and push season file
+        if: ${{ !inputs.dry_run }}
+        env:
+          SEASON: ${{ inputs.season }}
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add --sparse "data/pitchfx/${SEASON}.parquet" "data/pitchfx/_logs/${SEASON}.json"
+          if git diff --cached --quiet; then
+            echo "No new data to commit"
+            exit 0
+          fi
+          git commit -m "Backfill ${SEASON} PITCHf/x-era pitch data"
+          # Several seasons may run at once; each touches only its own files.
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep $((RANDOM % 20 + 5))
+          done
+          echo "push failed after retries"
+          exit 1
