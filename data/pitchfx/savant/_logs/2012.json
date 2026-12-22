@@ -1,0 +1,28 @@
+{
+ "season": 2012,
+ "window": [
+  "2012-03-20",
+  "2012-11-10"
+ ],
+ "days_failed": [],
+ "pitches": 716247,
+ "games": 2467,
+ "file_mb": 2.8,
+ "by_game_type": {
+  "R": 705322,
+  "D": 5928,
+  "L": 3296,
+  "W": 1154,
+  "F": 547
+ },
+ "share_filled": {
+  "game_pk": 1.0,
+  "at_bat_number": 1.0,
+  "pitch_number": 1.0,
+  "release_speed": 0.9973,
+  "pfx_x": 0.9973,
+  "pfx_z": 0.9973,
+  "release_extension": 0.0,
+  "release_spin_rate": 0.0
+ }
+}
