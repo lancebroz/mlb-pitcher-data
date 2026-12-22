@@ -1,0 +1,46 @@
+{
+ "season": 2010,
+ "window": [
+  "2010-03-20",
+  "2010-11-10"
+ ],
+ "days_failed": [],
+ "pitches": 719579,
+ "games": 2462,
+ "file_mb": 20.2,
+ "by_game_type": {
+  "R": 710399,
+  "D": 4214,
+  "L": 3610,
+  "W": 1356
+ },
+ "share_filled": {
+  "game_pk": 1.0,
+  "game_date": 1.0,
+  "game_type": 1.0,
+  "at_bat_number": 1.0,
+  "pitch_number": 1.0,
+  "pitcher": 1.0,
+  "player_name": 1.0,
+  "p_throws": 1.0,
+  "pitch_type": 0.9938,
+  "release_speed": 0.9938,
+  "effective_speed": 0.0,
+  "release_pos_x": 0.9938,
+  "release_pos_y": 0.9938,
+  "release_pos_z": 0.9938,
+  "release_extension": 0.0,
+  "pfx_x": 0.9938,
+  "pfx_z": 0.9938,
+  "release_spin_rate": 0.0,
+  "spin_axis": 0.0,
+  "plate_x": 0.9938,
+  "plate_z": 0.9938,
+  "vx0": 0.9938,
+  "vy0": 0.9938,
+  "vz0": 0.9938,
+  "ax": 0.9938,
+  "ay": 0.9938,
+  "az": 0.9938
+ }
+}
