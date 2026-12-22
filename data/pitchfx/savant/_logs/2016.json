@@ -1,0 +1,28 @@
+{
+ "season": 2016,
+ "window": [
+  "2016-03-20",
+  "2016-11-10"
+ ],
+ "days_failed": [],
+ "pitches": 726023,
+ "games": 2463,
+ "file_mb": 4.4,
+ "by_game_type": {
+  "R": 715823,
+  "D": 4497,
+  "L": 2995,
+  "W": 2137,
+  "F": 571
+ },
+ "share_filled": {
+  "game_pk": 1.0,
+  "at_bat_number": 1.0,
+  "pitch_number": 1.0,
+  "release_speed": 0.9999,
+  "pfx_x": 0.9999,
+  "pfx_z": 0.9999,
+  "release_extension": 0.9851,
+  "release_spin_rate": 0.921
+ }
+}
