@@ -1,15 +1,19 @@
 {
  "season": 2015,
  "window": [
-  "2015-06-16",
-  "2015-06-18"
+  "2015-03-20",
+  "2015-11-10"
  ],
  "days_failed": [],
- "pitches": 12442,
- "games": 44,
- "file_mb": 0.6,
+ "pitches": 712844,
+ "games": 2465,
+ "file_mb": 22.4,
  "by_game_type": {
-  "R": 12442
+  "R": 702306,
+  "D": 5552,
+  "L": 2844,
+  "W": 1618,
+  "F": 524
  },
  "share_filled": {
   "game_pk": 1.0,
@@ -20,24 +24,24 @@
   "pitcher": 1.0,
   "player_name": 1.0,
   "p_throws": 1.0,
-  "pitch_type": 0.9986,
-  "release_speed": 1.0,
-  "effective_speed": 0.9868,
-  "release_pos_x": 0.9987,
-  "release_pos_y": 0.9987,
-  "release_pos_z": 0.9987,
-  "release_extension": 0.9869,
-  "pfx_x": 0.9987,
-  "pfx_z": 0.9987,
-  "release_spin_rate": 0.9295,
+  "pitch_type": 0.9991,
+  "release_speed": 0.9999,
+  "effective_speed": 0.9793,
+  "release_pos_x": 0.9991,
+  "release_pos_y": 0.9991,
+  "release_pos_z": 0.9991,
+  "release_extension": 0.9794,
+  "pfx_x": 0.9991,
+  "pfx_z": 0.9991,
+  "release_spin_rate": 0.9294,
   "spin_axis": 0.0,
-  "plate_x": 0.9987,
-  "plate_z": 0.9987,
-  "vx0": 0.9987,
-  "vy0": 0.9987,
-  "vz0": 0.9987,
-  "ax": 0.9987,
-  "ay": 0.9987,
-  "az": 0.9987
+  "plate_x": 0.9991,
+  "plate_z": 0.9991,
+  "vx0": 0.9991,
+  "vy0": 0.9991,
+  "vz0": 0.9991,
+  "ax": 0.9991,
+  "ay": 0.9991,
+  "az": 0.9991
  }
 }
