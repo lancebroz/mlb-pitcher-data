@@ -1,0 +1,28 @@
+{
+ "season": 2015,
+ "window": [
+  "2015-03-20",
+  "2015-11-10"
+ ],
+ "days_failed": [],
+ "pitches": 712844,
+ "games": 2465,
+ "file_mb": 4.3,
+ "by_game_type": {
+  "R": 702306,
+  "D": 5552,
+  "L": 2844,
+  "W": 1618,
+  "F": 524
+ },
+ "share_filled": {
+  "game_pk": 1.0,
+  "at_bat_number": 1.0,
+  "pitch_number": 1.0,
+  "release_speed": 0.9999,
+  "pfx_x": 0.9991,
+  "pfx_z": 0.9991,
+  "release_extension": 0.9794,
+  "release_spin_rate": 0.9294
+ }
+}
