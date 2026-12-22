@@ -1,0 +1,28 @@
+{
+ "season": 2014,
+ "window": [
+  "2014-03-20",
+  "2014-11-10"
+ ],
+ "days_failed": [],
+ "pitches": 714305,
+ "games": 2462,
+ "file_mb": 2.8,
+ "by_game_type": {
+  "R": 704976,
+  "D": 4192,
+  "L": 2561,
+  "W": 1926,
+  "F": 650
+ },
+ "share_filled": {
+  "game_pk": 1.0,
+  "at_bat_number": 1.0,
+  "pitch_number": 1.0,
+  "release_speed": 0.9975,
+  "pfx_x": 0.9975,
+  "pfx_z": 0.9975,
+  "release_extension": 0.0,
+  "release_spin_rate": 0.0
+ }
+}
