@@ -31,7 +31,7 @@ jobs:
         with:
           sparse-checkout: |
             src
-            data/pitchfx/savant_ref
+            data/pitchfx/savant
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -62,7 +62,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add --sparse "data/pitchfx/savant_ref/${SEASON}.parquet" "data/pitchfx/savant_ref/_logs/${SEASON}.json"
+          git add --sparse "data/pitchfx/savant/${SEASON}.parquet" "data/pitchfx/savant/_logs/${SEASON}.json"
           if git diff --cached --quiet; then
             echo "Nothing to commit"
             exit 0

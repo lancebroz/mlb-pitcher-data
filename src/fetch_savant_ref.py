@@ -1,22 +1,29 @@
 #!/usr/bin/env python3
 """
-Pull Baseball Savant's own pitch-level values for one season as a reference table.
+Pull Baseball Savant's published per-pitch values for one season as a slim companion
+to data/pitchfx/{season}.parquet.
 
-data/pitchfx/ is built from the Stats API live feed, which carries almost no
-extension for 2015-16 (about 0.1-0.3% of pitches). Savant has it, so this pulls
-Savant's Statcast-search export day by day and keeps the columns needed to
-(a) supply measured extension for 2015-16 and (b) check the feed-derived velocity,
-movement and pitch types against Savant's published numbers.
+The season files come from the Stats API live feed. Savant publishes a few things the
+feed does not carry, or carries on a different convention:
 
-Join to data/pitchfx/{season}.parquet on
-    game_pk, at_bat_number (Savant is 1-based: feed at_bat_number + 1), pitch_number
+  pfx_x, pfx_z        movement (ft) on Savant's convention, the same one data/raw/ uses
+  release_speed       Savant's out-of-hand velocity
+  release_extension   measured extension (2015 on; the feed has it on ~0.2% of pitches)
+  release_spin_rate   measured spin (2015 on; the feed's spin_rate is inferred from movement)
+
+Everything else Savant shows for these seasons is already in the season file: pitch
+types match pitch for pitch, and Savant's release_pos_x / release_pos_z are the season
+file's trajectory fit evaluated at y = 54.5 ft.
+
+Join on game_pk, at_bat_number, pitch_number. at_bat_number here is already shifted to
+the feed's 0-based numbering.
 
 Usage:
     python src/fetch_savant_ref.py --season 2015
 
 Writes:
-    data/pitchfx/savant_ref/{season}.parquet
-    data/pitchfx/savant_ref/_logs/{season}.json
+    data/pitchfx/savant/{season}.parquet
+    data/pitchfx/savant/_logs/{season}.json
 """
 
 import argparse
@@ -36,10 +43,10 @@ URL = ("https://baseballsavant.mlb.com/statcast_search/csv?all=true&hfPT=&hfAB=&
        "&home_road=&hfFlag=&metric_1=&hfInn=&min_pitches=0&min_results=0&group_by=name&sort_col=pitches"
        "&player_event_sort=h_launch_speed&sort_order=desc&min_abs=0&type=details&")
 
-KEEP = ["game_pk", "game_date", "game_type", "at_bat_number", "pitch_number", "pitcher", "player_name",
-        "p_throws", "pitch_type", "release_speed", "effective_speed", "release_pos_x", "release_pos_y",
-        "release_pos_z", "release_extension", "pfx_x", "pfx_z", "release_spin_rate", "spin_axis",
-        "plate_x", "plate_z", "vx0", "vy0", "vz0", "ax", "ay", "az"]
+KEEP = ["game_pk", "game_date", "game_type", "at_bat_number", "pitch_number",
+        "release_speed", "pfx_x", "pfx_z", "release_extension", "release_spin_rate"]
+OUT = ["game_pk", "at_bat_number", "pitch_number",
+       "release_speed", "pfx_x", "pfx_z", "release_extension", "release_spin_rate"]
 
 
 def fetch_day(season, d):
@@ -93,14 +100,17 @@ def main():
     for c in df.columns:
         if df[c].dtype == "float64":
             df[c] = df[c].round(4).astype("float32")
-    out_dir = Path("data/pitchfx/savant_ref")
+    df["at_bat_number"] = df["at_bat_number"] - 1          # Savant is 1-based, the feed 0-based
+    by_type = {k: int(v) for k, v in df.game_type.value_counts().items()} if "game_type" in df else {}
+    df = df[[c for c in OUT if c in df.columns]].astype({"game_pk": "int32", "at_bat_number": "int16", "pitch_number": "int16"})
+    out_dir = Path("data/pitchfx/savant")
     (out_dir / "_logs").mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{season}.parquet"
     df.to_parquet(out, compression="zstd", compression_level=9, index=False)
     summary = {
         "season": season, "window": [start.isoformat(), end.isoformat()], "days_failed": failed,
         "pitches": int(len(df)), "games": int(df.game_pk.nunique()), "file_mb": round(out.stat().st_size / 1e6, 1),
-        "by_game_type": {k: int(v) for k, v in df.game_type.value_counts().items()} if "game_type" in df else {},
+        "by_game_type": by_type,
         "share_filled": {c: round(float(df[c].notna().mean()), 4) for c in df.columns},
     }
     (out_dir / "_logs" / f"{season}.json").write_text(json.dumps(summary, indent=1))
