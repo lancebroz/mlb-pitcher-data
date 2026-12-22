@@ -32,8 +32,9 @@ at-bat numbering).
   y = 54.5 ft to the front of the plate, with gravity removed and drag removed along the
   velocity direction at 54.5 ft. It matches Savant's vertical movement within 0.12 in
   (the rounding step) on 97% of pitches and within 0.25 in on 99.4-99.7%.
-- Park and camera effects are large (see "Park adjustment" below). `pfx_x_adj` and
-  `pfx_z_adj` from `load_season()` remove them; `pfx_x`, `pfx_z` stay as published.
+- Park and camera effects are large (see "Park adjustment" below). `pfx_x_adj`,
+  `pfx_z_adj`, `release_pos_x_adj` and `release_pos_z_adj` from `load_season()` remove
+  them; the published columns stay as they are.
 - `pfx_x_orig_in`, `pfx_z_orig_in`: PITCHf/x's own movement in inches, measured over
   the last 40 ft only. Not comparable to modern movement.
 - `spin_rate`, `spin_direction`: inferred from movement, not measured. Measured spin
@@ -55,7 +56,8 @@ PITCHf/x movement depends on where the pitch was thrown, for two separate reason
   low on vertical movement from 2011 to 2016.
 
 `park_adjust.csv` has one row per game: `scale_z`, `offset_z_in`, `scale_x`,
-`offset_x_in`. Each pitcher's own pitch types are the yardstick (what his pitch does
+`offset_x_in` for movement, and `offset_rel_z_in`, `offset_rel_x_in` for the release
+point at 54.5 ft (offset only; a scale term did not help in testing). Each pitcher's own pitch types are the yardstick (what his pitch does
 across all parks), scale is fitted per park-season, and offset per game from every
 pitcher in that game.
 
@@ -68,7 +70,14 @@ Hold-out test (effects estimated from half the pitchers, scored on the other hal
 four-seamers), by season: a pitcher's start-to-start spread in vertical movement falls
 from 1.6-2.5 in to 1.0-1.6 in, and his home/away gap from 1.1-1.7 in to 0.5-0.8 in.
 Season averages for four-seam vertical movement change by more than 1 in for 19% of
-pitcher-seasons. Details in `_logs/park_adjust.json`.
+pitcher-seasons.
+
+Release point, same test: start-to-start spread in release height falls from
+1.3-2.4 in to 0.9-1.3 in and the home/away gap from 0.9-1.7 in to 0.3-0.4 in. Release
+side improves less (start-to-start 2.1-3.2 in to 1.9-2.4 in, home/away 0.8-1.6 in to
+0.5-0.7 in), because much of a pitcher's side-to-side variation is real: where he
+stands on the rubber. The adjustment also removes any real difference between mounds.
+Details in `_logs/park_adjust.json`.
 
 ## extension.csv
 

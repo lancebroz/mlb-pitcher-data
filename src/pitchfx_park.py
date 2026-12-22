@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Park and camera adjustment for PITCHf/x-era movement (2008-2016).
+Park and camera adjustment for PITCHf/x-era movement and release point (2008-2016).
 
 PITCHf/x movement depends on where the pitch was thrown, for two different reasons:
 
@@ -25,6 +25,12 @@ Adjusted movement is the neutral-park equivalent:
 Note this removes the real altitude effect too, so a Coors pitch is shown as it would
 move in an average park. Unadjusted values are never overwritten.
 
+Release point (the fit at 54.5 ft, Savant's release_pos_x / release_pos_z) gets the
+same treatment with an offset only: air does not move a release point, and a scale
+term did not help in testing. Game offsets for release use a robust average, because
+a pitcher who moves on the rubber or changes slot mid-season would otherwise drag the
+estimate for every game he appears in.
+
 Reads   data/pitchfx/{season}.parquet
 Writes  data/pitchfx/park_adjust.csv        one row per game
         data/pitchfx/_logs/park_adjust.json park-season summary and hold-out test
@@ -41,7 +47,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pitchfx_tools import savant_movement  # noqa: E402
+from pitchfx_tools import SAVANT_RELEASE_Y, release_at, savant_movement  # noqa: E402
 
 ROOT = Path("data/pitchfx")
 SEASONS = range(2008, 2017)
@@ -53,17 +59,21 @@ ITERS = 80
 
 def prep(season):
     cols = ["game_pk", "game_date", "venue", "top_bottom", "pitcher_id", "pitch_type",
-            "release_y", "vx0", "vy0", "vz0", "ax", "ay", "az"]
+            "release_x", "release_y", "release_z", "vx0", "vy0", "vz0", "ax", "ay", "az"]
     f = pd.read_parquet(ROOT / f"{season}.parquet", columns=cols).dropna(subset=["vy0"])
     f = f[~f.pitch_type.isin(DROP_TYPES)].reset_index(drop=True)
     with np.errstate(invalid="ignore", divide="ignore"):
         mx, mz = savant_movement(*[f[c].values for c in ("release_y", "vx0", "vy0", "vz0", "ax", "ay", "az")])
-    f["z"], f["x"] = mz * 12.0, mx * 12.0
-    return f[np.isfinite(f.z) & np.isfinite(f.x) & (f.z.abs() < 40) & (f.x.abs() < 40)].reset_index(drop=True)
+        rx, rz, _ = release_at(SAVANT_RELEASE_Y, f.release_y.values, f.release_x.values, f.release_z.values,
+                               *[f[c].values for c in ("vx0", "vy0", "vz0", "ax", "ay", "az")])
+    f["z"], f["x"], f["rz"], f["rx"] = mz * 12.0, mx * 12.0, rz * 12.0, rx * 12.0
+    ok = np.isfinite(f.z) & np.isfinite(f.x) & (f.z.abs() < 40) & (f.x.abs() < 40)
+    ok &= np.isfinite(f.rz) & np.isfinite(f.rx) & f.rz.between(12, 108) & (f.rx.abs() < 72)
+    return f[ok].reset_index(drop=True)
 
 
-def fit(y, gi, vi, ji, pj, est=None):
-    """Fit y = (1 + k[park]) * mu[group] + c[game].
+def fit(y, gi, vi, ji, pj, est=None, scale=True, robust=False):
+    """Fit y = (1 + k[park]) * mu[group] + c[game]  (k fixed at 0 when scale=False).
 
     gi, vi, ji, pj: integer codes per pitch for pitcher-pitch-type group, park, game and
     pitcher-game. est: boolean mask of pitches allowed to inform scale and offset (all by
@@ -95,7 +105,7 @@ def fit(y, gi, vi, ji, pj, est=None):
         den = wv * smm - sm * sm
         s = np.where(okv & (den > 0), (wv * smy - sm * sy) / np.where(den > 0, den, 1), 1.0)
         s = np.where(okv, s / np.average(s[okv], weights=wv[okv]), 1.0)
-        k = s - 1
+        k = s - 1 if scale else np.zeros(V)
         # offset per game: precision-weighted mean of pitcher-game residual means
         r = y - (1 + k[vi]) * m
         mpj = np.bincount(pj[e], r[e], minlength=PJ) / np.maximum(npj, 1)
@@ -106,6 +116,13 @@ def fit(y, gi, vi, ji, pj, est=None):
         w = np.where(npj > 0, 1.0 / (day + within / np.maximum(npj, 1)), 0.0)
         sw = np.bincount(pj_game, w, minlength=J)
         raw = np.bincount(pj_game, w * mpj, minlength=J) / np.maximum(sw, 1e-12)
+        if robust:      # Huber: down-weight pitcher-games far from the rest of their game
+            for _h in range(3):
+                d = np.abs(mpj - raw[pj_game])
+                sc = 1.4826 * np.median(d[npj >= 15]) + 1e-9
+                wh = w * np.minimum(1.0, 1.5 * sc / np.maximum(d, 1e-9))
+                sw = np.bincount(pj_game, wh, minlength=J)
+                raw = np.bincount(pj_game, wh * mpj, minlength=J) / np.maximum(sw, 1e-12)
         se2 = 1.0 / np.maximum(sw, 1e-12)
         okj = nj >= MIN_GAME
         # park-season mean offset, then shrink each game toward it
@@ -130,7 +147,7 @@ def codes(f):
     return gi, vi, vn, ji, jn, pj
 
 
-def holdout(f, col, seed=0):
+def holdout(f, col, seed=0, scale=True, robust=False):
     """Estimate park and game effects from half the pitchers, score them on the other half."""
     gi, vi, vn, ji, jn, pj = codes(f)
     pid = f.pitcher_id.values
@@ -138,7 +155,7 @@ def holdout(f, col, seed=0):
     a_ids = np.random.default_rng(seed).permutation(ids)[: len(ids) // 2]
     in_a = np.isin(pid, a_ids)
     y = f[col].values
-    mu, k, c, _, _ = fit(y, gi, vi, ji, pj, est=in_a)
+    mu, k, c, _, _ = fit(y, gi, vi, ji, pj, est=in_a, scale=scale, robust=robust)
     adj = (y - c[ji]) / (1 + k[vi])
     b = f[~in_a & (f.pitch_type == "FF")].assign(raw=y[~in_a & (f.pitch_type == "FF").values],
                                                adj=adj[~in_a & (f.pitch_type == "FF").values])
@@ -161,12 +178,16 @@ def holdout(f, col, seed=0):
 
 def main():
     games, parks, log = [], [], {"holdout_four_seam": {}}
+    REL = {"rz": "release_height", "rx": "release_side"}
     for season in SEASONS:
         f = prep(season)
         gi, vi, vn, ji, jn, pj = codes(f)
         res = {}
         for col in ("z", "x"):
             mu, k, c, se, tau = fit(f[col].values, gi, vi, ji, pj)
+            res[col] = (k, c, se, tau)
+        for col in REL:
+            mu, k, c, se, tau = fit(f[col].values, gi, vi, ji, pj, scale=False, robust=True)
             res[col] = (k, c, se, tau)
         nj = np.bincount(ji)
         gp = np.zeros(len(jn), int)
@@ -175,7 +196,7 @@ def main():
         g = pd.DataFrame({
             "season": season, "game_pk": jn, "game_date": first.reindex(jn).values, "venue": vn[gp], "pitches": nj,
             "scale_z": 1 + res["z"][0][gp], "offset_z_in": res["z"][1], "scale_x": 1 + res["x"][0][gp],
-            "offset_x_in": res["x"][1]})
+            "offset_x_in": res["x"][1], "offset_rel_z_in": res["rz"][1], "offset_rel_x_in": res["rx"][1]})
         games.append(g)
         wv = np.bincount(vi)
         for v in range(len(vn)):
@@ -189,22 +210,31 @@ def main():
                 "offset_z_game_sd_in": round(float(res["z"][3][v]), 2),
                 "scale_x_pct": round(100 * float(res["x"][0][v]), 1),
                 "offset_x_in": round(float(np.average(gm.offset_x_in, weights=gm.pitches)), 2),
-                "offset_x_game_sd_in": round(float(res["x"][3][v]), 2)})
-        log["holdout_four_seam"][str(season)] = {"vertical": holdout(f, "z"), "horizontal": holdout(f, "x")}
+                "offset_x_game_sd_in": round(float(res["x"][3][v]), 2),
+                "offset_rel_z_in": round(float(np.average(gm.offset_rel_z_in, weights=gm.pitches)), 2),
+                "offset_rel_z_game_sd_in": round(float(res["rz"][3][v]), 2),
+                "offset_rel_x_in": round(float(np.average(gm.offset_rel_x_in, weights=gm.pitches)), 2),
+                "offset_rel_x_game_sd_in": round(float(res["rx"][3][v]), 2)})
+        log["holdout_four_seam"][str(season)] = {
+            "vertical": holdout(f, "z"), "horizontal": holdout(f, "x"),
+            "release_height": holdout(f, "rz", scale=False, robust=True),
+            "release_side": holdout(f, "rx", scale=False, robust=True)}
         print(season, log["holdout_four_seam"][str(season)], flush=True)
 
     out = pd.concat(games, ignore_index=True)
     for c_ in ("scale_z", "scale_x"):
         out[c_] = out[c_].round(4)
-    for c_ in ("offset_z_in", "offset_x_in"):
+    for c_ in ("offset_z_in", "offset_x_in", "offset_rel_z_in", "offset_rel_x_in"):
         out[c_] = out[c_].round(2)
     out.sort_values(["season", "game_date", "game_pk"]).to_csv(ROOT / "park_adjust.csv", index=False)
     log["park_seasons"] = parks
     (ROOT / "_logs").mkdir(exist_ok=True)
     (ROOT / "_logs" / "park_adjust.json").write_text(json.dumps(log, indent=1))
     p = pd.DataFrame(parks)
-    print(p.sort_values("offset_z_in").head(8).to_string(index=False))
-    print(p[p.venue == "Coors Field"].to_string(index=False))
+    pd.set_option("display.width", 250)
+    for c_ in ("offset_rel_z_in", "offset_rel_x_in"):
+        q = p.sort_values(c_)
+        print(pd.concat([q.head(4), q.tail(4)])[["season", "venue", c_, c_.replace("_in", "_game_sd_in")]].to_string(index=False))
 
 
 if __name__ == "__main__":

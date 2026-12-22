@@ -14,6 +14,20 @@
     "home_away_gap_raw": 1.27,
     "home_away_gap_adj": 0.58,
     "pitchers_scored": 122
+   },
+   "release_height": {
+    "game_to_game_sd_raw": 2.41,
+    "game_to_game_sd_adj": 1.33,
+    "home_away_gap_raw": 1.68,
+    "home_away_gap_adj": 0.43,
+    "pitchers_scored": 122
+   },
+   "release_side": {
+    "game_to_game_sd_raw": 3.16,
+    "game_to_game_sd_adj": 2.4,
+    "home_away_gap_raw": 1.61,
+    "home_away_gap_adj": 0.66,
+    "pitchers_scored": 122
    }
   },
   "2009": {
@@ -29,6 +43,20 @@
     "game_to_game_sd_adj": 1.14,
     "home_away_gap_raw": 1.17,
     "home_away_gap_adj": 0.51,
+    "pitchers_scored": 120
+   },
+   "release_height": {
+    "game_to_game_sd_raw": 2.01,
+    "game_to_game_sd_adj": 0.99,
+    "home_away_gap_raw": 1.72,
+    "home_away_gap_adj": 0.36,
+    "pitchers_scored": 120
+   },
+   "release_side": {
+    "game_to_game_sd_raw": 2.59,
+    "game_to_game_sd_adj": 2.22,
+    "home_away_gap_raw": 1.43,
+    "home_away_gap_adj": 0.64,
     "pitchers_scored": 120
    }
   },
@@ -46,6 +74,20 @@
     "home_away_gap_raw": 1.14,
     "home_away_gap_adj": 0.51,
     "pitchers_scored": 104
+   },
+   "release_height": {
+    "game_to_game_sd_raw": 1.92,
+    "game_to_game_sd_adj": 1.04,
+    "home_away_gap_raw": 1.6,
+    "home_away_gap_adj": 0.29,
+    "pitchers_scored": 104
+   },
+   "release_side": {
+    "game_to_game_sd_raw": 2.73,
+    "game_to_game_sd_adj": 2.29,
+    "home_away_gap_raw": 1.43,
+    "home_away_gap_adj": 0.62,
+    "pitchers_scored": 104
    }
   },
   "2011": {
@@ -61,6 +103,20 @@
     "game_to_game_sd_adj": 1.13,
     "home_away_gap_raw": 1.36,
     "home_away_gap_adj": 0.58,
+    "pitchers_scored": 124
+   },
+   "release_height": {
+    "game_to_game_sd_raw": 1.55,
+    "game_to_game_sd_adj": 0.95,
+    "home_away_gap_raw": 1.3,
+    "home_away_gap_adj": 0.32,
+    "pitchers_scored": 124
+   },
+   "release_side": {
+    "game_to_game_sd_raw": 2.15,
+    "game_to_game_sd_adj": 2.02,
+    "home_away_gap_raw": 0.83,
+    "home_away_gap_adj": 0.56,
     "pitchers_scored": 124
    }
   },
@@ -78,6 +134,20 @@
     "home_away_gap_raw": 1.18,
     "home_away_gap_adj": 0.59,
     "pitchers_scored": 133
+   },
+   "release_height": {
+    "game_to_game_sd_raw": 1.32,
+    "game_to_game_sd_adj": 1.01,
+    "home_away_gap_raw": 0.87,
+    "home_away_gap_adj": 0.35,
+    "pitchers_scored": 133
+   },
+   "release_side": {
+    "game_to_game_sd_raw": 2.47,
+    "game_to_game_sd_adj": 2.22,
+    "home_away_gap_raw": 1.16,
+    "home_away_gap_adj": 0.52,
+    "pitchers_scored": 133
    }
   },
   "2013": {
@@ -93,6 +163,20 @@
     "game_to_game_sd_adj": 1.13,
     "home_away_gap_raw": 1.42,
     "home_away_gap_adj": 0.46,
+    "pitchers_scored": 122
+   },
+   "release_height": {
+    "game_to_game_sd_raw": 1.34,
+    "game_to_game_sd_adj": 0.98,
+    "home_away_gap_raw": 0.99,
+    "home_away_gap_adj": 0.33,
+    "pitchers_scored": 122
+   },
+   "release_side": {
+    "game_to_game_sd_raw": 2.14,
+    "game_to_game_sd_adj": 1.89,
+    "home_away_gap_raw": 1.13,
+    "home_away_gap_adj": 0.54,
     "pitchers_scored": 122
    }
   },
@@ -110,6 +194,20 @@
     "home_away_gap_raw": 1.34,
     "home_away_gap_adj": 0.48,
     "pitchers_scored": 120
+   },
+   "release_height": {
+    "game_to_game_sd_raw": 1.27,
+    "game_to_game_sd_adj": 0.94,
+    "home_away_gap_raw": 0.9,
+    "home_away_gap_adj": 0.35,
+    "pitchers_scored": 120
+   },
+   "release_side": {
+    "game_to_game_sd_raw": 2.34,
+    "game_to_game_sd_adj": 2.06,
+    "home_away_gap_raw": 1.3,
+    "home_away_gap_adj": 0.62,
+    "pitchers_scored": 120
    }
   },
   "2015": {
@@ -125,6 +223,20 @@
     "game_to_game_sd_adj": 1.08,
     "home_away_gap_raw": 1.3,
     "home_away_gap_adj": 0.49,
+    "pitchers_scored": 132
+   },
+   "release_height": {
+    "game_to_game_sd_raw": 1.26,
+    "game_to_game_sd_adj": 0.86,
+    "home_away_gap_raw": 0.86,
+    "home_away_gap_adj": 0.29,
+    "pitchers_scored": 132
+   },
+   "release_side": {
+    "game_to_game_sd_raw": 2.35,
+    "game_to_game_sd_adj": 2.17,
+    "home_away_gap_raw": 1.11,
+    "home_away_gap_adj": 0.63,
     "pitchers_scored": 132
    }
   },
@@ -142,6 +254,20 @@
     "home_away_gap_raw": 1.52,
     "home_away_gap_adj": 0.53,
     "pitchers_scored": 126
+   },
+   "release_height": {
+    "game_to_game_sd_raw": 1.31,
+    "game_to_game_sd_adj": 0.85,
+    "home_away_gap_raw": 0.91,
+    "home_away_gap_adj": 0.29,
+    "pitchers_scored": 126
+   },
+   "release_side": {
+    "game_to_game_sd_raw": 2.56,
+    "game_to_game_sd_adj": 2.2,
+    "home_away_gap_raw": 1.43,
+    "home_away_gap_adj": 0.55,
+    "pitchers_scored": 126
    }
   }
  },
@@ -149,13 +275,17 @@
   {
    "season": 2008,
    "venue": "Nationals Park",
-   "pitches": 22647,
+   "pitches": 22642,
    "scale_z_pct": -0.7,
    "offset_z_in": 1.16,
    "offset_z_game_sd_in": 0.64,
    "scale_x_pct": 1.3,
-   "offset_x_in": 1.06,
-   "offset_x_game_sd_in": 0.86
+   "offset_x_in": 1.05,
+   "offset_x_game_sd_in": 0.86,
+   "offset_rel_z_in": -0.17,
+   "offset_rel_z_game_sd_in": 0.97,
+   "offset_rel_x_in": 3.19,
+   "offset_rel_x_game_sd_in": 1.93
   },
   {
    "season": 2008,
@@ -166,7 +296,11 @@
    "offset_z_game_sd_in": 0.55,
    "scale_x_pct": 3.2,
    "offset_x_in": -0.09,
-   "offset_x_game_sd_in": 0.51
+   "offset_x_game_sd_in": 0.51,
+   "offset_rel_z_in": 1.89,
+   "offset_rel_z_game_sd_in": 0.57,
+   "offset_rel_x_in": -0.1,
+   "offset_rel_x_game_sd_in": 1.66
   },
   {
    "season": 2008,
@@ -177,7 +311,11 @@
    "offset_z_game_sd_in": 1.04,
    "scale_x_pct": 0.5,
    "offset_x_in": 3.95,
-   "offset_x_game_sd_in": 2.54
+   "offset_x_game_sd_in": 2.54,
+   "offset_rel_z_in": 3.44,
+   "offset_rel_z_game_sd_in": 1.43,
+   "offset_rel_x_in": 4.08,
+   "offset_rel_x_game_sd_in": 3.91
   },
   {
    "season": 2008,
@@ -188,7 +326,11 @@
    "offset_z_game_sd_in": 3.16,
    "scale_x_pct": -2.5,
    "offset_x_in": 0.27,
-   "offset_x_game_sd_in": 0.39
+   "offset_x_game_sd_in": 0.39,
+   "offset_rel_z_in": -0.23,
+   "offset_rel_z_game_sd_in": 1.16,
+   "offset_rel_x_in": 0.86,
+   "offset_rel_x_game_sd_in": 0.94
   },
   {
    "season": 2008,
@@ -199,7 +341,11 @@
    "offset_z_game_sd_in": 2.42,
    "scale_x_pct": 2.5,
    "offset_x_in": -0.69,
-   "offset_x_game_sd_in": 0.41
+   "offset_x_game_sd_in": 0.41,
+   "offset_rel_z_in": -2.01,
+   "offset_rel_z_game_sd_in": 1.41,
+   "offset_rel_x_in": -0.96,
+   "offset_rel_x_game_sd_in": 1.98
   },
   {
    "season": 2008,
@@ -210,18 +356,26 @@
    "offset_z_game_sd_in": 0.54,
    "scale_x_pct": -0.9,
    "offset_x_in": -2.47,
-   "offset_x_game_sd_in": 3.29
+   "offset_x_game_sd_in": 3.29,
+   "offset_rel_z_in": -0.25,
+   "offset_rel_z_game_sd_in": 1.86,
+   "offset_rel_x_in": -2.32,
+   "offset_rel_x_game_sd_in": 3.51
   },
   {
    "season": 2008,
    "venue": "Wrigley Field",
    "pitches": 23972,
-   "scale_z_pct": 0.5,
+   "scale_z_pct": 0.6,
    "offset_z_in": -0.01,
    "offset_z_game_sd_in": 0.48,
    "scale_x_pct": -0.4,
    "offset_x_in": -0.67,
-   "offset_x_game_sd_in": 0.75
+   "offset_x_game_sd_in": 0.75,
+   "offset_rel_z_in": 1.96,
+   "offset_rel_z_game_sd_in": 1.15,
+   "offset_rel_x_in": -2.19,
+   "offset_rel_x_game_sd_in": 2.2
   },
   {
    "season": 2008,
@@ -232,7 +386,11 @@
    "offset_z_game_sd_in": 0.62,
    "scale_x_pct": 7.4,
    "offset_x_in": -0.32,
-   "offset_x_game_sd_in": 1.08
+   "offset_x_game_sd_in": 1.08,
+   "offset_rel_z_in": -0.64,
+   "offset_rel_z_game_sd_in": 1.0,
+   "offset_rel_x_in": -0.35,
+   "offset_rel_x_game_sd_in": 1.73
   },
   {
    "season": 2008,
@@ -243,7 +401,11 @@
    "offset_z_game_sd_in": 0.32,
    "scale_x_pct": -2.9,
    "offset_x_in": 0.83,
-   "offset_x_game_sd_in": 1.11
+   "offset_x_game_sd_in": 1.11,
+   "offset_rel_z_in": -0.67,
+   "offset_rel_z_game_sd_in": 0.62,
+   "offset_rel_x_in": 2.8,
+   "offset_rel_x_game_sd_in": 1.63
   },
   {
    "season": 2008,
@@ -254,29 +416,41 @@
    "offset_z_game_sd_in": 1.27,
    "scale_x_pct": -4.5,
    "offset_x_in": -0.83,
-   "offset_x_game_sd_in": 0.19
+   "offset_x_game_sd_in": 0.19,
+   "offset_rel_z_in": -1.0,
+   "offset_rel_z_game_sd_in": 1.15,
+   "offset_rel_x_in": -0.02,
+   "offset_rel_x_game_sd_in": 1.48
   },
   {
    "season": 2008,
    "venue": "Oriole Park at Camden Yards",
-   "pitches": 22538,
-   "scale_z_pct": 0.9,
-   "offset_z_in": -0.54,
+   "pitches": 22535,
+   "scale_z_pct": 1.1,
+   "offset_z_in": -0.57,
    "offset_z_game_sd_in": 0.88,
-   "scale_x_pct": 1.4,
+   "scale_x_pct": 1.3,
    "offset_x_in": 1.75,
-   "offset_x_game_sd_in": 0.91
+   "offset_x_game_sd_in": 0.91,
+   "offset_rel_z_in": 1.46,
+   "offset_rel_z_game_sd_in": 1.43,
+   "offset_rel_x_in": 0.99,
+   "offset_rel_x_game_sd_in": 0.56
   },
   {
    "season": 2008,
    "venue": "Safeco Field",
-   "pitches": 22064,
-   "scale_z_pct": 1.3,
-   "offset_z_in": -0.53,
+   "pitches": 22027,
+   "scale_z_pct": 1.2,
+   "offset_z_in": -0.52,
    "offset_z_game_sd_in": 1.57,
    "scale_x_pct": -0.9,
    "offset_x_in": -0.3,
-   "offset_x_game_sd_in": 0.17
+   "offset_x_game_sd_in": 0.17,
+   "offset_rel_z_in": -1.56,
+   "offset_rel_z_game_sd_in": 0.93,
+   "offset_rel_x_in": -0.15,
+   "offset_rel_x_game_sd_in": 1.32
   },
   {
    "season": 2008,
@@ -287,7 +461,11 @@
    "offset_z_game_sd_in": 1.53,
    "scale_x_pct": 0.9,
    "offset_x_in": -3.44,
-   "offset_x_game_sd_in": 2.79
+   "offset_x_game_sd_in": 2.79,
+   "offset_rel_z_in": 3.51,
+   "offset_rel_z_game_sd_in": 1.37,
+   "offset_rel_x_in": -2.89,
+   "offset_rel_x_game_sd_in": 2.86
   },
   {
    "season": 2008,
@@ -298,7 +476,11 @@
    "offset_z_game_sd_in": 1.39,
    "scale_x_pct": -1.7,
    "offset_x_in": -1.76,
-   "offset_x_game_sd_in": 0.89
+   "offset_x_game_sd_in": 0.89,
+   "offset_rel_z_in": -0.14,
+   "offset_rel_z_game_sd_in": 3.41,
+   "offset_rel_x_in": 0.41,
+   "offset_rel_x_game_sd_in": 0.26
   },
   {
    "season": 2008,
@@ -309,62 +491,86 @@
    "offset_z_game_sd_in": 0.56,
    "scale_x_pct": -0.6,
    "offset_x_in": -4.29,
-   "offset_x_game_sd_in": 2.47
+   "offset_x_game_sd_in": 2.47,
+   "offset_rel_z_in": 0.63,
+   "offset_rel_z_game_sd_in": 0.87,
+   "offset_rel_x_in": -5.59,
+   "offset_rel_x_game_sd_in": 4.04
   },
   {
    "season": 2008,
    "venue": "McAfee Coliseum",
-   "pitches": 22218,
+   "pitches": 22201,
    "scale_z_pct": 1.6,
-   "offset_z_in": 0.12,
+   "offset_z_in": 0.13,
    "offset_z_game_sd_in": 0.86,
    "scale_x_pct": 3.2,
    "offset_x_in": -0.15,
-   "offset_x_game_sd_in": 0.55
+   "offset_x_game_sd_in": 0.55,
+   "offset_rel_z_in": -0.46,
+   "offset_rel_z_game_sd_in": 0.94,
+   "offset_rel_x_in": 1.55,
+   "offset_rel_x_game_sd_in": 1.28
   },
   {
    "season": 2008,
    "venue": "Coors Field",
-   "pitches": 22873,
+   "pitches": 22872,
    "scale_z_pct": -19.2,
    "offset_z_in": -1.23,
    "offset_z_game_sd_in": 0.96,
    "scale_x_pct": -18.6,
    "offset_x_in": 2.72,
-   "offset_x_game_sd_in": 1.53
+   "offset_x_game_sd_in": 1.53,
+   "offset_rel_z_in": 0.83,
+   "offset_rel_z_game_sd_in": 0.8,
+   "offset_rel_x_in": 3.45,
+   "offset_rel_x_game_sd_in": 1.03
   },
   {
    "season": 2008,
    "venue": "Rogers Centre",
-   "pitches": 22395,
+   "pitches": 22394,
    "scale_z_pct": 3.4,
    "offset_z_in": -1.58,
    "offset_z_game_sd_in": 3.71,
    "scale_x_pct": 2.2,
    "offset_x_in": 0.21,
-   "offset_x_game_sd_in": 0.79
+   "offset_x_game_sd_in": 0.79,
+   "offset_rel_z_in": 0.06,
+   "offset_rel_z_game_sd_in": 2.23,
+   "offset_rel_x_in": 0.22,
+   "offset_rel_x_game_sd_in": 1.32
   },
   {
    "season": 2008,
    "venue": "Miller Park",
-   "pitches": 23525,
+   "pitches": 23506,
    "scale_z_pct": 2.6,
    "offset_z_in": -0.81,
    "offset_z_game_sd_in": 0.42,
    "scale_x_pct": -1.8,
    "offset_x_in": -1.09,
-   "offset_x_game_sd_in": 0.73
+   "offset_x_game_sd_in": 0.73,
+   "offset_rel_z_in": -2.6,
+   "offset_rel_z_game_sd_in": 1.46,
+   "offset_rel_x_in": 1.33,
+   "offset_rel_x_game_sd_in": 1.51
   },
   {
    "season": 2008,
    "venue": "Angel Stadium of Anaheim",
-   "pitches": 21457,
+   "pitches": 21451,
    "scale_z_pct": 1.6,
    "offset_z_in": -0.3,
    "offset_z_game_sd_in": 1.27,
    "scale_x_pct": 1.3,
    "offset_x_in": -0.2,
-   "offset_x_game_sd_in": 0.83
+   "offset_x_game_sd_in": 0.83,
+   "offset_rel_z_in": -0.39,
+   "offset_rel_z_game_sd_in": 1.08,
+   "offset_rel_x_in": -2.91,
+   "offset_rel_x_game_sd_in": 1.89
   },
   {
    "season": 2008,
@@ -375,7 +581,11 @@
    "offset_z_game_sd_in": 0.44,
    "scale_x_pct": -1.0,
    "offset_x_in": 2.68,
-   "offset_x_game_sd_in": 0.63
+   "offset_x_game_sd_in": 0.63,
+   "offset_rel_z_in": 0.49,
+   "offset_rel_z_game_sd_in": 1.06,
+   "offset_rel_x_in": 1.58,
+   "offset_rel_x_game_sd_in": 1.19
   },
   {
    "season": 2008,
@@ -386,18 +596,26 @@
    "offset_z_game_sd_in": 1.0,
    "scale_x_pct": 0.5,
    "offset_x_in": -1.06,
-   "offset_x_game_sd_in": 1.96
+   "offset_x_game_sd_in": 1.96,
+   "offset_rel_z_in": -0.73,
+   "offset_rel_z_game_sd_in": 0.38,
+   "offset_rel_x_in": -3.22,
+   "offset_rel_x_game_sd_in": 4.45
   },
   {
    "season": 2008,
    "venue": "U.S. Cellular Field",
-   "pitches": 22946,
-   "scale_z_pct": -0.2,
-   "offset_z_in": 2.51,
+   "pitches": 22892,
+   "scale_z_pct": -0.4,
+   "offset_z_in": 2.54,
    "offset_z_game_sd_in": 1.59,
    "scale_x_pct": 0.4,
    "offset_x_in": -0.04,
-   "offset_x_game_sd_in": 0.82
+   "offset_x_game_sd_in": 0.82,
+   "offset_rel_z_in": -2.65,
+   "offset_rel_z_game_sd_in": 2.12,
+   "offset_rel_x_in": -1.98,
+   "offset_rel_x_game_sd_in": 1.35
   },
   {
    "season": 2008,
@@ -408,40 +626,56 @@
    "offset_z_game_sd_in": 0.86,
    "scale_x_pct": 1.2,
    "offset_x_in": 3.76,
-   "offset_x_game_sd_in": 0.84
+   "offset_x_game_sd_in": 0.84,
+   "offset_rel_z_in": 4.08,
+   "offset_rel_z_game_sd_in": 1.35,
+   "offset_rel_x_in": 0.54,
+   "offset_rel_x_game_sd_in": 1.14
   },
   {
    "season": 2008,
    "venue": "Minute Maid Park",
    "pitches": 20895,
    "scale_z_pct": -0.5,
-   "offset_z_in": -2.96,
+   "offset_z_in": -2.97,
    "offset_z_game_sd_in": 3.22,
    "scale_x_pct": 0.2,
-   "offset_x_in": 0.14,
-   "offset_x_game_sd_in": 0.74
+   "offset_x_in": 0.15,
+   "offset_x_game_sd_in": 0.74,
+   "offset_rel_z_in": -1.87,
+   "offset_rel_z_game_sd_in": 3.18,
+   "offset_rel_x_in": 0.75,
+   "offset_rel_x_game_sd_in": 0.75
   },
   {
    "season": 2008,
    "venue": "Rangers Ballpark in Arlington",
-   "pitches": 24069,
+   "pitches": 24065,
    "scale_z_pct": -1.5,
    "offset_z_in": 1.93,
    "offset_z_game_sd_in": 1.27,
    "scale_x_pct": 2.0,
    "offset_x_in": 0.03,
-   "offset_x_game_sd_in": 0.7
+   "offset_x_game_sd_in": 0.7,
+   "offset_rel_z_in": 1.41,
+   "offset_rel_z_game_sd_in": 1.44,
+   "offset_rel_x_in": -1.52,
+   "offset_rel_x_game_sd_in": 0.93
   },
   {
    "season": 2008,
    "venue": "Fenway Park",
-   "pitches": 23863,
-   "scale_z_pct": -1.8,
-   "offset_z_in": 0.53,
+   "pitches": 23850,
+   "scale_z_pct": -1.9,
+   "offset_z_in": 0.54,
    "offset_z_game_sd_in": 1.1,
    "scale_x_pct": -1.4,
    "offset_x_in": -0.67,
-   "offset_x_game_sd_in": 0.19
+   "offset_x_game_sd_in": 0.19,
+   "offset_rel_z_in": -3.17,
+   "offset_rel_z_game_sd_in": 1.78,
+   "offset_rel_x_in": 1.18,
+   "offset_rel_x_game_sd_in": 1.54
   },
   {
    "season": 2008,
@@ -452,7 +686,11 @@
    "offset_z_game_sd_in": 0.8,
    "scale_x_pct": -1.2,
    "offset_x_in": 1.85,
-   "offset_x_game_sd_in": 0.7
+   "offset_x_game_sd_in": 0.7,
+   "offset_rel_z_in": 2.36,
+   "offset_rel_z_game_sd_in": 0.9,
+   "offset_rel_x_in": -0.21,
+   "offset_rel_x_game_sd_in": 1.15
   },
   {
    "season": 2008,
@@ -463,18 +701,26 @@
    "offset_z_game_sd_in": 1.7,
    "scale_x_pct": 2.1,
    "offset_x_in": -0.93,
-   "offset_x_game_sd_in": 1.4
+   "offset_x_game_sd_in": 1.4,
+   "offset_rel_z_in": -3.47,
+   "offset_rel_z_game_sd_in": 1.99,
+   "offset_rel_x_in": 1.12,
+   "offset_rel_x_game_sd_in": 2.36
   },
   {
    "season": 2008,
    "venue": "Tropicana Field",
-   "pitches": 24653,
-   "scale_z_pct": 6.9,
+   "pitches": 24588,
+   "scale_z_pct": 7.0,
    "offset_z_in": 0.43,
-   "offset_z_game_sd_in": 0.6,
+   "offset_z_game_sd_in": 0.59,
    "scale_x_pct": 7.6,
-   "offset_x_in": 0.29,
-   "offset_x_game_sd_in": 2.41
+   "offset_x_in": 0.28,
+   "offset_x_game_sd_in": 2.4,
+   "offset_rel_z_in": -0.38,
+   "offset_rel_z_game_sd_in": 0.99,
+   "offset_rel_x_in": 0.35,
+   "offset_rel_x_game_sd_in": 1.27
   },
   {
    "season": 2009,
@@ -485,18 +731,26 @@
    "offset_z_game_sd_in": 1.2,
    "scale_x_pct": 0.4,
    "offset_x_in": -1.54,
-   "offset_x_game_sd_in": 0.77
+   "offset_x_game_sd_in": 0.77,
+   "offset_rel_z_in": 3.68,
+   "offset_rel_z_game_sd_in": 1.42,
+   "offset_rel_x_in": -2.05,
+   "offset_rel_x_game_sd_in": 0.67
   },
   {
    "season": 2009,
    "venue": "Minute Maid Park",
    "pitches": 23098,
    "scale_z_pct": 1.0,
-   "offset_z_in": 0.89,
+   "offset_z_in": 0.9,
    "offset_z_game_sd_in": 2.95,
    "scale_x_pct": 1.4,
    "offset_x_in": -0.27,
-   "offset_x_game_sd_in": 0.58
+   "offset_x_game_sd_in": 0.58,
+   "offset_rel_z_in": -1.02,
+   "offset_rel_z_game_sd_in": 1.01,
+   "offset_rel_x_in": -0.4,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2009,
@@ -507,7 +761,11 @@
    "offset_z_game_sd_in": 1.66,
    "scale_x_pct": 2.7,
    "offset_x_in": 0.09,
-   "offset_x_game_sd_in": 0.8
+   "offset_x_game_sd_in": 0.8,
+   "offset_rel_z_in": 0.43,
+   "offset_rel_z_game_sd_in": 0.47,
+   "offset_rel_x_in": -0.56,
+   "offset_rel_x_game_sd_in": 1.23
   },
   {
    "season": 2009,
@@ -518,7 +776,11 @@
    "offset_z_game_sd_in": 0.3,
    "scale_x_pct": 0.5,
    "offset_x_in": 1.11,
-   "offset_x_game_sd_in": 0.36
+   "offset_x_game_sd_in": 0.36,
+   "offset_rel_z_in": -1.08,
+   "offset_rel_z_game_sd_in": 0.39,
+   "offset_rel_x_in": 0.43,
+   "offset_rel_x_game_sd_in": 0.47
   },
   {
    "season": 2009,
@@ -529,7 +791,11 @@
    "offset_z_game_sd_in": 1.97,
    "scale_x_pct": -0.9,
    "offset_x_in": -0.73,
-   "offset_x_game_sd_in": 0.4
+   "offset_x_game_sd_in": 0.4,
+   "offset_rel_z_in": 2.45,
+   "offset_rel_z_game_sd_in": 1.1,
+   "offset_rel_x_in": -2.09,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2009,
@@ -540,7 +806,11 @@
    "offset_z_game_sd_in": 1.65,
    "scale_x_pct": 1.3,
    "offset_x_in": -0.5,
-   "offset_x_game_sd_in": 0.31
+   "offset_x_game_sd_in": 0.31,
+   "offset_rel_z_in": -2.98,
+   "offset_rel_z_game_sd_in": 0.63,
+   "offset_rel_x_in": 1.0,
+   "offset_rel_x_game_sd_in": 0.57
   },
   {
    "season": 2009,
@@ -551,7 +821,11 @@
    "offset_z_game_sd_in": 1.54,
    "scale_x_pct": 1.4,
    "offset_x_in": 1.42,
-   "offset_x_game_sd_in": 1.14
+   "offset_x_game_sd_in": 1.14,
+   "offset_rel_z_in": 1.66,
+   "offset_rel_z_game_sd_in": 0.48,
+   "offset_rel_x_in": -0.89,
+   "offset_rel_x_game_sd_in": 2.07
   },
   {
    "season": 2009,
@@ -562,7 +836,11 @@
    "offset_z_game_sd_in": 0.81,
    "scale_x_pct": 2.1,
    "offset_x_in": 0.11,
-   "offset_x_game_sd_in": 1.04
+   "offset_x_game_sd_in": 1.04,
+   "offset_rel_z_in": -0.85,
+   "offset_rel_z_game_sd_in": 0.82,
+   "offset_rel_x_in": 1.1,
+   "offset_rel_x_game_sd_in": 0.91
   },
   {
    "season": 2009,
@@ -573,7 +851,11 @@
    "offset_z_game_sd_in": 0.72,
    "scale_x_pct": -3.9,
    "offset_x_in": -2.1,
-   "offset_x_game_sd_in": 0.51
+   "offset_x_game_sd_in": 0.51,
+   "offset_rel_z_in": -1.58,
+   "offset_rel_z_game_sd_in": 0.57,
+   "offset_rel_x_in": -1.03,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2009,
@@ -584,7 +866,11 @@
    "offset_z_game_sd_in": 1.09,
    "scale_x_pct": 3.9,
    "offset_x_in": -0.5,
-   "offset_x_game_sd_in": 0.47
+   "offset_x_game_sd_in": 0.47,
+   "offset_rel_z_in": 2.02,
+   "offset_rel_z_game_sd_in": 1.18,
+   "offset_rel_x_in": 0.75,
+   "offset_rel_x_game_sd_in": 0.58
   },
   {
    "season": 2009,
@@ -595,7 +881,11 @@
    "offset_z_game_sd_in": 0.66,
    "scale_x_pct": 3.1,
    "offset_x_in": -0.41,
-   "offset_x_game_sd_in": 0.82
+   "offset_x_game_sd_in": 0.82,
+   "offset_rel_z_in": 1.87,
+   "offset_rel_z_game_sd_in": 0.5,
+   "offset_rel_x_in": 1.36,
+   "offset_rel_x_game_sd_in": 0.62
   },
   {
    "season": 2009,
@@ -606,18 +896,26 @@
    "offset_z_game_sd_in": 1.65,
    "scale_x_pct": 0.4,
    "offset_x_in": -0.13,
-   "offset_x_game_sd_in": 0.81
+   "offset_x_game_sd_in": 0.81,
+   "offset_rel_z_in": -1.68,
+   "offset_rel_z_game_sd_in": 0.58,
+   "offset_rel_x_in": 0.35,
+   "offset_rel_x_game_sd_in": 1.16
   },
   {
    "season": 2009,
    "venue": "Fenway Park",
-   "pitches": 22986,
+   "pitches": 22985,
    "scale_z_pct": -0.6,
    "offset_z_in": 0.81,
    "offset_z_game_sd_in": 1.46,
    "scale_x_pct": -0.7,
    "offset_x_in": -0.38,
-   "offset_x_game_sd_in": 0.49
+   "offset_x_game_sd_in": 0.49,
+   "offset_rel_z_in": -4.22,
+   "offset_rel_z_game_sd_in": 0.72,
+   "offset_rel_x_in": 1.2,
+   "offset_rel_x_game_sd_in": 0.83
   },
   {
    "season": 2009,
@@ -628,18 +926,26 @@
    "offset_z_game_sd_in": 0.82,
    "scale_x_pct": 0.6,
    "offset_x_in": -0.8,
-   "offset_x_game_sd_in": 0.56
+   "offset_x_game_sd_in": 0.56,
+   "offset_rel_z_in": 0.68,
+   "offset_rel_z_game_sd_in": 0.35,
+   "offset_rel_x_in": 1.87,
+   "offset_rel_x_game_sd_in": 1.0
   },
   {
    "season": 2009,
    "venue": "Great American Ball Park",
-   "pitches": 22882,
-   "scale_z_pct": -4.4,
+   "pitches": 22881,
+   "scale_z_pct": -4.3,
    "offset_z_in": 1.56,
    "offset_z_game_sd_in": 1.27,
    "scale_x_pct": -0.4,
    "offset_x_in": 2.29,
-   "offset_x_game_sd_in": 0.92
+   "offset_x_game_sd_in": 0.92,
+   "offset_rel_z_in": 2.39,
+   "offset_rel_z_game_sd_in": 0.89,
+   "offset_rel_x_in": 0.44,
+   "offset_rel_x_game_sd_in": 0.39
   },
   {
    "season": 2009,
@@ -650,7 +956,11 @@
    "offset_z_game_sd_in": 0.62,
    "scale_x_pct": -0.8,
    "offset_x_in": -0.75,
-   "offset_x_game_sd_in": 0.97
+   "offset_x_game_sd_in": 0.97,
+   "offset_rel_z_in": -1.89,
+   "offset_rel_z_game_sd_in": 0.59,
+   "offset_rel_x_in": 0.26,
+   "offset_rel_x_game_sd_in": 0.48
   },
   {
    "season": 2009,
@@ -661,7 +971,11 @@
    "offset_z_game_sd_in": 1.41,
    "scale_x_pct": -2.5,
    "offset_x_in": -2.33,
-   "offset_x_game_sd_in": 0.45
+   "offset_x_game_sd_in": 0.45,
+   "offset_rel_z_in": -1.57,
+   "offset_rel_z_game_sd_in": 0.55,
+   "offset_rel_x_in": -3.78,
+   "offset_rel_x_game_sd_in": 0.94
   },
   {
    "season": 2009,
@@ -672,7 +986,11 @@
    "offset_z_game_sd_in": 0.58,
    "scale_x_pct": -21.4,
    "offset_x_in": 1.7,
-   "offset_x_game_sd_in": 0.48
+   "offset_x_game_sd_in": 0.48,
+   "offset_rel_z_in": -0.73,
+   "offset_rel_z_game_sd_in": 1.0,
+   "offset_rel_x_in": 0.29,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2009,
@@ -683,7 +1001,11 @@
    "offset_z_game_sd_in": 0.8,
    "scale_x_pct": 2.0,
    "offset_x_in": -0.92,
-   "offset_x_game_sd_in": 0.96
+   "offset_x_game_sd_in": 0.96,
+   "offset_rel_z_in": 1.1,
+   "offset_rel_z_game_sd_in": 0.52,
+   "offset_rel_x_in": -1.99,
+   "offset_rel_x_game_sd_in": 1.18
   },
   {
    "season": 2009,
@@ -694,7 +1016,11 @@
    "offset_z_game_sd_in": 0.57,
    "scale_x_pct": 0.2,
    "offset_x_in": 0.15,
-   "offset_x_game_sd_in": 0.29
+   "offset_x_game_sd_in": 0.29,
+   "offset_rel_z_in": 1.62,
+   "offset_rel_z_game_sd_in": 0.47,
+   "offset_rel_x_in": -0.04,
+   "offset_rel_x_game_sd_in": 0.26
   },
   {
    "season": 2009,
@@ -705,7 +1031,11 @@
    "offset_z_game_sd_in": 2.33,
    "scale_x_pct": -2.5,
    "offset_x_in": 0.21,
-   "offset_x_game_sd_in": 0.66
+   "offset_x_game_sd_in": 0.66,
+   "offset_rel_z_in": 0.52,
+   "offset_rel_z_game_sd_in": 0.88,
+   "offset_rel_x_in": -1.9,
+   "offset_rel_x_game_sd_in": 1.25
   },
   {
    "season": 2009,
@@ -716,7 +1046,11 @@
    "offset_z_game_sd_in": 0.53,
    "scale_x_pct": -1.6,
    "offset_x_in": 0.22,
-   "offset_x_game_sd_in": 0.54
+   "offset_x_game_sd_in": 0.54,
+   "offset_rel_z_in": 1.44,
+   "offset_rel_z_game_sd_in": 0.46,
+   "offset_rel_x_in": 0.87,
+   "offset_rel_x_game_sd_in": 0.52
   },
   {
    "season": 2009,
@@ -727,7 +1061,11 @@
    "offset_z_game_sd_in": 0.39,
    "scale_x_pct": 0.4,
    "offset_x_in": -0.37,
-   "offset_x_game_sd_in": 0.05
+   "offset_x_game_sd_in": 0.04,
+   "offset_rel_z_in": 0.39,
+   "offset_rel_z_game_sd_in": 0.58,
+   "offset_rel_x_in": -2.26,
+   "offset_rel_x_game_sd_in": 0.82
   },
   {
    "season": 2009,
@@ -738,18 +1076,26 @@
    "offset_z_game_sd_in": 0.49,
    "scale_x_pct": 0.1,
    "offset_x_in": 2.35,
-   "offset_x_game_sd_in": 0.82
+   "offset_x_game_sd_in": 0.82,
+   "offset_rel_z_in": 0.19,
+   "offset_rel_z_game_sd_in": 0.43,
+   "offset_rel_x_in": 2.19,
+   "offset_rel_x_game_sd_in": 1.07
   },
   {
    "season": 2009,
    "venue": "Tropicana Field",
-   "pitches": 23882,
+   "pitches": 23881,
    "scale_z_pct": 7.2,
    "offset_z_in": 0.18,
    "offset_z_game_sd_in": 0.36,
    "scale_x_pct": 9.8,
    "offset_x_in": 2.51,
-   "offset_x_game_sd_in": 0.45
+   "offset_x_game_sd_in": 0.45,
+   "offset_rel_z_in": -0.01,
+   "offset_rel_z_game_sd_in": 0.47,
+   "offset_rel_x_in": 0.55,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2009,
@@ -760,29 +1106,41 @@
    "offset_z_game_sd_in": 0.58,
    "scale_x_pct": 1.9,
    "offset_x_in": 0.98,
-   "offset_x_game_sd_in": 0.47
+   "offset_x_game_sd_in": 0.47,
+   "offset_rel_z_in": -1.15,
+   "offset_rel_z_game_sd_in": 0.68,
+   "offset_rel_x_in": 1.38,
+   "offset_rel_x_game_sd_in": 0.44
   },
   {
    "season": 2009,
    "venue": "Citi Field",
-   "pitches": 23596,
+   "pitches": 23595,
    "scale_z_pct": 1.9,
    "offset_z_in": 0.06,
    "offset_z_game_sd_in": 0.66,
    "scale_x_pct": 3.5,
    "offset_x_in": 1.14,
-   "offset_x_game_sd_in": 0.43
+   "offset_x_game_sd_in": 0.43,
+   "offset_rel_z_in": -0.86,
+   "offset_rel_z_game_sd_in": 0.38,
+   "offset_rel_x_in": -0.66,
+   "offset_rel_x_game_sd_in": 0.42
   },
   {
    "season": 2009,
    "venue": "Dodger Stadium",
-   "pitches": 24564,
+   "pitches": 24563,
    "scale_z_pct": -3.9,
    "offset_z_in": 4.29,
    "offset_z_game_sd_in": 1.93,
    "scale_x_pct": -3.9,
    "offset_x_in": -1.06,
-   "offset_x_game_sd_in": 0.38
+   "offset_x_game_sd_in": 0.38,
+   "offset_rel_z_in": -0.61,
+   "offset_rel_z_game_sd_in": 0.75,
+   "offset_rel_x_in": 3.26,
+   "offset_rel_x_game_sd_in": 0.47
   },
   {
    "season": 2009,
@@ -793,7 +1151,11 @@
    "offset_z_game_sd_in": 1.33,
    "scale_x_pct": -1.9,
    "offset_x_in": 0.0,
-   "offset_x_game_sd_in": 0.3
+   "offset_x_game_sd_in": 0.3,
+   "offset_rel_z_in": -3.47,
+   "offset_rel_z_game_sd_in": 0.84,
+   "offset_rel_x_in": -0.0,
+   "offset_rel_x_game_sd_in": 0.61
   },
   {
    "season": 2009,
@@ -804,7 +1166,11 @@
    "offset_z_game_sd_in": 1.29,
    "scale_x_pct": 4.4,
    "offset_x_in": -1.29,
-   "offset_x_game_sd_in": 0.76
+   "offset_x_game_sd_in": 0.76,
+   "offset_rel_z_in": 2.49,
+   "offset_rel_z_game_sd_in": 0.91,
+   "offset_rel_x_in": 0.35,
+   "offset_rel_x_game_sd_in": 0.68
   },
   {
    "season": 2010,
@@ -815,7 +1181,11 @@
    "offset_z_game_sd_in": 2.45,
    "scale_x_pct": 0.3,
    "offset_x_in": -0.39,
-   "offset_x_game_sd_in": 0.46
+   "offset_x_game_sd_in": 0.46,
+   "offset_rel_z_in": -1.06,
+   "offset_rel_z_game_sd_in": 0.82,
+   "offset_rel_x_in": 0.5,
+   "offset_rel_x_game_sd_in": 0.7
   },
   {
    "season": 2010,
@@ -826,7 +1196,11 @@
    "offset_z_game_sd_in": 0.85,
    "scale_x_pct": -4.0,
    "offset_x_in": 1.15,
-   "offset_x_game_sd_in": 0.8
+   "offset_x_game_sd_in": 0.8,
+   "offset_rel_z_in": 1.29,
+   "offset_rel_z_game_sd_in": 1.15,
+   "offset_rel_x_in": 0.51,
+   "offset_rel_x_game_sd_in": 1.44
   },
   {
    "season": 2010,
@@ -837,7 +1211,11 @@
    "offset_z_game_sd_in": 2.13,
    "scale_x_pct": -0.8,
    "offset_x_in": -0.79,
-   "offset_x_game_sd_in": 0.79
+   "offset_x_game_sd_in": 0.79,
+   "offset_rel_z_in": -2.89,
+   "offset_rel_z_game_sd_in": 0.9,
+   "offset_rel_x_in": -1.46,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2010,
@@ -848,7 +1226,11 @@
    "offset_z_game_sd_in": 0.54,
    "scale_x_pct": -0.5,
    "offset_x_in": -1.35,
-   "offset_x_game_sd_in": 1.03
+   "offset_x_game_sd_in": 1.03,
+   "offset_rel_z_in": -2.72,
+   "offset_rel_z_game_sd_in": 0.33,
+   "offset_rel_x_in": 2.07,
+   "offset_rel_x_game_sd_in": 1.11
   },
   {
    "season": 2010,
@@ -859,7 +1241,11 @@
    "offset_z_game_sd_in": 0.97,
    "scale_x_pct": -3.6,
    "offset_x_in": -2.29,
-   "offset_x_game_sd_in": 0.63
+   "offset_x_game_sd_in": 0.63,
+   "offset_rel_z_in": -1.47,
+   "offset_rel_z_game_sd_in": 0.52,
+   "offset_rel_x_in": -5.33,
+   "offset_rel_x_game_sd_in": 0.66
   },
   {
    "season": 2010,
@@ -870,7 +1256,11 @@
    "offset_z_game_sd_in": 1.81,
    "scale_x_pct": 5.4,
    "offset_x_in": 0.49,
-   "offset_x_game_sd_in": 0.46
+   "offset_x_game_sd_in": 0.46,
+   "offset_rel_z_in": -2.29,
+   "offset_rel_z_game_sd_in": 0.8,
+   "offset_rel_x_in": -0.61,
+   "offset_rel_x_game_sd_in": 0.65
   },
   {
    "season": 2010,
@@ -881,7 +1271,11 @@
    "offset_z_game_sd_in": 1.02,
    "scale_x_pct": -1.4,
    "offset_x_in": 1.6,
-   "offset_x_game_sd_in": 0.38
+   "offset_x_game_sd_in": 0.38,
+   "offset_rel_z_in": -0.85,
+   "offset_rel_z_game_sd_in": 0.6,
+   "offset_rel_x_in": 0.95,
+   "offset_rel_x_game_sd_in": 0.94
   },
   {
    "season": 2010,
@@ -892,7 +1286,11 @@
    "offset_z_game_sd_in": 0.77,
    "scale_x_pct": 4.2,
    "offset_x_in": -1.05,
-   "offset_x_game_sd_in": 0.39
+   "offset_x_game_sd_in": 0.39,
+   "offset_rel_z_in": 0.6,
+   "offset_rel_z_game_sd_in": 0.75,
+   "offset_rel_x_in": -1.27,
+   "offset_rel_x_game_sd_in": 0.56
   },
   {
    "season": 2010,
@@ -903,7 +1301,11 @@
    "offset_z_game_sd_in": 0.34,
    "scale_x_pct": -0.3,
    "offset_x_in": 0.41,
-   "offset_x_game_sd_in": 0.62
+   "offset_x_game_sd_in": 0.62,
+   "offset_rel_z_in": 0.09,
+   "offset_rel_z_game_sd_in": 0.8,
+   "offset_rel_x_in": 2.57,
+   "offset_rel_x_game_sd_in": 1.05
   },
   {
    "season": 2010,
@@ -914,7 +1316,11 @@
    "offset_z_game_sd_in": 0.19,
    "scale_x_pct": 0.2,
    "offset_x_in": 0.99,
-   "offset_x_game_sd_in": 0.53
+   "offset_x_game_sd_in": 0.53,
+   "offset_rel_z_in": 1.42,
+   "offset_rel_z_game_sd_in": 0.3,
+   "offset_rel_x_in": -1.39,
+   "offset_rel_x_game_sd_in": 0.16
   },
   {
    "season": 2010,
@@ -925,7 +1331,11 @@
    "offset_z_game_sd_in": 0.72,
    "scale_x_pct": 3.2,
    "offset_x_in": -0.43,
-   "offset_x_game_sd_in": 0.3
+   "offset_x_game_sd_in": 0.3,
+   "offset_rel_z_in": 1.27,
+   "offset_rel_z_game_sd_in": 0.47,
+   "offset_rel_x_in": -0.54,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2010,
@@ -936,7 +1346,11 @@
    "offset_z_game_sd_in": 0.88,
    "scale_x_pct": 0.9,
    "offset_x_in": 1.22,
-   "offset_x_game_sd_in": 0.55
+   "offset_x_game_sd_in": 0.55,
+   "offset_rel_z_in": 1.16,
+   "offset_rel_z_game_sd_in": 0.79,
+   "offset_rel_x_in": 0.92,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2010,
@@ -947,7 +1361,11 @@
    "offset_z_game_sd_in": 2.42,
    "scale_x_pct": 3.0,
    "offset_x_in": 0.48,
-   "offset_x_game_sd_in": 0.77
+   "offset_x_game_sd_in": 0.77,
+   "offset_rel_z_in": 0.27,
+   "offset_rel_z_game_sd_in": 1.0,
+   "offset_rel_x_in": -0.13,
+   "offset_rel_x_game_sd_in": 1.07
   },
   {
    "season": 2010,
@@ -958,7 +1376,11 @@
    "offset_z_game_sd_in": 2.24,
    "scale_x_pct": 2.8,
    "offset_x_in": 1.33,
-   "offset_x_game_sd_in": 1.45
+   "offset_x_game_sd_in": 1.45,
+   "offset_rel_z_in": -0.6,
+   "offset_rel_z_game_sd_in": 0.87,
+   "offset_rel_x_in": 1.25,
+   "offset_rel_x_game_sd_in": 3.9
   },
   {
    "season": 2010,
@@ -969,7 +1391,11 @@
    "offset_z_game_sd_in": 0.72,
    "scale_x_pct": 9.2,
    "offset_x_in": 3.12,
-   "offset_x_game_sd_in": 1.67
+   "offset_x_game_sd_in": 1.67,
+   "offset_rel_z_in": 0.49,
+   "offset_rel_z_game_sd_in": 1.18,
+   "offset_rel_x_in": 1.55,
+   "offset_rel_x_game_sd_in": 2.09
   },
   {
    "season": 2010,
@@ -980,7 +1406,11 @@
    "offset_z_game_sd_in": 0.84,
    "scale_x_pct": 0.6,
    "offset_x_in": -0.53,
-   "offset_x_game_sd_in": 0.49
+   "offset_x_game_sd_in": 0.49,
+   "offset_rel_z_in": 1.36,
+   "offset_rel_z_game_sd_in": 0.63,
+   "offset_rel_x_in": 0.29,
+   "offset_rel_x_game_sd_in": 0.35
   },
   {
    "season": 2010,
@@ -991,7 +1421,11 @@
    "offset_z_game_sd_in": 0.99,
    "scale_x_pct": 5.4,
    "offset_x_in": 0.25,
-   "offset_x_game_sd_in": 0.91
+   "offset_x_game_sd_in": 0.91,
+   "offset_rel_z_in": 0.51,
+   "offset_rel_z_game_sd_in": 0.46,
+   "offset_rel_x_in": 3.3,
+   "offset_rel_x_game_sd_in": 1.21
   },
   {
    "season": 2010,
@@ -1002,7 +1436,11 @@
    "offset_z_game_sd_in": 0.87,
    "scale_x_pct": -19.4,
    "offset_x_in": 1.46,
-   "offset_x_game_sd_in": 0.5
+   "offset_x_game_sd_in": 0.5,
+   "offset_rel_z_in": 1.36,
+   "offset_rel_z_game_sd_in": 0.47,
+   "offset_rel_x_in": 1.39,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2010,
@@ -1013,7 +1451,11 @@
    "offset_z_game_sd_in": 1.89,
    "scale_x_pct": 1.3,
    "offset_x_in": 1.9,
-   "offset_x_game_sd_in": 0.5
+   "offset_x_game_sd_in": 0.5,
+   "offset_rel_z_in": 0.45,
+   "offset_rel_z_game_sd_in": 1.5,
+   "offset_rel_x_in": -2.1,
+   "offset_rel_x_game_sd_in": 0.42
   },
   {
    "season": 2010,
@@ -1024,7 +1466,11 @@
    "offset_z_game_sd_in": 1.35,
    "scale_x_pct": 1.2,
    "offset_x_in": -0.71,
-   "offset_x_game_sd_in": 0.48
+   "offset_x_game_sd_in": 0.48,
+   "offset_rel_z_in": 2.26,
+   "offset_rel_z_game_sd_in": 0.79,
+   "offset_rel_x_in": 0.21,
+   "offset_rel_x_game_sd_in": 0.99
   },
   {
    "season": 2010,
@@ -1035,18 +1481,26 @@
    "offset_z_game_sd_in": 2.32,
    "scale_x_pct": 1.9,
    "offset_x_in": -0.48,
-   "offset_x_game_sd_in": 0.29
+   "offset_x_game_sd_in": 0.29,
+   "offset_rel_z_in": -2.36,
+   "offset_rel_z_game_sd_in": 0.67,
+   "offset_rel_x_in": 0.4,
+   "offset_rel_x_game_sd_in": 0.35
   },
   {
    "season": 2010,
    "venue": "Wrigley Field",
-   "pitches": 23619,
+   "pitches": 23617,
    "scale_z_pct": -0.9,
    "offset_z_in": 0.35,
    "offset_z_game_sd_in": 0.97,
    "scale_x_pct": -0.9,
    "offset_x_in": -0.5,
-   "offset_x_game_sd_in": 0.37
+   "offset_x_game_sd_in": 0.37,
+   "offset_rel_z_in": 0.77,
+   "offset_rel_z_game_sd_in": 0.53,
+   "offset_rel_x_in": -2.26,
+   "offset_rel_x_game_sd_in": 0.93
   },
   {
    "season": 2010,
@@ -1057,7 +1511,11 @@
    "offset_z_game_sd_in": 1.65,
    "scale_x_pct": -0.6,
    "offset_x_in": -0.19,
-   "offset_x_game_sd_in": 0.26
+   "offset_x_game_sd_in": 0.26,
+   "offset_rel_z_in": -3.56,
+   "offset_rel_z_game_sd_in": 0.62,
+   "offset_rel_x_in": -0.37,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2010,
@@ -1068,7 +1526,11 @@
    "offset_z_game_sd_in": 1.99,
    "scale_x_pct": -4.3,
    "offset_x_in": -0.45,
-   "offset_x_game_sd_in": 0.49
+   "offset_x_game_sd_in": 0.49,
+   "offset_rel_z_in": 0.88,
+   "offset_rel_z_game_sd_in": 0.4,
+   "offset_rel_x_in": -2.14,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2010,
@@ -1079,7 +1541,11 @@
    "offset_z_game_sd_in": 1.47,
    "scale_x_pct": 0.6,
    "offset_x_in": -1.17,
-   "offset_x_game_sd_in": 0.56
+   "offset_x_game_sd_in": 0.56,
+   "offset_rel_z_in": 2.41,
+   "offset_rel_z_game_sd_in": 0.65,
+   "offset_rel_x_in": -0.58,
+   "offset_rel_x_game_sd_in": 0.41
   },
   {
    "season": 2010,
@@ -1090,7 +1556,11 @@
    "offset_z_game_sd_in": 0.72,
    "scale_x_pct": -2.3,
    "offset_x_in": 1.91,
-   "offset_x_game_sd_in": 0.44
+   "offset_x_game_sd_in": 0.44,
+   "offset_rel_z_in": -0.21,
+   "offset_rel_z_game_sd_in": 0.61,
+   "offset_rel_x_in": 0.79,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2010,
@@ -1101,7 +1571,11 @@
    "offset_z_game_sd_in": 1.56,
    "scale_x_pct": -3.2,
    "offset_x_in": -3.06,
-   "offset_x_game_sd_in": 0.46
+   "offset_x_game_sd_in": 0.46,
+   "offset_rel_z_in": 0.97,
+   "offset_rel_z_game_sd_in": 0.54,
+   "offset_rel_x_in": -0.29,
+   "offset_rel_x_game_sd_in": 1.49
   },
   {
    "season": 2010,
@@ -1112,7 +1586,11 @@
    "offset_z_game_sd_in": 3.77,
    "scale_x_pct": 1.0,
    "offset_x_in": -0.77,
-   "offset_x_game_sd_in": 0.62
+   "offset_x_game_sd_in": 0.62,
+   "offset_rel_z_in": -0.07,
+   "offset_rel_z_game_sd_in": 1.82,
+   "offset_rel_x_in": -0.25,
+   "offset_rel_x_game_sd_in": 0.5
   },
   {
    "season": 2010,
@@ -1123,7 +1601,11 @@
    "offset_z_game_sd_in": 0.95,
    "scale_x_pct": 3.1,
    "offset_x_in": -1.81,
-   "offset_x_game_sd_in": 0.76
+   "offset_x_game_sd_in": 0.76,
+   "offset_rel_z_in": 2.07,
+   "offset_rel_z_game_sd_in": 0.73,
+   "offset_rel_x_in": -0.11,
+   "offset_rel_x_game_sd_in": 0.48
   },
   {
    "season": 2010,
@@ -1134,7 +1616,11 @@
    "offset_z_game_sd_in": 2.6,
    "scale_x_pct": -3.2,
    "offset_x_in": -0.26,
-   "offset_x_game_sd_in": 0.55
+   "offset_x_game_sd_in": 0.55,
+   "offset_rel_z_in": -2.34,
+   "offset_rel_z_game_sd_in": 0.76,
+   "offset_rel_x_in": 2.11,
+   "offset_rel_x_game_sd_in": 0.58
   },
   {
    "season": 2011,
@@ -1145,7 +1631,11 @@
    "offset_z_game_sd_in": 1.28,
    "scale_x_pct": -2.4,
    "offset_x_in": -1.02,
-   "offset_x_game_sd_in": 0.52
+   "offset_x_game_sd_in": 0.52,
+   "offset_rel_z_in": -0.42,
+   "offset_rel_z_game_sd_in": 1.33,
+   "offset_rel_x_in": -0.88,
+   "offset_rel_x_game_sd_in": 0.95
   },
   {
    "season": 2011,
@@ -1156,7 +1646,11 @@
    "offset_z_game_sd_in": 0.59,
    "scale_x_pct": -0.7,
    "offset_x_in": 0.34,
-   "offset_x_game_sd_in": 0.72
+   "offset_x_game_sd_in": 0.72,
+   "offset_rel_z_in": 0.32,
+   "offset_rel_z_game_sd_in": 0.55,
+   "offset_rel_x_in": -0.23,
+   "offset_rel_x_game_sd_in": 0.46
   },
   {
    "season": 2011,
@@ -1167,7 +1661,11 @@
    "offset_z_game_sd_in": 0.83,
    "scale_x_pct": 5.3,
    "offset_x_in": 0.11,
-   "offset_x_game_sd_in": 0.79
+   "offset_x_game_sd_in": 0.79,
+   "offset_rel_z_in": 1.67,
+   "offset_rel_z_game_sd_in": 0.41,
+   "offset_rel_x_in": 1.8,
+   "offset_rel_x_game_sd_in": 0.79
   },
   {
    "season": 2011,
@@ -1178,7 +1676,11 @@
    "offset_z_game_sd_in": 0.61,
    "scale_x_pct": 1.0,
    "offset_x_in": 0.8,
-   "offset_x_game_sd_in": 0.41
+   "offset_x_game_sd_in": 0.41,
+   "offset_rel_z_in": 0.76,
+   "offset_rel_z_game_sd_in": 0.41,
+   "offset_rel_x_in": -0.94,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2011,
@@ -1189,7 +1691,11 @@
    "offset_z_game_sd_in": 1.04,
    "scale_x_pct": -1.3,
    "offset_x_in": -2.36,
-   "offset_x_game_sd_in": 0.92
+   "offset_x_game_sd_in": 0.92,
+   "offset_rel_z_in": -1.03,
+   "offset_rel_z_game_sd_in": 1.02,
+   "offset_rel_x_in": -0.87,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2011,
@@ -1200,7 +1706,11 @@
    "offset_z_game_sd_in": 0.78,
    "scale_x_pct": -4.9,
    "offset_x_in": -1.34,
-   "offset_x_game_sd_in": 0.16
+   "offset_x_game_sd_in": 0.16,
+   "offset_rel_z_in": -1.22,
+   "offset_rel_z_game_sd_in": 0.34,
+   "offset_rel_x_in": 0.15,
+   "offset_rel_x_game_sd_in": 0.65
   },
   {
    "season": 2011,
@@ -1211,7 +1721,11 @@
    "offset_z_game_sd_in": 0.66,
    "scale_x_pct": -19.1,
    "offset_x_in": 1.16,
-   "offset_x_game_sd_in": 0.43
+   "offset_x_game_sd_in": 0.43,
+   "offset_rel_z_in": 1.51,
+   "offset_rel_z_game_sd_in": 0.07,
+   "offset_rel_x_in": 1.34,
+   "offset_rel_x_game_sd_in": 0.1
   },
   {
    "season": 2011,
@@ -1222,7 +1736,11 @@
    "offset_z_game_sd_in": 0.37,
    "scale_x_pct": 9.5,
    "offset_x_in": 3.41,
-   "offset_x_game_sd_in": 0.43
+   "offset_x_game_sd_in": 0.43,
+   "offset_rel_z_in": -0.19,
+   "offset_rel_z_game_sd_in": 0.41,
+   "offset_rel_x_in": -1.9,
+   "offset_rel_x_game_sd_in": 0.45
   },
   {
    "season": 2011,
@@ -1233,7 +1751,11 @@
    "offset_z_game_sd_in": 0.7,
    "scale_x_pct": -0.4,
    "offset_x_in": 3.1,
-   "offset_x_game_sd_in": 1.04
+   "offset_x_game_sd_in": 1.04,
+   "offset_rel_z_in": 0.94,
+   "offset_rel_z_game_sd_in": 0.46,
+   "offset_rel_x_in": 0.41,
+   "offset_rel_x_game_sd_in": 0.5
   },
   {
    "season": 2011,
@@ -1244,7 +1766,11 @@
    "offset_z_game_sd_in": 3.26,
    "scale_x_pct": -2.9,
    "offset_x_in": -0.42,
-   "offset_x_game_sd_in": 0.49
+   "offset_x_game_sd_in": 0.49,
+   "offset_rel_z_in": 0.68,
+   "offset_rel_z_game_sd_in": 0.58,
+   "offset_rel_x_in": -0.59,
+   "offset_rel_x_game_sd_in": 0.51
   },
   {
    "season": 2011,
@@ -1255,7 +1781,11 @@
    "offset_z_game_sd_in": 0.82,
    "scale_x_pct": 3.0,
    "offset_x_in": -2.35,
-   "offset_x_game_sd_in": 0.53
+   "offset_x_game_sd_in": 0.53,
+   "offset_rel_z_in": 2.25,
+   "offset_rel_z_game_sd_in": 0.57,
+   "offset_rel_x_in": 0.36,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2011,
@@ -1266,7 +1796,11 @@
    "offset_z_game_sd_in": 2.82,
    "scale_x_pct": 0.8,
    "offset_x_in": -0.95,
-   "offset_x_game_sd_in": 0.49
+   "offset_x_game_sd_in": 0.49,
+   "offset_rel_z_in": -0.48,
+   "offset_rel_z_game_sd_in": 0.87,
+   "offset_rel_x_in": 0.59,
+   "offset_rel_x_game_sd_in": 0.15
   },
   {
    "season": 2011,
@@ -1277,7 +1811,11 @@
    "offset_z_game_sd_in": 0.74,
    "scale_x_pct": 5.5,
    "offset_x_in": 0.51,
-   "offset_x_game_sd_in": 1.08
+   "offset_x_game_sd_in": 1.08,
+   "offset_rel_z_in": -0.85,
+   "offset_rel_z_game_sd_in": 0.78,
+   "offset_rel_x_in": -0.15,
+   "offset_rel_x_game_sd_in": 0.84
   },
   {
    "season": 2011,
@@ -1288,7 +1826,11 @@
    "offset_z_game_sd_in": 0.97,
    "scale_x_pct": -1.7,
    "offset_x_in": -1.55,
-   "offset_x_game_sd_in": 0.2
+   "offset_x_game_sd_in": 0.2,
+   "offset_rel_z_in": -1.52,
+   "offset_rel_z_game_sd_in": 0.51,
+   "offset_rel_x_in": -0.97,
+   "offset_rel_x_game_sd_in": 0.29
   },
   {
    "season": 2011,
@@ -1299,7 +1841,11 @@
    "offset_z_game_sd_in": 0.58,
    "scale_x_pct": 2.8,
    "offset_x_in": -0.35,
-   "offset_x_game_sd_in": 0.7
+   "offset_x_game_sd_in": 0.7,
+   "offset_rel_z_in": 1.42,
+   "offset_rel_z_game_sd_in": 0.5,
+   "offset_rel_x_in": -0.07,
+   "offset_rel_x_game_sd_in": 0.69
   },
   {
    "season": 2011,
@@ -1310,29 +1856,41 @@
    "offset_z_game_sd_in": 0.56,
    "scale_x_pct": -0.1,
    "offset_x_in": -0.5,
-   "offset_x_game_sd_in": 0.56
+   "offset_x_game_sd_in": 0.56,
+   "offset_rel_z_in": -0.25,
+   "offset_rel_z_game_sd_in": 0.4,
+   "offset_rel_x_in": 0.57,
+   "offset_rel_x_game_sd_in": 0.39
   },
   {
    "season": 2011,
    "venue": "Oriole Park at Camden Yards",
-   "pitches": 23715,
-   "scale_z_pct": -1.1,
+   "pitches": 23714,
+   "scale_z_pct": -1.0,
    "offset_z_in": 1.22,
    "offset_z_game_sd_in": 1.07,
    "scale_x_pct": 3.2,
    "offset_x_in": 1.41,
-   "offset_x_game_sd_in": 0.54
+   "offset_x_game_sd_in": 0.54,
+   "offset_rel_z_in": 2.65,
+   "offset_rel_z_game_sd_in": 0.78,
+   "offset_rel_x_in": -0.03,
+   "offset_rel_x_game_sd_in": 0.97
   },
   {
    "season": 2011,
    "venue": "PETCO Park",
    "pitches": 23230,
    "scale_z_pct": 3.1,
-   "offset_z_in": -2.05,
+   "offset_z_in": -2.04,
    "offset_z_game_sd_in": 1.68,
    "scale_x_pct": 0.8,
    "offset_x_in": -1.19,
-   "offset_x_game_sd_in": 0.26
+   "offset_x_game_sd_in": 0.26,
+   "offset_rel_z_in": -2.38,
+   "offset_rel_z_game_sd_in": 0.71,
+   "offset_rel_x_in": 0.79,
+   "offset_rel_x_game_sd_in": 0.47
   },
   {
    "season": 2011,
@@ -1343,7 +1901,11 @@
    "offset_z_game_sd_in": 0.56,
    "scale_x_pct": -2.4,
    "offset_x_in": 0.9,
-   "offset_x_game_sd_in": 0.35
+   "offset_x_game_sd_in": 0.35,
+   "offset_rel_z_in": -0.47,
+   "offset_rel_z_game_sd_in": 0.44,
+   "offset_rel_x_in": 0.23,
+   "offset_rel_x_game_sd_in": 0.48
   },
   {
    "season": 2011,
@@ -1354,7 +1916,11 @@
    "offset_z_game_sd_in": 1.81,
    "scale_x_pct": -1.9,
    "offset_x_in": -1.33,
-   "offset_x_game_sd_in": 0.9
+   "offset_x_game_sd_in": 0.9,
+   "offset_rel_z_in": -2.56,
+   "offset_rel_z_game_sd_in": 0.73,
+   "offset_rel_x_in": 0.36,
+   "offset_rel_x_game_sd_in": 0.4
   },
   {
    "season": 2011,
@@ -1365,7 +1931,11 @@
    "offset_z_game_sd_in": 0.21,
    "scale_x_pct": 0.9,
    "offset_x_in": 0.35,
-   "offset_x_game_sd_in": 0.43
+   "offset_x_game_sd_in": 0.43,
+   "offset_rel_z_in": -0.61,
+   "offset_rel_z_game_sd_in": 0.45,
+   "offset_rel_x_in": 0.19,
+   "offset_rel_x_game_sd_in": 0.4
   },
   {
    "season": 2011,
@@ -1376,7 +1946,11 @@
    "offset_z_game_sd_in": 1.44,
    "scale_x_pct": -3.3,
    "offset_x_in": -0.51,
-   "offset_x_game_sd_in": 0.29
+   "offset_x_game_sd_in": 0.29,
+   "offset_rel_z_in": -2.8,
+   "offset_rel_z_game_sd_in": 0.63,
+   "offset_rel_x_in": -0.45,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2011,
@@ -1387,7 +1961,11 @@
    "offset_z_game_sd_in": 0.13,
    "scale_x_pct": 5.3,
    "offset_x_in": 3.96,
-   "offset_x_game_sd_in": 0.42
+   "offset_x_game_sd_in": 0.42,
+   "offset_rel_z_in": 0.45,
+   "offset_rel_z_game_sd_in": 0.09,
+   "offset_rel_x_in": 0.76,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2011,
@@ -1398,7 +1976,11 @@
    "offset_z_game_sd_in": 0.98,
    "scale_x_pct": -0.0,
    "offset_x_in": -1.65,
-   "offset_x_game_sd_in": 0.67
+   "offset_x_game_sd_in": 0.67,
+   "offset_rel_z_in": 0.87,
+   "offset_rel_z_game_sd_in": 1.13,
+   "offset_rel_x_in": -0.82,
+   "offset_rel_x_game_sd_in": 1.37
   },
   {
    "season": 2011,
@@ -1409,7 +1991,11 @@
    "offset_z_game_sd_in": 2.51,
    "scale_x_pct": -0.2,
    "offset_x_in": -0.3,
-   "offset_x_game_sd_in": 0.44
+   "offset_x_game_sd_in": 0.44,
+   "offset_rel_z_in": -0.72,
+   "offset_rel_z_game_sd_in": 0.74,
+   "offset_rel_x_in": 0.56,
+   "offset_rel_x_game_sd_in": 0.45
   },
   {
    "season": 2011,
@@ -1420,7 +2006,11 @@
    "offset_z_game_sd_in": 0.71,
    "scale_x_pct": -2.1,
    "offset_x_in": 2.35,
-   "offset_x_game_sd_in": 0.47
+   "offset_x_game_sd_in": 0.47,
+   "offset_rel_z_in": 0.45,
+   "offset_rel_z_game_sd_in": 0.59,
+   "offset_rel_x_in": -0.98,
+   "offset_rel_x_game_sd_in": 1.44
   },
   {
    "season": 2011,
@@ -1431,7 +2021,11 @@
    "offset_z_game_sd_in": 0.6,
    "scale_x_pct": -3.2,
    "offset_x_in": -1.02,
-   "offset_x_game_sd_in": 0.67
+   "offset_x_game_sd_in": 0.67,
+   "offset_rel_z_in": 0.44,
+   "offset_rel_z_game_sd_in": 0.46,
+   "offset_rel_x_in": 0.78,
+   "offset_rel_x_game_sd_in": 0.8
   },
   {
    "season": 2011,
@@ -1442,18 +2036,26 @@
    "offset_z_game_sd_in": 0.35,
    "scale_x_pct": 1.2,
    "offset_x_in": -0.76,
-   "offset_x_game_sd_in": 0.39
+   "offset_x_game_sd_in": 0.39,
+   "offset_rel_z_in": 0.81,
+   "offset_rel_z_game_sd_in": 0.65,
+   "offset_rel_x_in": 0.35,
+   "offset_rel_x_game_sd_in": 0.67
   },
   {
    "season": 2011,
    "venue": "Angel Stadium of Anaheim",
    "pitches": 22776,
-   "scale_z_pct": 3.5,
+   "scale_z_pct": 3.4,
    "offset_z_in": 0.45,
    "offset_z_game_sd_in": 0.18,
    "scale_x_pct": 4.0,
    "offset_x_in": -0.89,
-   "offset_x_game_sd_in": 0.24
+   "offset_x_game_sd_in": 0.24,
+   "offset_rel_z_in": 0.55,
+   "offset_rel_z_game_sd_in": 0.4,
+   "offset_rel_x_in": 0.57,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2011,
@@ -1464,7 +2066,11 @@
    "offset_z_game_sd_in": 0.62,
    "scale_x_pct": 3.7,
    "offset_x_in": -0.06,
-   "offset_x_game_sd_in": 0.54
+   "offset_x_game_sd_in": 0.54,
+   "offset_rel_z_in": -0.46,
+   "offset_rel_z_game_sd_in": 0.41,
+   "offset_rel_x_in": -1.05,
+   "offset_rel_x_game_sd_in": 0.55
   },
   {
    "season": 2012,
@@ -1475,7 +2081,11 @@
    "offset_z_game_sd_in": 0.26,
    "scale_x_pct": 5.5,
    "offset_x_in": 0.32,
-   "offset_x_game_sd_in": 0.39
+   "offset_x_game_sd_in": 0.39,
+   "offset_rel_z_in": 0.64,
+   "offset_rel_z_game_sd_in": 0.3,
+   "offset_rel_x_in": 0.31,
+   "offset_rel_x_game_sd_in": 0.35
   },
   {
    "season": 2012,
@@ -1486,7 +2096,11 @@
    "offset_z_game_sd_in": 0.61,
    "scale_x_pct": 3.3,
    "offset_x_in": -0.69,
-   "offset_x_game_sd_in": 0.56
+   "offset_x_game_sd_in": 0.56,
+   "offset_rel_z_in": -0.68,
+   "offset_rel_z_game_sd_in": 0.58,
+   "offset_rel_x_in": -1.84,
+   "offset_rel_x_game_sd_in": 0.36
   },
   {
    "season": 2012,
@@ -1497,7 +2111,11 @@
    "offset_z_game_sd_in": 0.97,
    "scale_x_pct": 0.6,
    "offset_x_in": -0.84,
-   "offset_x_game_sd_in": 0.5
+   "offset_x_game_sd_in": 0.5,
+   "offset_rel_z_in": 0.16,
+   "offset_rel_z_game_sd_in": 0.47,
+   "offset_rel_x_in": 1.24,
+   "offset_rel_x_game_sd_in": 0.54
   },
   {
    "season": 2012,
@@ -1508,7 +2126,11 @@
    "offset_z_game_sd_in": 0.54,
    "scale_x_pct": 5.7,
    "offset_x_in": 1.94,
-   "offset_x_game_sd_in": 0.26
+   "offset_x_game_sd_in": 0.26,
+   "offset_rel_z_in": 0.24,
+   "offset_rel_z_game_sd_in": 0.48,
+   "offset_rel_x_in": -1.49,
+   "offset_rel_x_game_sd_in": 0.43
   },
   {
    "season": 2012,
@@ -1519,7 +2141,11 @@
    "offset_z_game_sd_in": 1.1,
    "scale_x_pct": 0.0,
    "offset_x_in": 1.21,
-   "offset_x_game_sd_in": 0.53
+   "offset_x_game_sd_in": 0.53,
+   "offset_rel_z_in": -0.4,
+   "offset_rel_z_game_sd_in": 0.71,
+   "offset_rel_x_in": 0.76,
+   "offset_rel_x_game_sd_in": 1.07
   },
   {
    "season": 2012,
@@ -1530,7 +2156,11 @@
    "offset_z_game_sd_in": 0.54,
    "scale_x_pct": -1.8,
    "offset_x_in": -1.89,
-   "offset_x_game_sd_in": 0.26
+   "offset_x_game_sd_in": 0.26,
+   "offset_rel_z_in": 0.66,
+   "offset_rel_z_game_sd_in": 0.8,
+   "offset_rel_x_in": -0.51,
+   "offset_rel_x_game_sd_in": 0.4
   },
   {
    "season": 2012,
@@ -1541,7 +2171,11 @@
    "offset_z_game_sd_in": 0.66,
    "scale_x_pct": 0.3,
    "offset_x_in": 0.62,
-   "offset_x_game_sd_in": 0.46
+   "offset_x_game_sd_in": 0.46,
+   "offset_rel_z_in": 0.47,
+   "offset_rel_z_game_sd_in": 0.37,
+   "offset_rel_x_in": -0.18,
+   "offset_rel_x_game_sd_in": 0.41
   },
   {
    "season": 2012,
@@ -1552,7 +2186,11 @@
    "offset_z_game_sd_in": 1.13,
    "scale_x_pct": -1.7,
    "offset_x_in": 0.55,
-   "offset_x_game_sd_in": 0.39
+   "offset_x_game_sd_in": 0.39,
+   "offset_rel_z_in": -0.34,
+   "offset_rel_z_game_sd_in": 1.54,
+   "offset_rel_x_in": 1.37,
+   "offset_rel_x_game_sd_in": 1.31
   },
   {
    "season": 2012,
@@ -1563,7 +2201,11 @@
    "offset_z_game_sd_in": 0.78,
    "scale_x_pct": 1.8,
    "offset_x_in": 1.63,
-   "offset_x_game_sd_in": 0.85
+   "offset_x_game_sd_in": 0.85,
+   "offset_rel_z_in": 1.7,
+   "offset_rel_z_game_sd_in": 0.42,
+   "offset_rel_x_in": -1.25,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2012,
@@ -1574,7 +2216,11 @@
    "offset_z_game_sd_in": 0.92,
    "scale_x_pct": 1.2,
    "offset_x_in": 0.41,
-   "offset_x_game_sd_in": 0.85
+   "offset_x_game_sd_in": 0.85,
+   "offset_rel_z_in": 0.12,
+   "offset_rel_z_game_sd_in": 0.72,
+   "offset_rel_x_in": 0.73,
+   "offset_rel_x_game_sd_in": 0.44
   },
   {
    "season": 2012,
@@ -1585,7 +2231,11 @@
    "offset_z_game_sd_in": 0.23,
    "scale_x_pct": 4.5,
    "offset_x_in": 3.86,
-   "offset_x_game_sd_in": 0.4
+   "offset_x_game_sd_in": 0.4,
+   "offset_rel_z_in": -0.89,
+   "offset_rel_z_game_sd_in": 0.0,
+   "offset_rel_x_in": 2.75,
+   "offset_rel_x_game_sd_in": 0.19
   },
   {
    "season": 2012,
@@ -1596,7 +2246,11 @@
    "offset_z_game_sd_in": 0.0,
    "scale_x_pct": 2.4,
    "offset_x_in": -0.26,
-   "offset_x_game_sd_in": 0.29
+   "offset_x_game_sd_in": 0.29,
+   "offset_rel_z_in": 0.28,
+   "offset_rel_z_game_sd_in": 0.16,
+   "offset_rel_x_in": -0.8,
+   "offset_rel_x_game_sd_in": 0.65
   },
   {
    "season": 2012,
@@ -1607,7 +2261,11 @@
    "offset_z_game_sd_in": 0.23,
    "scale_x_pct": 7.8,
    "offset_x_in": 3.41,
-   "offset_x_game_sd_in": 0.31
+   "offset_x_game_sd_in": 0.31,
+   "offset_rel_z_in": -0.52,
+   "offset_rel_z_game_sd_in": 0.42,
+   "offset_rel_x_in": 1.05,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2012,
@@ -1618,7 +2276,11 @@
    "offset_z_game_sd_in": 0.79,
    "scale_x_pct": 3.7,
    "offset_x_in": -0.52,
-   "offset_x_game_sd_in": 0.37
+   "offset_x_game_sd_in": 0.37,
+   "offset_rel_z_in": 1.9,
+   "offset_rel_z_game_sd_in": 0.43,
+   "offset_rel_x_in": 0.66,
+   "offset_rel_x_game_sd_in": 0.38
   },
   {
    "season": 2012,
@@ -1629,7 +2291,11 @@
    "offset_z_game_sd_in": 0.28,
    "scale_x_pct": 1.4,
    "offset_x_in": 0.21,
-   "offset_x_game_sd_in": 0.19
+   "offset_x_game_sd_in": 0.19,
+   "offset_rel_z_in": -0.2,
+   "offset_rel_z_game_sd_in": 0.75,
+   "offset_rel_x_in": 0.67,
+   "offset_rel_x_game_sd_in": 1.08
   },
   {
    "season": 2012,
@@ -1640,7 +2306,11 @@
    "offset_z_game_sd_in": 0.6,
    "scale_x_pct": -0.5,
    "offset_x_in": 0.02,
-   "offset_x_game_sd_in": 0.74
+   "offset_x_game_sd_in": 0.74,
+   "offset_rel_z_in": -0.7,
+   "offset_rel_z_game_sd_in": 0.21,
+   "offset_rel_x_in": -0.92,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2012,
@@ -1651,7 +2321,11 @@
    "offset_z_game_sd_in": 0.91,
    "scale_x_pct": -2.2,
    "offset_x_in": 1.66,
-   "offset_x_game_sd_in": 0.54
+   "offset_x_game_sd_in": 0.54,
+   "offset_rel_z_in": -1.36,
+   "offset_rel_z_game_sd_in": 0.51,
+   "offset_rel_x_in": -0.37,
+   "offset_rel_x_game_sd_in": 0.53
   },
   {
    "season": 2012,
@@ -1662,7 +2336,11 @@
    "offset_z_game_sd_in": 2.66,
    "scale_x_pct": -2.8,
    "offset_x_in": -1.2,
-   "offset_x_game_sd_in": 0.58
+   "offset_x_game_sd_in": 0.58,
+   "offset_rel_z_in": 0.13,
+   "offset_rel_z_game_sd_in": 1.05,
+   "offset_rel_x_in": 0.11,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2012,
@@ -1673,18 +2351,26 @@
    "offset_z_game_sd_in": 0.77,
    "scale_x_pct": 2.5,
    "offset_x_in": -2.71,
-   "offset_x_game_sd_in": 0.47
+   "offset_x_game_sd_in": 0.47,
+   "offset_rel_z_in": 0.17,
+   "offset_rel_z_game_sd_in": 0.36,
+   "offset_rel_x_in": -0.49,
+   "offset_rel_x_game_sd_in": 0.67
   },
   {
    "season": 2012,
    "venue": "Coors Field",
-   "pitches": 24019,
+   "pitches": 24017,
    "scale_z_pct": -19.1,
    "offset_z_in": 0.22,
    "offset_z_game_sd_in": 0.82,
    "scale_x_pct": -19.0,
    "offset_x_in": 1.03,
-   "offset_x_game_sd_in": 0.49
+   "offset_x_game_sd_in": 0.49,
+   "offset_rel_z_in": 1.46,
+   "offset_rel_z_game_sd_in": 0.49,
+   "offset_rel_x_in": 1.95,
+   "offset_rel_x_game_sd_in": 0.72
   },
   {
    "season": 2012,
@@ -1695,7 +2381,11 @@
    "offset_z_game_sd_in": 1.14,
    "scale_x_pct": -5.3,
    "offset_x_in": -1.77,
-   "offset_x_game_sd_in": 0.27
+   "offset_x_game_sd_in": 0.27,
+   "offset_rel_z_in": 0.53,
+   "offset_rel_z_game_sd_in": 0.5,
+   "offset_rel_x_in": -1.56,
+   "offset_rel_x_game_sd_in": 0.42
   },
   {
    "season": 2012,
@@ -1706,7 +2396,11 @@
    "offset_z_game_sd_in": 0.78,
    "scale_x_pct": 0.5,
    "offset_x_in": -0.25,
-   "offset_x_game_sd_in": 0.78
+   "offset_x_game_sd_in": 0.78,
+   "offset_rel_z_in": 1.29,
+   "offset_rel_z_game_sd_in": 0.39,
+   "offset_rel_x_in": 0.54,
+   "offset_rel_x_game_sd_in": 0.92
   },
   {
    "season": 2012,
@@ -1717,7 +2411,11 @@
    "offset_z_game_sd_in": 0.65,
    "scale_x_pct": 2.6,
    "offset_x_in": -0.88,
-   "offset_x_game_sd_in": 0.68
+   "offset_x_game_sd_in": 0.68,
+   "offset_rel_z_in": -0.5,
+   "offset_rel_z_game_sd_in": 0.38,
+   "offset_rel_x_in": 1.1,
+   "offset_rel_x_game_sd_in": 0.15
   },
   {
    "season": 2012,
@@ -1728,7 +2426,11 @@
    "offset_z_game_sd_in": 0.8,
    "scale_x_pct": -3.0,
    "offset_x_in": -3.01,
-   "offset_x_game_sd_in": 0.53
+   "offset_x_game_sd_in": 0.53,
+   "offset_rel_z_in": -0.47,
+   "offset_rel_z_game_sd_in": 0.45,
+   "offset_rel_x_in": -0.41,
+   "offset_rel_x_game_sd_in": 0.95
   },
   {
    "season": 2012,
@@ -1739,7 +2441,11 @@
    "offset_z_game_sd_in": 0.6,
    "scale_x_pct": -4.9,
    "offset_x_in": -1.94,
-   "offset_x_game_sd_in": 0.85
+   "offset_x_game_sd_in": 0.85,
+   "offset_rel_z_in": -0.63,
+   "offset_rel_z_game_sd_in": 0.39,
+   "offset_rel_x_in": -1.97,
+   "offset_rel_x_game_sd_in": 0.79
   },
   {
    "season": 2012,
@@ -1750,7 +2456,11 @@
    "offset_z_game_sd_in": 2.5,
    "scale_x_pct": -3.2,
    "offset_x_in": -0.91,
-   "offset_x_game_sd_in": 0.8
+   "offset_x_game_sd_in": 0.8,
+   "offset_rel_z_in": -1.76,
+   "offset_rel_z_game_sd_in": 1.22,
+   "offset_rel_x_in": -1.08,
+   "offset_rel_x_game_sd_in": 1.29
   },
   {
    "season": 2012,
@@ -1761,7 +2471,11 @@
    "offset_z_game_sd_in": 0.76,
    "scale_x_pct": -2.6,
    "offset_x_in": -0.89,
-   "offset_x_game_sd_in": 0.77
+   "offset_x_game_sd_in": 0.77,
+   "offset_rel_z_in": -0.15,
+   "offset_rel_z_game_sd_in": 0.47,
+   "offset_rel_x_in": 0.03,
+   "offset_rel_x_game_sd_in": 0.4
   },
   {
    "season": 2012,
@@ -1772,7 +2486,11 @@
    "offset_z_game_sd_in": 1.24,
    "scale_x_pct": -1.8,
    "offset_x_in": -0.7,
-   "offset_x_game_sd_in": 0.18
+   "offset_x_game_sd_in": 0.18,
+   "offset_rel_z_in": -2.07,
+   "offset_rel_z_game_sd_in": 0.7,
+   "offset_rel_x_in": -0.41,
+   "offset_rel_x_game_sd_in": 0.39
   },
   {
    "season": 2012,
@@ -1783,7 +2501,11 @@
    "offset_z_game_sd_in": 0.41,
    "scale_x_pct": 3.1,
    "offset_x_in": -0.84,
-   "offset_x_game_sd_in": 0.37
+   "offset_x_game_sd_in": 0.37,
+   "offset_rel_z_in": 1.17,
+   "offset_rel_z_game_sd_in": 0.26,
+   "offset_rel_x_in": 0.04,
+   "offset_rel_x_game_sd_in": 0.92
   },
   {
    "season": 2012,
@@ -1794,7 +2516,11 @@
    "offset_z_game_sd_in": 0.57,
    "scale_x_pct": 2.0,
    "offset_x_in": 2.3,
-   "offset_x_game_sd_in": 0.26
+   "offset_x_game_sd_in": 0.26,
+   "offset_rel_z_in": -0.47,
+   "offset_rel_z_game_sd_in": 0.61,
+   "offset_rel_x_in": -0.32,
+   "offset_rel_x_game_sd_in": 0.62
   },
   {
    "season": 2013,
@@ -1805,7 +2531,11 @@
    "offset_z_game_sd_in": 0.36,
    "scale_x_pct": 6.4,
    "offset_x_in": 4.33,
-   "offset_x_game_sd_in": 0.4
+   "offset_x_game_sd_in": 0.4,
+   "offset_rel_z_in": -0.59,
+   "offset_rel_z_game_sd_in": 0.24,
+   "offset_rel_x_in": 1.66,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2013,
@@ -1816,7 +2546,11 @@
    "offset_z_game_sd_in": 1.0,
    "scale_x_pct": -0.1,
    "offset_x_in": 0.78,
-   "offset_x_game_sd_in": 0.39
+   "offset_x_game_sd_in": 0.39,
+   "offset_rel_z_in": 0.46,
+   "offset_rel_z_game_sd_in": 0.4,
+   "offset_rel_x_in": 0.41,
+   "offset_rel_x_game_sd_in": 0.28
   },
   {
    "season": 2013,
@@ -1827,7 +2561,11 @@
    "offset_z_game_sd_in": 0.96,
    "scale_x_pct": -3.6,
    "offset_x_in": 0.8,
-   "offset_x_game_sd_in": 0.4
+   "offset_x_game_sd_in": 0.4,
+   "offset_rel_z_in": -0.79,
+   "offset_rel_z_game_sd_in": 0.59,
+   "offset_rel_x_in": 0.21,
+   "offset_rel_x_game_sd_in": 0.6
   },
   {
    "season": 2013,
@@ -1838,7 +2576,11 @@
    "offset_z_game_sd_in": 0.72,
    "scale_x_pct": -1.0,
    "offset_x_in": 1.72,
-   "offset_x_game_sd_in": 0.61
+   "offset_x_game_sd_in": 0.61,
+   "offset_rel_z_in": -1.86,
+   "offset_rel_z_game_sd_in": 0.35,
+   "offset_rel_x_in": -0.95,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2013,
@@ -1849,7 +2591,11 @@
    "offset_z_game_sd_in": 2.56,
    "scale_x_pct": -1.1,
    "offset_x_in": -1.83,
-   "offset_x_game_sd_in": 1.08
+   "offset_x_game_sd_in": 1.08,
+   "offset_rel_z_in": -1.46,
+   "offset_rel_z_game_sd_in": 0.82,
+   "offset_rel_x_in": 1.02,
+   "offset_rel_x_game_sd_in": 0.43
   },
   {
    "season": 2013,
@@ -1860,7 +2606,11 @@
    "offset_z_game_sd_in": 0.64,
    "scale_x_pct": 0.7,
    "offset_x_in": -0.57,
-   "offset_x_game_sd_in": 0.77
+   "offset_x_game_sd_in": 0.77,
+   "offset_rel_z_in": 0.92,
+   "offset_rel_z_game_sd_in": 0.49,
+   "offset_rel_x_in": -0.13,
+   "offset_rel_x_game_sd_in": 0.26
   },
   {
    "season": 2013,
@@ -1871,7 +2621,11 @@
    "offset_z_game_sd_in": 0.3,
    "scale_x_pct": -3.7,
    "offset_x_in": 0.22,
-   "offset_x_game_sd_in": 0.66
+   "offset_x_game_sd_in": 0.66,
+   "offset_rel_z_in": -1.07,
+   "offset_rel_z_game_sd_in": 0.42,
+   "offset_rel_x_in": -0.55,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2013,
@@ -1882,7 +2636,11 @@
    "offset_z_game_sd_in": 0.99,
    "scale_x_pct": 3.2,
    "offset_x_in": -0.45,
-   "offset_x_game_sd_in": 0.58
+   "offset_x_game_sd_in": 0.58,
+   "offset_rel_z_in": -0.61,
+   "offset_rel_z_game_sd_in": 0.53,
+   "offset_rel_x_in": 0.3,
+   "offset_rel_x_game_sd_in": 0.51
   },
   {
    "season": 2013,
@@ -1893,7 +2651,11 @@
    "offset_z_game_sd_in": 0.53,
    "scale_x_pct": 2.9,
    "offset_x_in": -0.79,
-   "offset_x_game_sd_in": 0.42
+   "offset_x_game_sd_in": 0.42,
+   "offset_rel_z_in": -0.06,
+   "offset_rel_z_game_sd_in": 0.31,
+   "offset_rel_x_in": 1.25,
+   "offset_rel_x_game_sd_in": 0.57
   },
   {
    "season": 2013,
@@ -1904,7 +2666,11 @@
    "offset_z_game_sd_in": 0.25,
    "scale_x_pct": -0.1,
    "offset_x_in": 0.62,
-   "offset_x_game_sd_in": 0.17
+   "offset_x_game_sd_in": 0.17,
+   "offset_rel_z_in": 0.68,
+   "offset_rel_z_game_sd_in": 0.08,
+   "offset_rel_x_in": -2.0,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2013,
@@ -1915,7 +2681,11 @@
    "offset_z_game_sd_in": 1.01,
    "scale_x_pct": -1.5,
    "offset_x_in": -0.42,
-   "offset_x_game_sd_in": 0.73
+   "offset_x_game_sd_in": 0.73,
+   "offset_rel_z_in": 0.92,
+   "offset_rel_z_game_sd_in": 0.58,
+   "offset_rel_x_in": -0.48,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2013,
@@ -1926,7 +2696,11 @@
    "offset_z_game_sd_in": 1.27,
    "scale_x_pct": -7.3,
    "offset_x_in": -1.96,
-   "offset_x_game_sd_in": 0.35
+   "offset_x_game_sd_in": 0.35,
+   "offset_rel_z_in": -1.04,
+   "offset_rel_z_game_sd_in": 0.39,
+   "offset_rel_x_in": 0.75,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2013,
@@ -1937,7 +2711,11 @@
    "offset_z_game_sd_in": 0.68,
    "scale_x_pct": 3.3,
    "offset_x_in": -0.54,
-   "offset_x_game_sd_in": 0.58
+   "offset_x_game_sd_in": 0.58,
+   "offset_rel_z_in": 1.64,
+   "offset_rel_z_game_sd_in": 0.27,
+   "offset_rel_x_in": 0.11,
+   "offset_rel_x_game_sd_in": 0.23
   },
   {
    "season": 2013,
@@ -1948,7 +2726,11 @@
    "offset_z_game_sd_in": 0.22,
    "scale_x_pct": 7.3,
    "offset_x_in": 3.81,
-   "offset_x_game_sd_in": 0.26
+   "offset_x_game_sd_in": 0.26,
+   "offset_rel_z_in": 1.04,
+   "offset_rel_z_game_sd_in": 0.34,
+   "offset_rel_x_in": 0.45,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2013,
@@ -1959,7 +2741,11 @@
    "offset_z_game_sd_in": 0.64,
    "scale_x_pct": 0.4,
    "offset_x_in": -0.69,
-   "offset_x_game_sd_in": 0.63
+   "offset_x_game_sd_in": 0.63,
+   "offset_rel_z_in": -0.22,
+   "offset_rel_z_game_sd_in": 0.6,
+   "offset_rel_x_in": 0.12,
+   "offset_rel_x_game_sd_in": 0.37
   },
   {
    "season": 2013,
@@ -1970,7 +2756,11 @@
    "offset_z_game_sd_in": 0.73,
    "scale_x_pct": 1.4,
    "offset_x_in": -0.73,
-   "offset_x_game_sd_in": 1.08
+   "offset_x_game_sd_in": 1.08,
+   "offset_rel_z_in": 0.75,
+   "offset_rel_z_game_sd_in": 0.4,
+   "offset_rel_x_in": -1.21,
+   "offset_rel_x_game_sd_in": 0.29
   },
   {
    "season": 2013,
@@ -1981,7 +2771,11 @@
    "offset_z_game_sd_in": 0.75,
    "scale_x_pct": 1.8,
    "offset_x_in": 1.58,
-   "offset_x_game_sd_in": 0.65
+   "offset_x_game_sd_in": 0.65,
+   "offset_rel_z_in": 2.26,
+   "offset_rel_z_game_sd_in": 0.47,
+   "offset_rel_x_in": -1.4,
+   "offset_rel_x_game_sd_in": 0.46
   },
   {
    "season": 2013,
@@ -1992,7 +2786,11 @@
    "offset_z_game_sd_in": 1.14,
    "scale_x_pct": 0.5,
    "offset_x_in": -1.09,
-   "offset_x_game_sd_in": 0.56
+   "offset_x_game_sd_in": 0.56,
+   "offset_rel_z_in": -0.34,
+   "offset_rel_z_game_sd_in": 0.62,
+   "offset_rel_x_in": -0.21,
+   "offset_rel_x_game_sd_in": 1.07
   },
   {
    "season": 2013,
@@ -2003,7 +2801,11 @@
    "offset_z_game_sd_in": 0.89,
    "scale_x_pct": -18.4,
    "offset_x_in": 1.37,
-   "offset_x_game_sd_in": 0.48
+   "offset_x_game_sd_in": 0.48,
+   "offset_rel_z_in": 2.06,
+   "offset_rel_z_game_sd_in": 0.34,
+   "offset_rel_x_in": -0.08,
+   "offset_rel_x_game_sd_in": 0.28
   },
   {
    "season": 2013,
@@ -2014,7 +2816,11 @@
    "offset_z_game_sd_in": 0.43,
    "scale_x_pct": 1.0,
    "offset_x_in": -0.93,
-   "offset_x_game_sd_in": 0.46
+   "offset_x_game_sd_in": 0.46,
+   "offset_rel_z_in": 0.9,
+   "offset_rel_z_game_sd_in": 0.32,
+   "offset_rel_x_in": 1.04,
+   "offset_rel_x_game_sd_in": 0.58
   },
   {
    "season": 2013,
@@ -2025,7 +2831,11 @@
    "offset_z_game_sd_in": 0.85,
    "scale_x_pct": 3.1,
    "offset_x_in": -2.66,
-   "offset_x_game_sd_in": 0.33
+   "offset_x_game_sd_in": 0.33,
+   "offset_rel_z_in": 0.29,
+   "offset_rel_z_game_sd_in": 0.35,
+   "offset_rel_x_in": 0.75,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2013,
@@ -2036,7 +2846,11 @@
    "offset_z_game_sd_in": 0.77,
    "scale_x_pct": 1.6,
    "offset_x_in": 2.5,
-   "offset_x_game_sd_in": 0.31
+   "offset_x_game_sd_in": 0.31,
+   "offset_rel_z_in": -0.06,
+   "offset_rel_z_game_sd_in": 0.29,
+   "offset_rel_x_in": -0.17,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2013,
@@ -2047,7 +2861,11 @@
    "offset_z_game_sd_in": 0.61,
    "scale_x_pct": -1.5,
    "offset_x_in": -1.94,
-   "offset_x_game_sd_in": 0.23
+   "offset_x_game_sd_in": 0.23,
+   "offset_rel_z_in": -0.24,
+   "offset_rel_z_game_sd_in": 0.29,
+   "offset_rel_x_in": 0.27,
+   "offset_rel_x_game_sd_in": 0.27
   },
   {
    "season": 2013,
@@ -2058,7 +2876,11 @@
    "offset_z_game_sd_in": 0.92,
    "scale_x_pct": -1.3,
    "offset_x_in": -1.91,
-   "offset_x_game_sd_in": 0.49
+   "offset_x_game_sd_in": 0.49,
+   "offset_rel_z_in": -0.08,
+   "offset_rel_z_game_sd_in": 0.3,
+   "offset_rel_x_in": 2.29,
+   "offset_rel_x_game_sd_in": 0.94
   },
   {
    "season": 2013,
@@ -2069,7 +2891,11 @@
    "offset_z_game_sd_in": 0.5,
    "scale_x_pct": -0.8,
    "offset_x_in": 0.84,
-   "offset_x_game_sd_in": 0.41
+   "offset_x_game_sd_in": 0.41,
+   "offset_rel_z_in": 0.27,
+   "offset_rel_z_game_sd_in": 0.48,
+   "offset_rel_x_in": 1.39,
+   "offset_rel_x_game_sd_in": 0.13
   },
   {
    "season": 2013,
@@ -2080,7 +2906,11 @@
    "offset_z_game_sd_in": 0.44,
    "scale_x_pct": -3.2,
    "offset_x_in": -2.86,
-   "offset_x_game_sd_in": 0.45
+   "offset_x_game_sd_in": 0.45,
+   "offset_rel_z_in": 0.43,
+   "offset_rel_z_game_sd_in": 0.43,
+   "offset_rel_x_in": 0.55,
+   "offset_rel_x_game_sd_in": 0.35
   },
   {
    "season": 2013,
@@ -2091,7 +2921,11 @@
    "offset_z_game_sd_in": 0.48,
    "scale_x_pct": 5.5,
    "offset_x_in": -0.32,
-   "offset_x_game_sd_in": 0.5
+   "offset_x_game_sd_in": 0.5,
+   "offset_rel_z_in": -0.7,
+   "offset_rel_z_game_sd_in": 0.38,
+   "offset_rel_x_in": -0.32,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2013,
@@ -2102,7 +2936,11 @@
    "offset_z_game_sd_in": 2.63,
    "scale_x_pct": -3.9,
    "offset_x_in": -0.55,
-   "offset_x_game_sd_in": 0.41
+   "offset_x_game_sd_in": 0.41,
+   "offset_rel_z_in": -2.4,
+   "offset_rel_z_game_sd_in": 1.09,
+   "offset_rel_x_in": 0.07,
+   "offset_rel_x_game_sd_in": 0.38
   },
   {
    "season": 2013,
@@ -2113,7 +2951,11 @@
    "offset_z_game_sd_in": 0.64,
    "scale_x_pct": 4.7,
    "offset_x_in": 1.81,
-   "offset_x_game_sd_in": 0.53
+   "offset_x_game_sd_in": 0.53,
+   "offset_rel_z_in": 0.54,
+   "offset_rel_z_game_sd_in": 0.44,
+   "offset_rel_x_in": -1.57,
+   "offset_rel_x_game_sd_in": 0.68
   },
   {
    "season": 2013,
@@ -2124,7 +2966,11 @@
    "offset_z_game_sd_in": 0.3,
    "scale_x_pct": 3.3,
    "offset_x_in": -0.41,
-   "offset_x_game_sd_in": 0.45
+   "offset_x_game_sd_in": 0.45,
+   "offset_rel_z_in": -1.47,
+   "offset_rel_z_game_sd_in": 0.43,
+   "offset_rel_x_in": -3.64,
+   "offset_rel_x_game_sd_in": 0.15
   },
   {
    "season": 2014,
@@ -2135,7 +2981,11 @@
    "offset_z_game_sd_in": 0.52,
    "scale_x_pct": 2.7,
    "offset_x_in": 1.82,
-   "offset_x_game_sd_in": 0.41
+   "offset_x_game_sd_in": 0.41,
+   "offset_rel_z_in": -0.88,
+   "offset_rel_z_game_sd_in": 0.37,
+   "offset_rel_x_in": 1.05,
+   "offset_rel_x_game_sd_in": 0.23
   },
   {
    "season": 2014,
@@ -2146,7 +2996,11 @@
    "offset_z_game_sd_in": 0.32,
    "scale_x_pct": -0.0,
    "offset_x_in": -0.67,
-   "offset_x_game_sd_in": 0.6
+   "offset_x_game_sd_in": 0.6,
+   "offset_rel_z_in": 1.08,
+   "offset_rel_z_game_sd_in": 0.23,
+   "offset_rel_x_in": 0.77,
+   "offset_rel_x_game_sd_in": 0.4
   },
   {
    "season": 2014,
@@ -2157,7 +3011,11 @@
    "offset_z_game_sd_in": 0.58,
    "scale_x_pct": 2.6,
    "offset_x_in": 0.3,
-   "offset_x_game_sd_in": 0.67
+   "offset_x_game_sd_in": 0.67,
+   "offset_rel_z_in": 1.83,
+   "offset_rel_z_game_sd_in": 0.35,
+   "offset_rel_x_in": 2.02,
+   "offset_rel_x_game_sd_in": 0.22
   },
   {
    "season": 2014,
@@ -2168,7 +3026,11 @@
    "offset_z_game_sd_in": 0.38,
    "scale_x_pct": -3.0,
    "offset_x_in": 1.15,
-   "offset_x_game_sd_in": 0.33
+   "offset_x_game_sd_in": 0.33,
+   "offset_rel_z_in": -0.6,
+   "offset_rel_z_game_sd_in": 0.5,
+   "offset_rel_x_in": -0.63,
+   "offset_rel_x_game_sd_in": 0.31
   },
   {
    "season": 2014,
@@ -2179,7 +3041,11 @@
    "offset_z_game_sd_in": 0.39,
    "scale_x_pct": 3.2,
    "offset_x_in": 0.53,
-   "offset_x_game_sd_in": 0.67
+   "offset_x_game_sd_in": 0.67,
+   "offset_rel_z_in": -0.14,
+   "offset_rel_z_game_sd_in": 0.85,
+   "offset_rel_x_in": 0.04,
+   "offset_rel_x_game_sd_in": 0.36
   },
   {
    "season": 2014,
@@ -2190,7 +3056,11 @@
    "offset_z_game_sd_in": 0.49,
    "scale_x_pct": 4.2,
    "offset_x_in": -0.31,
-   "offset_x_game_sd_in": 0.43
+   "offset_x_game_sd_in": 0.43,
+   "offset_rel_z_in": 0.74,
+   "offset_rel_z_game_sd_in": 0.12,
+   "offset_rel_x_in": 1.0,
+   "offset_rel_x_game_sd_in": 0.18
   },
   {
    "season": 2014,
@@ -2201,7 +3071,11 @@
    "offset_z_game_sd_in": 0.59,
    "scale_x_pct": 1.2,
    "offset_x_in": -0.81,
-   "offset_x_game_sd_in": 0.34
+   "offset_x_game_sd_in": 0.34,
+   "offset_rel_z_in": -0.26,
+   "offset_rel_z_game_sd_in": 0.41,
+   "offset_rel_x_in": -0.13,
+   "offset_rel_x_game_sd_in": 0.52
   },
   {
    "season": 2014,
@@ -2212,7 +3086,11 @@
    "offset_z_game_sd_in": 2.01,
    "scale_x_pct": 0.1,
    "offset_x_in": -1.63,
-   "offset_x_game_sd_in": 0.85
+   "offset_x_game_sd_in": 0.85,
+   "offset_rel_z_in": 0.45,
+   "offset_rel_z_game_sd_in": 0.87,
+   "offset_rel_x_in": 0.78,
+   "offset_rel_x_game_sd_in": 0.32
   },
   {
    "season": 2014,
@@ -2223,7 +3101,11 @@
    "offset_z_game_sd_in": 0.62,
    "scale_x_pct": 1.8,
    "offset_x_in": -0.0,
-   "offset_x_game_sd_in": 0.93
+   "offset_x_game_sd_in": 0.93,
+   "offset_rel_z_in": 1.54,
+   "offset_rel_z_game_sd_in": 0.73,
+   "offset_rel_x_in": -2.08,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2014,
@@ -2234,7 +3116,11 @@
    "offset_z_game_sd_in": 0.27,
    "scale_x_pct": 2.3,
    "offset_x_in": -1.14,
-   "offset_x_game_sd_in": 0.31
+   "offset_x_game_sd_in": 0.31,
+   "offset_rel_z_in": -0.32,
+   "offset_rel_z_game_sd_in": 0.53,
+   "offset_rel_x_in": 0.51,
+   "offset_rel_x_game_sd_in": 0.18
   },
   {
    "season": 2014,
@@ -2245,7 +3131,11 @@
    "offset_z_game_sd_in": 0.07,
    "scale_x_pct": 0.2,
    "offset_x_in": 0.15,
-   "offset_x_game_sd_in": 0.51
+   "offset_x_game_sd_in": 0.51,
+   "offset_rel_z_in": -0.63,
+   "offset_rel_z_game_sd_in": 0.0,
+   "offset_rel_x_in": 0.78,
+   "offset_rel_x_game_sd_in": 0.24
   },
   {
    "season": 2014,
@@ -2256,7 +3146,11 @@
    "offset_z_game_sd_in": 0.53,
    "scale_x_pct": -1.3,
    "offset_x_in": 1.2,
-   "offset_x_game_sd_in": 0.37
+   "offset_x_game_sd_in": 0.37,
+   "offset_rel_z_in": 1.07,
+   "offset_rel_z_game_sd_in": 0.35,
+   "offset_rel_x_in": -1.62,
+   "offset_rel_x_game_sd_in": 0.23
   },
   {
    "season": 2014,
@@ -2267,7 +3161,11 @@
    "offset_z_game_sd_in": 0.41,
    "scale_x_pct": 9.1,
    "offset_x_in": 4.11,
-   "offset_x_game_sd_in": 0.25
+   "offset_x_game_sd_in": 0.25,
+   "offset_rel_z_in": -0.44,
+   "offset_rel_z_game_sd_in": 0.46,
+   "offset_rel_x_in": 0.3,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2014,
@@ -2278,7 +3176,11 @@
    "offset_z_game_sd_in": 0.84,
    "scale_x_pct": 3.0,
    "offset_x_in": 0.69,
-   "offset_x_game_sd_in": 0.52
+   "offset_x_game_sd_in": 0.52,
+   "offset_rel_z_in": 0.3,
+   "offset_rel_z_game_sd_in": 0.34,
+   "offset_rel_x_in": -3.29,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2014,
@@ -2289,7 +3191,11 @@
    "offset_z_game_sd_in": 0.42,
    "scale_x_pct": 4.0,
    "offset_x_in": 3.53,
-   "offset_x_game_sd_in": 0.6
+   "offset_x_game_sd_in": 0.6,
+   "offset_rel_z_in": -0.4,
+   "offset_rel_z_game_sd_in": 0.38,
+   "offset_rel_x_in": 2.34,
+   "offset_rel_x_game_sd_in": 0.27
   },
   {
    "season": 2014,
@@ -2300,7 +3206,11 @@
    "offset_z_game_sd_in": 0.49,
    "scale_x_pct": -23.9,
    "offset_x_in": 1.52,
-   "offset_x_game_sd_in": 0.46
+   "offset_x_game_sd_in": 0.46,
+   "offset_rel_z_in": -0.56,
+   "offset_rel_z_game_sd_in": 0.24,
+   "offset_rel_x_in": 1.01,
+   "offset_rel_x_game_sd_in": 0.18
   },
   {
    "season": 2014,
@@ -2311,7 +3221,11 @@
    "offset_z_game_sd_in": 0.53,
    "scale_x_pct": 1.8,
    "offset_x_in": -1.75,
-   "offset_x_game_sd_in": 0.86
+   "offset_x_game_sd_in": 0.86,
+   "offset_rel_z_in": -0.34,
+   "offset_rel_z_game_sd_in": 0.54,
+   "offset_rel_x_in": 0.12,
+   "offset_rel_x_game_sd_in": 0.8
   },
   {
    "season": 2014,
@@ -2322,7 +3236,11 @@
    "offset_z_game_sd_in": 0.46,
    "scale_x_pct": -0.7,
    "offset_x_in": -1.94,
-   "offset_x_game_sd_in": 0.29
+   "offset_x_game_sd_in": 0.29,
+   "offset_rel_z_in": -1.35,
+   "offset_rel_z_game_sd_in": 0.35,
+   "offset_rel_x_in": 2.22,
+   "offset_rel_x_game_sd_in": 0.54
   },
   {
    "season": 2014,
@@ -2333,7 +3251,11 @@
    "offset_z_game_sd_in": 0.68,
    "scale_x_pct": 2.9,
    "offset_x_in": 1.83,
-   "offset_x_game_sd_in": 0.41
+   "offset_x_game_sd_in": 0.41,
+   "offset_rel_z_in": -1.08,
+   "offset_rel_z_game_sd_in": 0.44,
+   "offset_rel_x_in": 0.77,
+   "offset_rel_x_game_sd_in": 0.34
   },
   {
    "season": 2014,
@@ -2344,7 +3266,11 @@
    "offset_z_game_sd_in": 0.71,
    "scale_x_pct": 1.5,
    "offset_x_in": 0.74,
-   "offset_x_game_sd_in": 0.48
+   "offset_x_game_sd_in": 0.48,
+   "offset_rel_z_in": 0.84,
+   "offset_rel_z_game_sd_in": 0.61,
+   "offset_rel_x_in": -0.4,
+   "offset_rel_x_game_sd_in": 1.01
   },
   {
    "season": 2014,
@@ -2355,7 +3281,11 @@
    "offset_z_game_sd_in": 0.43,
    "scale_x_pct": 2.8,
    "offset_x_in": -0.97,
-   "offset_x_game_sd_in": 0.59
+   "offset_x_game_sd_in": 0.59,
+   "offset_rel_z_in": -0.65,
+   "offset_rel_z_game_sd_in": 0.42,
+   "offset_rel_x_in": 0.46,
+   "offset_rel_x_game_sd_in": 0.92
   },
   {
    "season": 2014,
@@ -2366,7 +3296,11 @@
    "offset_z_game_sd_in": 0.47,
    "scale_x_pct": -1.1,
    "offset_x_in": -1.79,
-   "offset_x_game_sd_in": 0.14
+   "offset_x_game_sd_in": 0.14,
+   "offset_rel_z_in": -0.27,
+   "offset_rel_z_game_sd_in": 0.38,
+   "offset_rel_x_in": -2.47,
+   "offset_rel_x_game_sd_in": 0.42
   },
   {
    "season": 2014,
@@ -2377,7 +3311,11 @@
    "offset_z_game_sd_in": 1.18,
    "scale_x_pct": -6.5,
    "offset_x_in": -1.73,
-   "offset_x_game_sd_in": 0.09
+   "offset_x_game_sd_in": 0.09,
+   "offset_rel_z_in": -0.8,
+   "offset_rel_z_game_sd_in": 0.55,
+   "offset_rel_x_in": 0.68,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2014,
@@ -2388,7 +3326,11 @@
    "offset_z_game_sd_in": 0.73,
    "scale_x_pct": 4.8,
    "offset_x_in": -0.34,
-   "offset_x_game_sd_in": 0.88
+   "offset_x_game_sd_in": 0.88,
+   "offset_rel_z_in": -0.48,
+   "offset_rel_z_game_sd_in": 0.43,
+   "offset_rel_x_in": -0.47,
+   "offset_rel_x_game_sd_in": 0.57
   },
   {
    "season": 2014,
@@ -2399,7 +3341,11 @@
    "offset_z_game_sd_in": 0.71,
    "scale_x_pct": -3.4,
    "offset_x_in": -2.46,
-   "offset_x_game_sd_in": 0.48
+   "offset_x_game_sd_in": 0.48,
+   "offset_rel_z_in": 0.17,
+   "offset_rel_z_game_sd_in": 0.3,
+   "offset_rel_x_in": -1.29,
+   "offset_rel_x_game_sd_in": 0.32
   },
   {
    "season": 2014,
@@ -2410,7 +3356,11 @@
    "offset_z_game_sd_in": 0.78,
    "scale_x_pct": -0.6,
    "offset_x_in": 1.55,
-   "offset_x_game_sd_in": 0.53
+   "offset_x_game_sd_in": 0.53,
+   "offset_rel_z_in": 0.93,
+   "offset_rel_z_game_sd_in": 0.44,
+   "offset_rel_x_in": 0.18,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2014,
@@ -2421,7 +3371,11 @@
    "offset_z_game_sd_in": 0.71,
    "scale_x_pct": 1.5,
    "offset_x_in": -2.76,
-   "offset_x_game_sd_in": 0.53
+   "offset_x_game_sd_in": 0.53,
+   "offset_rel_z_in": 1.27,
+   "offset_rel_z_game_sd_in": 0.52,
+   "offset_rel_x_in": -0.54,
+   "offset_rel_x_game_sd_in": 0.41
   },
   {
    "season": 2014,
@@ -2432,7 +3386,11 @@
    "offset_z_game_sd_in": 3.09,
    "scale_x_pct": -4.7,
    "offset_x_in": -0.44,
-   "offset_x_game_sd_in": 0.46
+   "offset_x_game_sd_in": 0.46,
+   "offset_rel_z_in": -2.25,
+   "offset_rel_z_game_sd_in": 1.75,
+   "offset_rel_x_in": -0.26,
+   "offset_rel_x_game_sd_in": 1.17
   },
   {
    "season": 2014,
@@ -2443,7 +3401,11 @@
    "offset_z_game_sd_in": 0.31,
    "scale_x_pct": -1.5,
    "offset_x_in": -0.12,
-   "offset_x_game_sd_in": 0.3
+   "offset_x_game_sd_in": 0.3,
+   "offset_rel_z_in": 0.71,
+   "offset_rel_z_game_sd_in": 0.42,
+   "offset_rel_x_in": -0.72,
+   "offset_rel_x_game_sd_in": 0.61
   },
   {
    "season": 2014,
@@ -2454,7 +3416,11 @@
    "offset_z_game_sd_in": 0.42,
    "scale_x_pct": -3.2,
    "offset_x_in": 0.01,
-   "offset_x_game_sd_in": 0.63
+   "offset_x_game_sd_in": 0.63,
+   "offset_rel_z_in": 0.34,
+   "offset_rel_z_game_sd_in": 0.3,
+   "offset_rel_x_in": -1.28,
+   "offset_rel_x_game_sd_in": 0.16
   },
   {
    "season": 2015,
@@ -2465,7 +3431,11 @@
    "offset_z_game_sd_in": 0.57,
    "scale_x_pct": -1.5,
    "offset_x_in": -1.58,
-   "offset_x_game_sd_in": 0.17
+   "offset_x_game_sd_in": 0.17,
+   "offset_rel_z_in": -0.45,
+   "offset_rel_z_game_sd_in": 0.38,
+   "offset_rel_x_in": -0.18,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2476,7 +3446,11 @@
    "offset_z_game_sd_in": 2.24,
    "scale_x_pct": -4.1,
    "offset_x_in": -1.06,
-   "offset_x_game_sd_in": 0.54
+   "offset_x_game_sd_in": 0.54,
+   "offset_rel_z_in": -1.23,
+   "offset_rel_z_game_sd_in": 1.03,
+   "offset_rel_x_in": -0.75,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2487,7 +3461,11 @@
    "offset_z_game_sd_in": 0.61,
    "scale_x_pct": 6.0,
    "offset_x_in": 0.01,
-   "offset_x_game_sd_in": 0.23
+   "offset_x_game_sd_in": 0.23,
+   "offset_rel_z_in": 0.16,
+   "offset_rel_z_game_sd_in": 0.33,
+   "offset_rel_x_in": -0.7,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2498,7 +3476,11 @@
    "offset_z_game_sd_in": 0.7,
    "scale_x_pct": 10.6,
    "offset_x_in": 3.3,
-   "offset_x_game_sd_in": 0.28
+   "offset_x_game_sd_in": 0.28,
+   "offset_rel_z_in": 1.88,
+   "offset_rel_z_game_sd_in": 0.43,
+   "offset_rel_x_in": 2.12,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2509,18 +3491,26 @@
    "offset_z_game_sd_in": 0.64,
    "scale_x_pct": 2.1,
    "offset_x_in": -2.52,
-   "offset_x_game_sd_in": 0.58
+   "offset_x_game_sd_in": 0.58,
+   "offset_rel_z_in": -0.08,
+   "offset_rel_z_game_sd_in": 0.31,
+   "offset_rel_x_in": -0.51,
+   "offset_rel_x_game_sd_in": 0.34
   },
   {
    "season": 2015,
    "venue": "Minute Maid Park",
    "pitches": 23616,
    "scale_z_pct": 2.4,
-   "offset_z_in": 0.25,
-   "offset_z_game_sd_in": 0.02,
+   "offset_z_in": 0.26,
+   "offset_z_game_sd_in": 0.03,
    "scale_x_pct": 4.5,
    "offset_x_in": 3.72,
-   "offset_x_game_sd_in": 0.29
+   "offset_x_game_sd_in": 0.29,
+   "offset_rel_z_in": -1.69,
+   "offset_rel_z_game_sd_in": 0.41,
+   "offset_rel_x_in": 2.33,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2531,7 +3521,11 @@
    "offset_z_game_sd_in": 0.43,
    "scale_x_pct": 1.0,
    "offset_x_in": -0.62,
-   "offset_x_game_sd_in": 0.66
+   "offset_x_game_sd_in": 0.66,
+   "offset_rel_z_in": 0.38,
+   "offset_rel_z_game_sd_in": 0.17,
+   "offset_rel_x_in": -0.18,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2542,7 +3536,11 @@
    "offset_z_game_sd_in": 0.61,
    "scale_x_pct": -0.2,
    "offset_x_in": -0.73,
-   "offset_x_game_sd_in": 0.53
+   "offset_x_game_sd_in": 0.53,
+   "offset_rel_z_in": 0.27,
+   "offset_rel_z_game_sd_in": 0.23,
+   "offset_rel_x_in": -0.73,
+   "offset_rel_x_game_sd_in": 0.23
   },
   {
    "season": 2015,
@@ -2553,7 +3551,11 @@
    "offset_z_game_sd_in": 0.71,
    "scale_x_pct": 0.2,
    "offset_x_in": -0.68,
-   "offset_x_game_sd_in": 0.85
+   "offset_x_game_sd_in": 0.85,
+   "offset_rel_z_in": -0.71,
+   "offset_rel_z_game_sd_in": 0.57,
+   "offset_rel_x_in": -0.01,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2564,7 +3566,11 @@
    "offset_z_game_sd_in": 1.2,
    "scale_x_pct": -2.1,
    "offset_x_in": 1.73,
-   "offset_x_game_sd_in": 0.67
+   "offset_x_game_sd_in": 0.67,
+   "offset_rel_z_in": -0.39,
+   "offset_rel_z_game_sd_in": 0.73,
+   "offset_rel_x_in": -1.21,
+   "offset_rel_x_game_sd_in": 0.89
   },
   {
    "season": 2015,
@@ -2575,7 +3581,11 @@
    "offset_z_game_sd_in": 1.15,
    "scale_x_pct": -7.5,
    "offset_x_in": -1.42,
-   "offset_x_game_sd_in": 0.15
+   "offset_x_game_sd_in": 0.15,
+   "offset_rel_z_in": -0.73,
+   "offset_rel_z_game_sd_in": 0.43,
+   "offset_rel_x_in": -0.01,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2586,7 +3596,11 @@
    "offset_z_game_sd_in": 0.44,
    "scale_x_pct": 1.7,
    "offset_x_in": 0.1,
-   "offset_x_game_sd_in": 0.33
+   "offset_x_game_sd_in": 0.33,
+   "offset_rel_z_in": 0.96,
+   "offset_rel_z_game_sd_in": 0.42,
+   "offset_rel_x_in": 1.04,
+   "offset_rel_x_game_sd_in": 0.22
   },
   {
    "season": 2015,
@@ -2597,18 +3611,26 @@
    "offset_z_game_sd_in": 0.21,
    "scale_x_pct": 2.8,
    "offset_x_in": 0.88,
-   "offset_x_game_sd_in": 0.46
+   "offset_x_game_sd_in": 0.46,
+   "offset_rel_z_in": -0.12,
+   "offset_rel_z_game_sd_in": 0.3,
+   "offset_rel_x_in": -0.61,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
    "venue": "Yankee Stadium",
    "pitches": 24435,
-   "scale_z_pct": 1.9,
+   "scale_z_pct": 1.8,
    "offset_z_in": 0.84,
    "offset_z_game_sd_in": 0.48,
    "scale_x_pct": 3.7,
    "offset_x_in": -0.72,
-   "offset_x_game_sd_in": 0.74
+   "offset_x_game_sd_in": 0.74,
+   "offset_rel_z_in": 2.51,
+   "offset_rel_z_game_sd_in": 0.32,
+   "offset_rel_x_in": 0.29,
+   "offset_rel_x_game_sd_in": 0.34
   },
   {
    "season": 2015,
@@ -2619,7 +3641,11 @@
    "offset_z_game_sd_in": 0.92,
    "scale_x_pct": -2.9,
    "offset_x_in": -1.86,
-   "offset_x_game_sd_in": 0.36
+   "offset_x_game_sd_in": 0.36,
+   "offset_rel_z_in": -0.53,
+   "offset_rel_z_game_sd_in": 0.39,
+   "offset_rel_x_in": 0.52,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2630,7 +3656,11 @@
    "offset_z_game_sd_in": 0.92,
    "scale_x_pct": 4.6,
    "offset_x_in": 2.14,
-   "offset_x_game_sd_in": 0.42
+   "offset_x_game_sd_in": 0.42,
+   "offset_rel_z_in": 0.68,
+   "offset_rel_z_game_sd_in": 0.37,
+   "offset_rel_x_in": 0.19,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2641,7 +3671,11 @@
    "offset_z_game_sd_in": 0.77,
    "scale_x_pct": -21.7,
    "offset_x_in": -0.98,
-   "offset_x_game_sd_in": 0.69
+   "offset_x_game_sd_in": 0.69,
+   "offset_rel_z_in": 0.8,
+   "offset_rel_z_game_sd_in": 0.41,
+   "offset_rel_x_in": -1.72,
+   "offset_rel_x_game_sd_in": 0.57
   },
   {
    "season": 2015,
@@ -2652,7 +3686,11 @@
    "offset_z_game_sd_in": 0.59,
    "scale_x_pct": -0.8,
    "offset_x_in": 0.62,
-   "offset_x_game_sd_in": 0.43
+   "offset_x_game_sd_in": 0.43,
+   "offset_rel_z_in": -0.98,
+   "offset_rel_z_game_sd_in": 0.28,
+   "offset_rel_x_in": 1.17,
+   "offset_rel_x_game_sd_in": 0.6
   },
   {
    "season": 2015,
@@ -2663,7 +3701,11 @@
    "offset_z_game_sd_in": 0.71,
    "scale_x_pct": 2.9,
    "offset_x_in": 0.49,
-   "offset_x_game_sd_in": 0.81
+   "offset_x_game_sd_in": 0.81,
+   "offset_rel_z_in": -0.57,
+   "offset_rel_z_game_sd_in": 0.35,
+   "offset_rel_x_in": 1.94,
+   "offset_rel_x_game_sd_in": 0.17
   },
   {
    "season": 2015,
@@ -2674,7 +3716,11 @@
    "offset_z_game_sd_in": 0.29,
    "scale_x_pct": 2.9,
    "offset_x_in": -0.71,
-   "offset_x_game_sd_in": 0.41
+   "offset_x_game_sd_in": 0.41,
+   "offset_rel_z_in": 1.37,
+   "offset_rel_z_game_sd_in": 0.45,
+   "offset_rel_x_in": -0.51,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2685,7 +3731,11 @@
    "offset_z_game_sd_in": 2.03,
    "scale_x_pct": 1.0,
    "offset_x_in": -0.66,
-   "offset_x_game_sd_in": 0.99
+   "offset_x_game_sd_in": 0.99,
+   "offset_rel_z_in": -1.5,
+   "offset_rel_z_game_sd_in": 0.91,
+   "offset_rel_x_in": -0.5,
+   "offset_rel_x_game_sd_in": 0.28
   },
   {
    "season": 2015,
@@ -2696,18 +3746,26 @@
    "offset_z_game_sd_in": 0.27,
    "scale_x_pct": -2.8,
    "offset_x_in": -0.96,
-   "offset_x_game_sd_in": 0.74
+   "offset_x_game_sd_in": 0.74,
+   "offset_rel_z_in": -0.96,
+   "offset_rel_z_game_sd_in": 0.33,
+   "offset_rel_x_in": -1.74,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
    "venue": "Oriole Park at Camden Yards",
-   "pitches": 22355,
+   "pitches": 22354,
    "scale_z_pct": 2.0,
    "offset_z_in": 1.01,
    "offset_z_game_sd_in": 0.6,
    "scale_x_pct": 4.0,
    "offset_x_in": 0.18,
-   "offset_x_game_sd_in": 0.7
+   "offset_x_game_sd_in": 0.7,
+   "offset_rel_z_in": 2.16,
+   "offset_rel_z_game_sd_in": 0.37,
+   "offset_rel_x_in": -0.59,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2718,7 +3776,11 @@
    "offset_z_game_sd_in": 0.32,
    "scale_x_pct": -1.0,
    "offset_x_in": -0.66,
-   "offset_x_game_sd_in": 0.35
+   "offset_x_game_sd_in": 0.35,
+   "offset_rel_z_in": 1.33,
+   "offset_rel_z_game_sd_in": 0.27,
+   "offset_rel_x_in": 1.71,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2015,
@@ -2729,7 +3791,11 @@
    "offset_z_game_sd_in": 0.49,
    "scale_x_pct": -1.4,
    "offset_x_in": 1.21,
-   "offset_x_game_sd_in": 0.29
+   "offset_x_game_sd_in": 0.29,
+   "offset_rel_z_in": -0.37,
+   "offset_rel_z_game_sd_in": 1.08,
+   "offset_rel_x_in": -1.75,
+   "offset_rel_x_game_sd_in": 0.46
   },
   {
    "season": 2015,
@@ -2740,7 +3806,11 @@
    "offset_z_game_sd_in": 0.86,
    "scale_x_pct": -3.3,
    "offset_x_in": 1.92,
-   "offset_x_game_sd_in": 0.53
+   "offset_x_game_sd_in": 0.53,
+   "offset_rel_z_in": -0.64,
+   "offset_rel_z_game_sd_in": 0.43,
+   "offset_rel_x_in": -0.75,
+   "offset_rel_x_game_sd_in": 0.12
   },
   {
    "season": 2015,
@@ -2751,18 +3821,26 @@
    "offset_z_game_sd_in": 0.79,
    "scale_x_pct": -2.8,
    "offset_x_in": -2.92,
-   "offset_x_game_sd_in": 0.58
+   "offset_x_game_sd_in": 0.58,
+   "offset_rel_z_in": 0.51,
+   "offset_rel_z_game_sd_in": 0.93,
+   "offset_rel_x_in": 0.97,
+   "offset_rel_x_game_sd_in": 0.54
   },
   {
    "season": 2015,
    "venue": "Citi Field",
-   "pitches": 25010,
+   "pitches": 25009,
    "scale_z_pct": 4.9,
-   "offset_z_in": -2.47,
+   "offset_z_in": -2.48,
    "offset_z_game_sd_in": 0.69,
    "scale_x_pct": 1.8,
    "offset_x_in": 0.1,
-   "offset_x_game_sd_in": 0.44
+   "offset_x_game_sd_in": 0.44,
+   "offset_rel_z_in": -0.34,
+   "offset_rel_z_game_sd_in": 0.35,
+   "offset_rel_x_in": 0.27,
+   "offset_rel_x_game_sd_in": 0.35
   },
   {
    "season": 2015,
@@ -2773,51 +3851,71 @@
    "offset_z_game_sd_in": 0.58,
    "scale_x_pct": 1.1,
    "offset_x_in": -0.99,
-   "offset_x_game_sd_in": 0.55
+   "offset_x_game_sd_in": 0.55,
+   "offset_rel_z_in": 0.06,
+   "offset_rel_z_game_sd_in": 0.78,
+   "offset_rel_x_in": 1.41,
+   "offset_rel_x_game_sd_in": 0.17
   },
   {
    "season": 2015,
    "venue": "Fenway Park",
-   "pitches": 23526,
+   "pitches": 23524,
    "scale_z_pct": -0.9,
    "offset_z_in": 0.98,
-   "offset_z_game_sd_in": 0.64,
+   "offset_z_game_sd_in": 0.63,
    "scale_x_pct": 0.9,
    "offset_x_in": 2.43,
-   "offset_x_game_sd_in": 0.37
+   "offset_x_game_sd_in": 0.37,
+   "offset_rel_z_in": -1.58,
+   "offset_rel_z_game_sd_in": 0.42,
+   "offset_rel_x_in": -1.58,
+   "offset_rel_x_game_sd_in": 0.24
   },
   {
    "season": 2016,
    "venue": "Kauffman Stadium",
-   "pitches": 23575,
+   "pitches": 23574,
    "scale_z_pct": -2.6,
    "offset_z_in": 1.02,
    "offset_z_game_sd_in": 0.68,
    "scale_x_pct": -3.8,
    "offset_x_in": -1.84,
-   "offset_x_game_sd_in": 0.26
+   "offset_x_game_sd_in": 0.26,
+   "offset_rel_z_in": 0.1,
+   "offset_rel_z_game_sd_in": 0.41,
+   "offset_rel_x_in": 0.72,
+   "offset_rel_x_game_sd_in": 0.14
   },
   {
    "season": 2016,
    "venue": "PNC Park",
-   "pitches": 23820,
+   "pitches": 23819,
    "scale_z_pct": -4.7,
    "offset_z_in": -0.42,
    "offset_z_game_sd_in": 0.5,
    "scale_x_pct": -3.2,
    "offset_x_in": 1.05,
-   "offset_x_game_sd_in": 0.4
+   "offset_x_game_sd_in": 0.4,
+   "offset_rel_z_in": 0.78,
+   "offset_rel_z_game_sd_in": 1.1,
+   "offset_rel_x_in": -0.71,
+   "offset_rel_x_game_sd_in": 0.41
   },
   {
    "season": 2016,
    "venue": "Tropicana Field",
-   "pitches": 23757,
+   "pitches": 23756,
    "scale_z_pct": 6.9,
    "offset_z_in": 0.51,
    "offset_z_game_sd_in": 1.01,
    "scale_x_pct": 10.0,
    "offset_x_in": 3.41,
-   "offset_x_game_sd_in": 0.26
+   "offset_x_game_sd_in": 0.26,
+   "offset_rel_z_in": -0.03,
+   "offset_rel_z_game_sd_in": 0.33,
+   "offset_rel_x_in": 2.5,
+   "offset_rel_x_game_sd_in": 0.42
   },
   {
    "season": 2016,
@@ -2828,7 +3926,11 @@
    "offset_z_game_sd_in": 0.63,
    "scale_x_pct": 2.7,
    "offset_x_in": 0.96,
-   "offset_x_game_sd_in": 0.4
+   "offset_x_game_sd_in": 0.4,
+   "offset_rel_z_in": -1.46,
+   "offset_rel_z_game_sd_in": 0.37,
+   "offset_rel_x_in": -1.11,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2016,
@@ -2839,7 +3941,11 @@
    "offset_z_game_sd_in": 0.13,
    "scale_x_pct": 1.3,
    "offset_x_in": -0.19,
-   "offset_x_game_sd_in": 0.19
+   "offset_x_game_sd_in": 0.19,
+   "offset_rel_z_in": -0.83,
+   "offset_rel_z_game_sd_in": 0.32,
+   "offset_rel_x_in": 3.89,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2016,
@@ -2850,7 +3956,11 @@
    "offset_z_game_sd_in": 0.55,
    "scale_x_pct": 4.4,
    "offset_x_in": 1.91,
-   "offset_x_game_sd_in": 0.37
+   "offset_x_game_sd_in": 0.37,
+   "offset_rel_z_in": 0.12,
+   "offset_rel_z_game_sd_in": 0.5,
+   "offset_rel_x_in": 0.77,
+   "offset_rel_x_game_sd_in": 0.55
   },
   {
    "season": 2016,
@@ -2861,7 +3971,11 @@
    "offset_z_game_sd_in": 0.58,
    "scale_x_pct": 3.6,
    "offset_x_in": 0.04,
-   "offset_x_game_sd_in": 0.74
+   "offset_x_game_sd_in": 0.74,
+   "offset_rel_z_in": 1.78,
+   "offset_rel_z_game_sd_in": 0.44,
+   "offset_rel_x_in": -0.5,
+   "offset_rel_x_game_sd_in": 0.4
   },
   {
    "season": 2016,
@@ -2872,7 +3986,11 @@
    "offset_z_game_sd_in": 0.86,
    "scale_x_pct": -2.6,
    "offset_x_in": 1.77,
-   "offset_x_game_sd_in": 0.43
+   "offset_x_game_sd_in": 0.43,
+   "offset_rel_z_in": -0.75,
+   "offset_rel_z_game_sd_in": 0.3,
+   "offset_rel_x_in": -2.53,
+   "offset_rel_x_game_sd_in": 0.31
   },
   {
    "season": 2016,
@@ -2883,7 +4001,11 @@
    "offset_z_game_sd_in": 0.37,
    "scale_x_pct": 0.4,
    "offset_x_in": -0.66,
-   "offset_x_game_sd_in": 0.59
+   "offset_x_game_sd_in": 0.59,
+   "offset_rel_z_in": -0.15,
+   "offset_rel_z_game_sd_in": 0.25,
+   "offset_rel_x_in": 0.52,
+   "offset_rel_x_game_sd_in": 0.25
   },
   {
    "season": 2016,
@@ -2894,7 +4016,11 @@
    "offset_z_game_sd_in": 0.42,
    "scale_x_pct": 3.2,
    "offset_x_in": 0.54,
-   "offset_x_game_sd_in": 1.09
+   "offset_x_game_sd_in": 1.09,
+   "offset_rel_z_in": -1.29,
+   "offset_rel_z_game_sd_in": 0.43,
+   "offset_rel_x_in": 2.3,
+   "offset_rel_x_game_sd_in": 0.7
   },
   {
    "season": 2016,
@@ -2905,7 +4031,11 @@
    "offset_z_game_sd_in": 0.42,
    "scale_x_pct": -3.9,
    "offset_x_in": -1.27,
-   "offset_x_game_sd_in": 0.72
+   "offset_x_game_sd_in": 0.72,
+   "offset_rel_z_in": 0.13,
+   "offset_rel_z_game_sd_in": 0.49,
+   "offset_rel_x_in": -0.78,
+   "offset_rel_x_game_sd_in": 0.5
   },
   {
    "season": 2016,
@@ -2916,7 +4046,11 @@
    "offset_z_game_sd_in": 0.47,
    "scale_x_pct": 3.6,
    "offset_x_in": -0.67,
-   "offset_x_game_sd_in": 0.51
+   "offset_x_game_sd_in": 0.51,
+   "offset_rel_z_in": 0.99,
+   "offset_rel_z_game_sd_in": 0.54,
+   "offset_rel_x_in": 1.17,
+   "offset_rel_x_game_sd_in": 0.92
   },
   {
    "season": 2016,
@@ -2927,18 +4061,26 @@
    "offset_z_game_sd_in": 0.86,
    "scale_x_pct": 0.1,
    "offset_x_in": 1.12,
-   "offset_x_game_sd_in": 0.38
+   "offset_x_game_sd_in": 0.38,
+   "offset_rel_z_in": 1.37,
+   "offset_rel_z_game_sd_in": 0.71,
+   "offset_rel_x_in": 1.89,
+   "offset_rel_x_game_sd_in": 0.63
   },
   {
    "season": 2016,
    "venue": "Yankee Stadium",
-   "pitches": 22866,
+   "pitches": 22865,
    "scale_z_pct": 3.3,
-   "offset_z_in": 0.7,
+   "offset_z_in": 0.69,
    "offset_z_game_sd_in": 0.54,
    "scale_x_pct": 4.1,
    "offset_x_in": -0.5,
-   "offset_x_game_sd_in": 0.88
+   "offset_x_game_sd_in": 0.88,
+   "offset_rel_z_in": 1.96,
+   "offset_rel_z_game_sd_in": 0.6,
+   "offset_rel_x_in": 0.59,
+   "offset_rel_x_game_sd_in": 0.56
   },
   {
    "season": 2016,
@@ -2949,7 +4091,11 @@
    "offset_z_game_sd_in": 0.13,
    "scale_x_pct": 6.1,
    "offset_x_in": -0.17,
-   "offset_x_game_sd_in": 0.21
+   "offset_x_game_sd_in": 0.21,
+   "offset_rel_z_in": 0.77,
+   "offset_rel_z_game_sd_in": 0.25,
+   "offset_rel_x_in": -1.02,
+   "offset_rel_x_game_sd_in": 0.91
   },
   {
    "season": 2016,
@@ -2960,7 +4106,11 @@
    "offset_z_game_sd_in": 0.44,
    "scale_x_pct": 0.2,
    "offset_x_in": -0.53,
-   "offset_x_game_sd_in": 0.51
+   "offset_x_game_sd_in": 0.51,
+   "offset_rel_z_in": 1.57,
+   "offset_rel_z_game_sd_in": 0.24,
+   "offset_rel_x_in": -0.74,
+   "offset_rel_x_game_sd_in": 0.38
   },
   {
    "season": 2016,
@@ -2971,7 +4121,11 @@
    "offset_z_game_sd_in": 0.3,
    "scale_x_pct": 1.3,
    "offset_x_in": -1.05,
-   "offset_x_game_sd_in": 0.7
+   "offset_x_game_sd_in": 0.7,
+   "offset_rel_z_in": 2.31,
+   "offset_rel_z_game_sd_in": 0.39,
+   "offset_rel_x_in": 0.53,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2016,
@@ -2982,7 +4136,11 @@
    "offset_z_game_sd_in": 0.59,
    "scale_x_pct": 3.6,
    "offset_x_in": -0.87,
-   "offset_x_game_sd_in": 0.54
+   "offset_x_game_sd_in": 0.54,
+   "offset_rel_z_in": 0.71,
+   "offset_rel_z_game_sd_in": 0.64,
+   "offset_rel_x_in": -2.33,
+   "offset_rel_x_game_sd_in": 0.18
   },
   {
    "season": 2016,
@@ -2993,7 +4151,11 @@
    "offset_z_game_sd_in": 1.33,
    "scale_x_pct": -4.8,
    "offset_x_in": -1.2,
-   "offset_x_game_sd_in": 0.76
+   "offset_x_game_sd_in": 0.76,
+   "offset_rel_z_in": -1.89,
+   "offset_rel_z_game_sd_in": 0.56,
+   "offset_rel_x_in": -0.54,
+   "offset_rel_x_game_sd_in": 0.52
   },
   {
    "season": 2016,
@@ -3004,18 +4166,26 @@
    "offset_z_game_sd_in": 0.44,
    "scale_x_pct": -1.0,
    "offset_x_in": -0.9,
-   "offset_x_game_sd_in": 0.33
+   "offset_x_game_sd_in": 0.33,
+   "offset_rel_z_in": 0.33,
+   "offset_rel_z_game_sd_in": 0.43,
+   "offset_rel_x_in": -0.39,
+   "offset_rel_x_game_sd_in": 0.32
   },
   {
    "season": 2016,
    "venue": "Safeco Field",
    "pitches": 24019,
    "scale_z_pct": -0.5,
-   "offset_z_in": -2.88,
-   "offset_z_game_sd_in": 1.19,
+   "offset_z_in": -2.87,
+   "offset_z_game_sd_in": 1.2,
    "scale_x_pct": -2.0,
    "offset_x_in": -1.31,
-   "offset_x_game_sd_in": 0.24
+   "offset_x_game_sd_in": 0.24,
+   "offset_rel_z_in": -1.3,
+   "offset_rel_z_game_sd_in": 0.42,
+   "offset_rel_x_in": -0.13,
+   "offset_rel_x_game_sd_in": 0.22
   },
   {
    "season": 2016,
@@ -3026,7 +4196,11 @@
    "offset_z_game_sd_in": 0.77,
    "scale_x_pct": 3.2,
    "offset_x_in": -0.31,
-   "offset_x_game_sd_in": 0.47
+   "offset_x_game_sd_in": 0.47,
+   "offset_rel_z_in": -0.12,
+   "offset_rel_z_game_sd_in": 0.42,
+   "offset_rel_x_in": -0.16,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2016,
@@ -3037,7 +4211,11 @@
    "offset_z_game_sd_in": 0.63,
    "scale_x_pct": -20.6,
    "offset_x_in": 1.4,
-   "offset_x_game_sd_in": 0.54
+   "offset_x_game_sd_in": 0.54,
+   "offset_rel_z_in": -1.04,
+   "offset_rel_z_game_sd_in": 0.38,
+   "offset_rel_x_in": 0.47,
+   "offset_rel_x_game_sd_in": 0.06
   },
   {
    "season": 2016,
@@ -3048,18 +4226,26 @@
    "offset_z_game_sd_in": 0.71,
    "scale_x_pct": 1.0,
    "offset_x_in": 1.86,
-   "offset_x_game_sd_in": 0.4
+   "offset_x_game_sd_in": 0.4,
+   "offset_rel_z_in": 0.07,
+   "offset_rel_z_game_sd_in": 0.49,
+   "offset_rel_x_in": 0.14,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2016,
    "venue": "Target Field",
-   "pitches": 24321,
+   "pitches": 24320,
    "scale_z_pct": -3.3,
    "offset_z_in": -0.22,
    "offset_z_game_sd_in": 0.65,
    "scale_x_pct": -2.4,
    "offset_x_in": 2.05,
-   "offset_x_game_sd_in": 0.63
+   "offset_x_game_sd_in": 0.63,
+   "offset_rel_z_in": 0.02,
+   "offset_rel_z_game_sd_in": 0.43,
+   "offset_rel_x_in": -0.12,
+   "offset_rel_x_game_sd_in": 0.25
   },
   {
    "season": 2016,
@@ -3070,7 +4256,11 @@
    "offset_z_game_sd_in": 0.5,
    "scale_x_pct": -0.9,
    "offset_x_in": -1.47,
-   "offset_x_game_sd_in": 0.17
+   "offset_x_game_sd_in": 0.17,
+   "offset_rel_z_in": -0.19,
+   "offset_rel_z_game_sd_in": 0.36,
+   "offset_rel_x_in": -1.6,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2016,
@@ -3081,7 +4271,11 @@
    "offset_z_game_sd_in": 0.33,
    "scale_x_pct": 5.7,
    "offset_x_in": 3.33,
-   "offset_x_game_sd_in": 0.61
+   "offset_x_game_sd_in": 0.61,
+   "offset_rel_z_in": -1.94,
+   "offset_rel_z_game_sd_in": 0.77,
+   "offset_rel_x_in": 2.37,
+   "offset_rel_x_game_sd_in": 0.25
   },
   {
    "season": 2016,
@@ -3092,7 +4286,11 @@
    "offset_z_game_sd_in": 0.66,
    "scale_x_pct": -3.2,
    "offset_x_in": -2.76,
-   "offset_x_game_sd_in": 0.44
+   "offset_x_game_sd_in": 0.44,
+   "offset_rel_z_in": -1.73,
+   "offset_rel_z_game_sd_in": 0.44,
+   "offset_rel_x_in": -1.42,
+   "offset_rel_x_game_sd_in": 0.33
   },
   {
    "season": 2016,
@@ -3103,7 +4301,11 @@
    "offset_z_game_sd_in": 0.46,
    "scale_x_pct": 1.0,
    "offset_x_in": -1.97,
-   "offset_x_game_sd_in": 0.53
+   "offset_x_game_sd_in": 0.53,
+   "offset_rel_z_in": -0.01,
+   "offset_rel_z_game_sd_in": 0.35,
+   "offset_rel_x_in": -3.74,
+   "offset_rel_x_game_sd_in": 0.0
   },
   {
    "season": 2016,
@@ -3114,7 +4316,11 @@
    "offset_z_game_sd_in": 0.96,
    "scale_x_pct": -6.0,
    "offset_x_in": -1.89,
-   "offset_x_game_sd_in": 0.0
+   "offset_x_game_sd_in": 0.0,
+   "offset_rel_z_in": -0.33,
+   "offset_rel_z_game_sd_in": 0.52,
+   "offset_rel_x_in": -0.34,
+   "offset_rel_x_game_sd_in": 0.0
   }
  ]
 }

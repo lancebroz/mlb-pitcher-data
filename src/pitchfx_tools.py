@@ -63,6 +63,7 @@ def load_season(season, root=ROOT):
     extension                Savant's measured extension (2015-16), else empty
     spin_rate_measured       Savant's measured spin (2015-16), else empty
     pfx_x_adj, pfx_z_adj     movement adjusted to a league-average park (see add_park_adjusted)
+    release_pos_x_adj/_z_adj release point adjusted the same way
 
     The season file's own formula columns are kept as pfx_x_simple / pfx_z_simple.
     """
@@ -87,18 +88,27 @@ def load_season(season, root=ROOT):
 
 
 def add_park_adjusted(df, root=ROOT):
-    """Add pfx_x_adj / pfx_z_adj (ft): movement as it would read in a league-average park.
+    """Add park-adjusted columns (ft), as the pitch would read in a league-average park:
+
+    pfx_x_adj, pfx_z_adj                    movement
+    release_pos_x_adj, release_pos_z_adj    release point at 54.5 ft
 
     Uses data/pitchfx/park_adjust.csv (built by src/pitchfx_park.py): a per-game camera
-    offset and a per-park-season scale. Pitches from games with no entry are left as is.
+    offset, plus a per-park-season scale for movement. Pitches from games with no entry
+    are left as is.
     """
     path = Path(root) / "park_adjust.csv"
     if not path.exists():
         return df
-    adj = pd.read_csv(path, usecols=["game_pk", "scale_z", "offset_z_in", "scale_x", "offset_x_in"])
+    adj = pd.read_csv(path)
+    use = ["game_pk", "scale_z", "offset_z_in", "scale_x", "offset_x_in", "offset_rel_z_in", "offset_rel_x_in"]
+    adj = adj[[c for c in use if c in adj.columns]]
     df = df.merge(adj, on="game_pk", how="left")
     sz, sx = df.scale_z.fillna(1.0), df.scale_x.fillna(1.0)
     oz, ox = df.offset_z_in.fillna(0.0) / 12.0, df.offset_x_in.fillna(0.0) / 12.0
     df["pfx_z_adj"] = ((df.pfx_z - oz) / sz).astype("float32")
     df["pfx_x_adj"] = ((df.pfx_x - ox) / sx).astype("float32")
-    return df.drop(columns=["scale_z", "offset_z_in", "scale_x", "offset_x_in"])
+    if "offset_rel_z_in" in df.columns and "release_pos_z" in df.columns:
+        df["release_pos_z_adj"] = (df.release_pos_z - df.offset_rel_z_in.fillna(0.0) / 12.0).astype("float32")
+        df["release_pos_x_adj"] = (df.release_pos_x - df.offset_rel_x_in.fillna(0.0) / 12.0).astype("float32")
+    return df.drop(columns=[c for c in use[1:] if c in df.columns])
