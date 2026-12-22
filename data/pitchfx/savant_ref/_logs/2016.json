@@ -1,0 +1,47 @@
+{
+ "season": 2016,
+ "window": [
+  "2016-03-20",
+  "2016-11-10"
+ ],
+ "days_failed": [],
+ "pitches": 726023,
+ "games": 2463,
+ "file_mb": 23.6,
+ "by_game_type": {
+  "R": 715823,
+  "D": 4497,
+  "L": 2995,
+  "W": 2137,
+  "F": 571
+ },
+ "share_filled": {
+  "game_pk": 1.0,
+  "game_date": 1.0,
+  "game_type": 1.0,
+  "at_bat_number": 1.0,
+  "pitch_number": 1.0,
+  "pitcher": 1.0,
+  "player_name": 1.0,
+  "p_throws": 1.0,
+  "pitch_type": 0.9987,
+  "release_speed": 0.9999,
+  "effective_speed": 0.9851,
+  "release_pos_x": 0.9999,
+  "release_pos_y": 0.9999,
+  "release_pos_z": 0.9999,
+  "release_extension": 0.9851,
+  "pfx_x": 0.9999,
+  "pfx_z": 0.9999,
+  "release_spin_rate": 0.921,
+  "spin_axis": 0.9851,
+  "plate_x": 0.9999,
+  "plate_z": 0.9999,
+  "vx0": 0.9999,
+  "vy0": 0.9999,
+  "vz0": 0.9999,
+  "ax": 0.9999,
+  "ay": 0.9999,
+  "az": 0.9999
+ }
+}
