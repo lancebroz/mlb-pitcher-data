@@ -1,0 +1,187 @@
+{
+ "validation": {
+  "what": "2023+ pitches degraded to PITCHf/x noise, tags hidden, every pitcher held out",
+  "cluster_purity": 0.9625,
+  "agree_all": 0.8917,
+  "agree_latest_season": 0.8998,
+  "agree_family_level": 0.9607,
+  "by_tag": {
+   "CH": 0.971,
+   "CU": 0.844,
+   "FC": 0.707,
+   "FF": 0.964,
+   "SI": 0.898,
+   "SL": 0.802,
+   "ST": 0.851
+  },
+  "pitchers_latest_season": 721,
+  "pitcher_median": 0.9507,
+  "pitchers_95_plus": 0.502,
+  "pitchers_under_80": 0.182
+ },
+ "sklearn": "1.9.1",
+ "seasons": {
+  "2008": {
+   "pitches": 723744,
+   "retyped": 689517,
+   "clustered": 686299,
+   "agree_with_mlbam": 0.7628,
+   "shares": {
+    "FF": 0.4152,
+    "SI": 0.1844,
+    "SL": 0.125,
+    "CH": 0.1037,
+    "CU": 0.0766,
+    "FC": 0.0532,
+    "ST": 0.0237,
+    "FS": 0.0133,
+    "KC": 0.0049
+   },
+   "two_fastballs_500_plus": 0.473
+  },
+  "2009": {
+   "pitches": 726129,
+   "retyped": 709836,
+   "clustered": 706856,
+   "agree_with_mlbam": 0.7993,
+   "shares": {
+    "FF": 0.4097,
+    "SI": 0.1848,
+    "SL": 0.1306,
+    "CH": 0.1026,
+    "CU": 0.0792,
+    "FC": 0.0514,
+    "ST": 0.0219,
+    "FS": 0.0128,
+    "KC": 0.0071
+   },
+   "two_fastballs_500_plus": 0.449
+  },
+  "2010": {
+   "pitches": 719562,
+   "retyped": 705239,
+   "clustered": 701624,
+   "agree_with_mlbam": 0.7968,
+   "shares": {
+    "FF": 0.3916,
+    "SI": 0.195,
+    "SL": 0.1323,
+    "CH": 0.1107,
+    "CU": 0.0776,
+    "FC": 0.054,
+    "ST": 0.0163,
+    "FS": 0.0122,
+    "KC": 0.0103
+   },
+   "two_fastballs_500_plus": 0.457
+  },
+  "2011": {
+   "pitches": 718961,
+   "retyped": 706379,
+   "clustered": 703320,
+   "agree_with_mlbam": 0.8043,
+   "shares": {
+    "FF": 0.3791,
+    "SI": 0.2035,
+    "SL": 0.1281,
+    "CH": 0.1028,
+    "CU": 0.08,
+    "FC": 0.0591,
+    "ST": 0.0196,
+    "FS": 0.0144,
+    "KC": 0.0132
+   },
+   "two_fastballs_500_plus": 0.485
+  },
+  "2012": {
+   "pitches": 716240,
+   "retyped": 706893,
+   "clustered": 703625,
+   "agree_with_mlbam": 0.8244,
+   "shares": {
+    "FF": 0.371,
+    "SI": 0.2031,
+    "SL": 0.1199,
+    "CH": 0.1024,
+    "CU": 0.0866,
+    "FC": 0.064,
+    "ST": 0.0218,
+    "KC": 0.0169,
+    "FS": 0.0143
+   },
+   "two_fastballs_500_plus": 0.51
+  },
+  "2013": {
+   "pitches": 720705,
+   "retyped": 712070,
+   "clustered": 708555,
+   "agree_with_mlbam": 0.8225,
+   "shares": {
+    "FF": 0.3876,
+    "SI": 0.1863,
+    "SL": 0.1267,
+    "CH": 0.1058,
+    "CU": 0.076,
+    "FC": 0.0614,
+    "ST": 0.0222,
+    "KC": 0.0192,
+    "FS": 0.0148
+   },
+   "two_fastballs_500_plus": 0.508
+  },
+  "2014": {
+   "pitches": 714303,
+   "retyped": 704733,
+   "clustered": 700281,
+   "agree_with_mlbam": 0.8457,
+   "shares": {
+    "FF": 0.3699,
+    "SI": 0.2011,
+    "SL": 0.1224,
+    "CH": 0.1039,
+    "CU": 0.0752,
+    "FC": 0.0697,
+    "KC": 0.023,
+    "ST": 0.0185,
+    "FS": 0.0163
+   },
+   "two_fastballs_500_plus": 0.493
+  },
+  "2015": {
+   "pitches": 712839,
+   "retyped": 702798,
+   "clustered": 698416,
+   "agree_with_mlbam": 0.8425,
+   "shares": {
+    "FF": 0.3793,
+    "SI": 0.1904,
+    "SL": 0.1301,
+    "CH": 0.1087,
+    "CU": 0.0693,
+    "FC": 0.0662,
+    "KC": 0.022,
+    "ST": 0.0177,
+    "FS": 0.0162
+   },
+   "two_fastballs_500_plus": 0.493
+  },
+  "2016": {
+   "pitches": 726021,
+   "retyped": 716834,
+   "clustered": 712316,
+   "agree_with_mlbam": 0.8227,
+   "shares": {
+    "FF": 0.3848,
+    "SI": 0.1751,
+    "SL": 0.1335,
+    "CH": 0.1044,
+    "CU": 0.0789,
+    "FC": 0.0668,
+    "ST": 0.0228,
+    "KC": 0.0209,
+    "FS": 0.0129
+   },
+   "two_fastballs_500_plus": 0.417
+  }
+ }
+}

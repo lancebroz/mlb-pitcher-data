@@ -9,6 +9,7 @@ and postseason (`game_type`: R, F, D, L, W).
 | `savant/{season}.parquet` | Baseball Savant Statcast search | `src/fetch_savant_ref.py` |
 | `extension.csv` | measured where it exists, model otherwise, see below | `src/pitchfx_extension.py` |
 | `park_adjust.csv` | per-game camera offset and per-park-season scale, see below | `src/pitchfx_park.py` |
+| `types/{season}.parquet`, `pitch_types.csv` | rebuilt pitch types, see below | `src/pitchfx_types.py` |
 | (helpers) | movement formula, season loader | `src/pitchfx_tools.py` |
 | `_logs/` | run summaries: games, pitch counts, share of each column filled | |
 
@@ -105,3 +106,65 @@ years apart in 2023-26 data), which is why a later measured season beats the mod
 
 Values are on the 2015-16 TrackMan scale (league average about 6.0 ft), which reads
 lower than current Hawk-Eye extension (about 6.4 ft).
+
+## Pitch types
+
+MLBAM's tags from these seasons are not reliable enough for pitcher profiles: one
+fastball is often split into "four-seam" and "sinker" (Tim Lincecum, 2008: 42% FF and
+23% SI for a single fastball), the rules changed mid-season, and there is no sweeper.
+`src/pitchfx_types.py` rebuilds them from the pitches:
+
+1. **Cluster.** For each pitcher-season with 100+ tracked pitches, find his pitch groups
+   in velocity and park-adjusted movement. Neighbouring groups are merged unless the
+   data show a dip between them, or they are thrown to left- and right-handed batters
+   at clearly different rates.
+2. **Name.** A model trained on 2023-26 pitch groups names each one from its shape
+   relative to his fastball, usage, location and the rest of his arsenal. Among cutter,
+   slider, sweeper and curve, MLBAM's tags for that group break close calls.
+
+Both models learn on 2023-26 data degraded to PITCHf/x noise levels, so training looks
+like these seasons.
+
+`types/{season}.parquet` has one row per pitch: `game_pk, at_bat_number, pitch_number,
+pitch_type, basis`. `load_season()` joins it: `pitch_type` becomes the rebuilt type,
+`pitch_type_mlbam` keeps the original and `pitch_type_basis` is one of
+
+- `cluster`: pitcher-season clustered and named (98.7% of pitches)
+- `pitch`: pitcher-season under 100 tracked pitches, each pitch named on its own
+- `kept`: MLBAM's tag kept (untracked pitches, pitchouts, intentional balls, eephus,
+  and knuckleballers' whole seasons)
+
+`pitch_types.csv` has one row per pitcher-season-pitch: usage, velocity, movement
+(inches, arm side positive, park-adjusted), what MLBAM called those pitches, and the
+naming model's confidence.
+
+Conventions:
+
+- Names follow the 2023+ taxonomy, so sweepers (`ST`) exist: about 2% of pitches, around
+  110 pitchers a season.
+- Splitter vs changeup and knuckle curve vs curve are grip names that movement cannot
+  separate. Those follow MLBAM's tag for the group.
+- Two fastballs that overlap in this tracking become one. About one pitcher-season in
+  five (500+ pitches) that MLBAM gave both a four-seamer and a sinker now has a single
+  fastball, named for where the combined group sits (David Price 2012, Jake Arrieta 2016).
+
+Accuracy, measured where the truth is known: 2023-26 pitches degraded to PITCHf/x noise,
+tags hidden, every pitcher held out of training.
+
+| | Agreement with MLB's tag |
+|---|---|
+| All pitches | 89% (90% on 2026) |
+| Counting cutter / slider / sweeper / curve as one family | 96% |
+| Four-seam 96%, changeup 97%, sinker 90% | |
+| Sweeper 85%, curve 84%, slider 80%, cutter 71% | |
+| Median pitcher | 95%; half of pitchers at 95%+, 18% under 80% |
+
+The misses are mostly names inside the breaking-ball family, where MLB's own tag often
+follows what the pitcher calls the pitch. The MLBAM tie-break is not part of this test
+(modern tags are the answer key), so naming on the real seasons should run a little
+better than the table. Agreement with MLBAM's original tags is 76% for 2008, 80% for
+2009-11 and 82-85% for 2012-16; most of the gap is the fastball clean-up.
+
+Rebuild: `python src/pitchfx_types.py --train` (about 12 min, needs `data/raw/`), then
+`python src/pitchfx_types.py` (about 10 min). `types/models.joblib` holds the trained
+models (scikit-learn 1.9.1). Details in `_logs/pitch_types.json`.

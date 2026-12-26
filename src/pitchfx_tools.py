@@ -54,9 +54,13 @@ def release_at(y, y0, x0, z0, vx0, vy0, vz0, ax, ay, az):
     return x0 + vx0 * t + 0.5 * ax * t * t, z0 + vz0 * t + 0.5 * az * t * t, speed
 
 
-def load_season(season, root=ROOT):
+def load_season(season, root=ROOT, types=True):
     """Season file joined to its Savant companion, with these columns on Savant's convention:
 
+    pitch_type               rebuilt pitch type (see src/pitchfx_types.py) when types=True and
+                             data/pitchfx/types/{season}.parquet exists; MLBAM's original tag is
+                             kept as pitch_type_mlbam, and pitch_type_basis says how the new one
+                             was made (cluster / pitch / kept)
     pfx_x, pfx_z             Savant's published value; the formula above where Savant has none
     release_speed            Savant's published value; the season file's where Savant has none
     release_pos_x/_z         trajectory fit at 54.5 ft (what Savant shows for these seasons)
@@ -84,6 +88,15 @@ def load_season(season, root=ROOT):
     df["release_pos_x"], df["release_pos_z"] = rx.astype("float32"), rz.astype("float32")
     df["extension"] = df.sv_extension.where(df.sv_extension.notna(), df.extension)
     df = df.drop(columns=["sv_pfx_x", "sv_pfx_z", "sv_release_speed", "sv_extension"])
+    tpath = root / "types" / f"{season}.parquet"
+    if types and tpath.exists():
+        ty = pd.read_parquet(tpath).rename(columns={"pitch_type": "pitch_type_new", "basis": "pitch_type_basis"})
+        df = df.merge(ty, on=["game_pk", "at_bat_number", "pitch_number"], how="left")
+        df["pitch_type_mlbam"] = df.pitch_type
+        new = df.pitch_type_new.astype(object)
+        df["pitch_type"] = new.where(new.notna(), df.pitch_type)
+        df["pitch_type_basis"] = df.pitch_type_basis.astype(object).fillna("kept")
+        df = df.drop(columns=["pitch_type_new"])
     return add_park_adjusted(df, root)
 
 
