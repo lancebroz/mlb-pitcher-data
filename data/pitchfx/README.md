@@ -10,6 +10,7 @@ and postseason (`game_type`: R, F, D, L, W).
 | `extension.csv` | measured where it exists, model otherwise, see below | `src/pitchfx_extension.py` |
 | `park_adjust.csv` | per-game camera offset and per-park-season scale, see below | `src/pitchfx_park.py` |
 | `types/{season}.parquet`, `pitch_types.csv` | rebuilt pitch types, see below | `src/pitchfx_types.py` |
+| `spin.csv` | a Statcast-scale spin rate per pitcher-season-pitch, see below | `src/pitchfx_spin.py` |
 | `season_lines.csv` | official season pitching lines (ERA, IP, BF, SO, BB, HBP, HR, team) from the Stats API | `src/fetch_pitchfx_lines.py` (workflow: Fetch PITCHf/x-era Season Lines) |
 | `throwback/` | static files behind the Command Center's Throwback tab, see below | `src/pitchfx_throwback.py` |
 | (helpers) | movement formula, season loader | `src/pitchfx_tools.py` |
@@ -171,6 +172,30 @@ Rebuild: `python src/pitchfx_types.py --train` (about 12 min, needs `data/raw/`)
 `python src/pitchfx_types.py` (about 10 min). `types/models.joblib` holds the trained
 models (scikit-learn 1.9.1). Details in `_logs/pitch_types.json`.
 
+## Spin rate
+
+The `spin_rate` column in the season files is inferred from movement, so it only counts spin
+that moves the ball. Against Savant's measured spin in 2015-16 it averages 96-98% for
+four-seamers, sinkers and changeups (but tracks individual pitchers poorly: r = 0.2 for
+four-seamers), 57% for curves, 51% for cutters and 34% for sliders. Do not show it as a spin rate.
+
+`spin.csv` gives one spin rate per pitcher-season-pitch on the Statcast scale, with a `basis`:
+
+- `measured`: 2015-16, his own readings that season.
+- `later_season`: 2008-14, his measured value for the same pitch in 2016 (else 2015), carried
+  back unchanged; `basis_season` is the source year. 57% of 2008-14 pitches (29% in 2008,
+  88% in 2014).
+- `estimated`: never measured; a model from pitch type, velocity, movement and his fastball.
+  Held-out error is 134-251 rpm by pitch, barely better than league-average spin for that pitch
+  at his velocity, so it is a placeholder, not a measurement.
+
+Readings are averaged after dropping misreads (under 75% of the pitch's own 75th percentile).
+2015 needs this: 15% of its slider readings are under 1,200 rpm. After trimming, the same
+pitcher's pitch agrees between 2015 and 2016 to 56 rpm (four-seam), 82 (slider), 102 (curve),
+106 (changeup). 2016 is preferred as the source for that reason. Carrying back is not scaled by
+velocity: on 2023-26 data scaling made it worse. The Throwback tab ranks spin against measured
+2015-16 values for the same pitch and pitcher hand.
+
 ## Throwback tab files
 
 `throwback/` is what the Command Center's Throwback tab reads, straight from this repo
@@ -195,9 +220,12 @@ camera offset and park scale so the published value can be rebuilt. `decodePitch
 The three-line summary scores every fact about a pitcher against league norms for the same
 season, pitcher hand, pitch type and batter side (usage, two-strike usage, velocity, movement,
 whiffs, chases, ground balls, release point, strikeout / walk / ground-ball / zone rates, and
-the strikeout gap between batter sides), then keeps the three most unusual, one of each kind
-before doubling up. Lines about one batter side get a small edge. With nothing unusual it falls
-back to what he throws most and what gets the most misses.
+the strikeout gap between batter sides), then writes one line of each kind: a shape line (velocity,
+movement or release point), a usage line and a results line. Within each kind the most unusual
+trait wins, with a small edge for facts about one batter side or his results as a whole, and
+the three are ordered most unusual first. A pitch that already has a line counts for less in
+the next, so the lines are not all about one pitch. A kind with nothing unusual (under 0.9 SD)
+gets a plain line: his main pitch's velocity, what he throws most, or his strikeout and walk rates.
 
 Rebuild: `python src/pitchfx_throwback.py` (about 3 minutes). After a change to the summary
 wording only, `--no-pitches` rewrites the league files and leaves the 5,462 pitch files alone.

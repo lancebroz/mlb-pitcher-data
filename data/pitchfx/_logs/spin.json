@@ -1,0 +1,170 @@
+{
+ "rows": 20058,
+ "basis_counts": {
+  "estimated": 8562,
+  "later_season": 6773,
+  "measured": 4648,
+  "none": 75
+ },
+ "pitch_share_2008_2014": {
+  "estimated": 0.429,
+  "later_season": 0.569,
+  "none": 0.002
+ },
+ "pitch_share_by_season": {
+  "2008": {
+   "estimated": 0.704,
+   "later_season": 0.291,
+   "none": 0.005
+  },
+  "2009": {
+   "estimated": 0.628,
+   "later_season": 0.367,
+   "none": 0.005
+  },
+  "2010": {
+   "estimated": 0.54,
+   "later_season": 0.46,
+   "none": 0.001
+  },
+  "2011": {
+   "estimated": 0.442,
+   "later_season": 0.556,
+   "none": 0.002
+  },
+  "2012": {
+   "estimated": 0.342,
+   "later_season": 0.656,
+   "none": 0.002
+  },
+  "2013": {
+   "estimated": 0.232,
+   "later_season": 0.768,
+   "none": 0.001
+  },
+  "2014": {
+   "estimated": 0.118,
+   "later_season": 0.881,
+   "none": 0.001
+  },
+  "2015": {
+   "estimated": 0.0,
+   "later_season": 0.002,
+   "measured": 0.998
+  },
+  "2016": {
+   "estimated": 0.001,
+   "later_season": 0.0,
+   "measured": 0.998,
+   "none": 0.0
+  }
+ },
+ "model_check_pitcher_held_out": {
+  "CH": {
+   "groups": 688,
+   "model_rmse": 200.0,
+   "league_avg_rmse": 258.9,
+   "movement_spin_rmse": 274.3,
+   "mean_measured": 1730,
+   "mean_movement_spin": 1682
+  },
+  "CU": {
+   "groups": 498,
+   "model_rmse": 251.4,
+   "league_avg_rmse": 284.2,
+   "movement_spin_rmse": 1183.7,
+   "mean_measured": 2448,
+   "mean_movement_spin": 1327
+  },
+  "FC": {
+   "groups": 316,
+   "model_rmse": 166.7,
+   "league_avg_rmse": 185.3,
+   "movement_spin_rmse": 1261.9,
+   "mean_measured": 2306,
+   "mean_movement_spin": 1093
+  },
+  "FF": {
+   "groups": 1112,
+   "model_rmse": 133.7,
+   "league_avg_rmse": 139.1,
+   "movement_spin_rmse": 315.7,
+   "mean_measured": 2246,
+   "mean_movement_spin": 2107
+  },
+  "FS": {
+   "groups": 61,
+   "model_rmse": 211.2,
+   "league_avg_rmse": 254.2,
+   "movement_spin_rmse": 248.5,
+   "mean_measured": 1527,
+   "mean_movement_spin": 1432
+  },
+  "KC": {
+   "groups": 93,
+   "model_rmse": 234.3,
+   "league_avg_rmse": 249.0,
+   "movement_spin_rmse": 1037.6,
+   "mean_measured": 2389,
+   "mean_movement_spin": 1401
+  },
+  "SI": {
+   "groups": 672,
+   "model_rmse": 137.6,
+   "league_avg_rmse": 136.1,
+   "movement_spin_rmse": 287.2,
+   "mean_measured": 2129,
+   "mean_movement_spin": 2067
+  },
+  "SL": {
+   "groups": 686,
+   "model_rmse": 186.2,
+   "league_avg_rmse": 215.6,
+   "movement_spin_rmse": 1641.8,
+   "mean_measured": 2341,
+   "mean_movement_spin": 720
+  },
+  "ST": {
+   "groups": 125,
+   "model_rmse": 250.5,
+   "league_avg_rmse": 244.1,
+   "movement_spin_rmse": 1234.2,
+   "mean_measured": 2520,
+   "mean_movement_spin": 1327
+  }
+ },
+ "same_pitch_2015_vs_2016": {
+  "CH": {
+   "pairs": 233,
+   "rmse": 105.9
+  },
+  "CU": {
+   "pairs": 165,
+   "rmse": 102.0
+  },
+  "FC": {
+   "pairs": 89,
+   "rmse": 64.0
+  },
+  "FF": {
+   "pairs": 385,
+   "rmse": 56.9
+  },
+  "KC": {
+   "pairs": 38,
+   "rmse": 81.4
+  },
+  "SI": {
+   "pairs": 203,
+   "rmse": 55.7
+  },
+  "SL": {
+   "pairs": 211,
+   "rmse": 81.8
+  },
+  "ST": {
+   "pairs": 33,
+   "rmse": 83.3
+  }
+ }
+}

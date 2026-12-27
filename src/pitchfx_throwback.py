@@ -217,7 +217,7 @@ def rate_row(v):
             r(inp.gb.sum(), len(inp)), r(inp.fb.sum(), len(inp)), None, r(v.tb.sum(), v.ab.sum(), 1)]
 
 
-def hand_refs(d, res, hand, fbrel):
+def hand_refs(d, res, hand, fbrel, spinref):
     """Everything the page colours or ranks against, for one pitcher hand."""
     v = d[d.valid & (d.pitcher_hand == hand)]
     hands = d.groupby("pitcher_id").pitcher_hand.first()
@@ -235,7 +235,9 @@ def hand_refs(d, res, hand, fbrel):
         a = g.groupby("pitcher_id").agg(n=("release_speed", "size"), v=("release_speed", "mean"), s=("spin_rate", "mean"))
         a = a[a.n >= 50]
         if len(a) >= 12:
-            pitch[pt] = {"n": int(len(a)), "v": [round(float(a.v.mean()), 2), round(float(a.v.std()), 2)], "s": q21(a.s)}
+            ref = spinref.get((hand, pt))                  # measured spin, 2015-16, pitchers with 50+ readings
+            pitch[pt] = {"n": int(len(a)), "v": [round(float(a.v.mean()), 2), round(float(a.v.std()), 2)],
+                         "s": q21(ref) if ref is not None and len(ref) >= 12 else None, "sn": int(len(ref)) if ref is not None else 0}
     rate_ref, value_ref, rv_mean = {}, {}, {}
     bucket = {"all": lambda x: x, "pre": lambda x: x[x.strikes < 2], "two": lambda x: x[x.strikes == 2]}
     for pt, g in v.groupby("pitch_type"):
@@ -410,7 +412,8 @@ def summarise(pid, hand, rows, pools, usage, conf, rel, relpool, res, respool, p
     lead = []
     if usage.get("KN", 0) >= 40:                           # a knuckleballer: that is the story, and his other pitches are not comparable
         kn = rows[(rows.bh == "A") & (rows.pt == "KN")]
-        lead = [{"pt": "KN", "metric": "kn", "z": 9.0, "text": f"Throws a {_num(kn.velo.iloc[0])} mph knuckleball {_num(usage['KN'])}% of the time."}]
+        lead = [{"pt": "KN", "metric": "kn", "z": 9.0, "score": 9.0, "text": f"Throws the knuckleball {_num(usage['KN'])}% of the time."}]
+        kn_velo = float(kn.velo.iloc[0])
         facts = []
 
     def whole(metric, z, text, pt=None, low_ok=1.0):
@@ -439,38 +442,62 @@ def summarise(pid, hand, rows, pools, usage, conf, rel, relpool, res, respool, p
     for f in facts:
         f["fam"] = FAMILY[f["metric"]]
         f["raw"] = f["score"]
-        if f["side"] in ("L", "R") or f["metric"] == "platoon":
-            f["score"] *= 1.15                           # what he does to one side is the most useful thing to know
-    picked, seen_pt, seen_fam = list(lead), {}, {}
-    pool = [dict(f) for f in facts]
-    while pool and len(picked) < 3:
-        for f in pool:                                   # a second line on the same pitch or of the same kind has to earn it
-            f["adj"] = f["score"] * (0.7 ** seen_pt.get(f["pt"], 0) if f["pt"] else 1.0) * (0.55 ** seen_fam.get(f["fam"], 0))
-        pool.sort(key=lambda f: -f["adj"])
-        best = pool.pop(0)
-        if best["raw"] < 1.3:
-            continue
-        if any(p["pt"] == best["pt"] and p["metric"] == best["metric"] for p in picked):
+        if f["side"] in ("L", "R") or f["metric"] in ("platoon", "k", "bb", "gb", "zone"):
+            f["score"] *= 1.15                           # one batter side, or his results as a whole, are the most useful to know
+
+    # One line of each kind: how his stuff looks, what he throws to whom, what happens. Within each kind the oddest
+    # trait wins; a kind with nothing odd gets a plain line instead. Kinds are filled oddest first, and a pitch that
+    # already has a line counts for less in the next one, so the three lines are not all about the same pitch.
+    allrows = rows[rows.bh == "A"]
+    top = max(usage, key=usage.get) if usage else None
+    kn = bool(lead)
+
+    def plain(fam):
+        if fam == "usage":
+            if kn:
+                return dict(lead[0])
+            v = allrows[allrows.pt == top]
+            if top in PNAME and len(v):
+                pool = pools.get((hand, "A", top), {}).get("use")
+                lg = f" (league {_num(pool[0])}%)" if pool else ""
+                return {"pt": top, "metric": "lead", "z": 0.0, "text": f"Throws the {PNAME[top]} most: {_num(usage[top])}% of his pitches{lg}."}
+        if fam == "shape" and kn:
+            return {"pt": "KN", "metric": "velo", "z": 0.0, "text": f"His knuckleball averages {_num(kn_velo)} mph."}
+        if fam == "shape" and not kn:
+            v = allrows[allrows.pt == top]
+            pool = pools.get((hand, "A", top), {}).get("velo")
+            if top in PNAME and len(v) and pool:
+                return {"pt": top, "metric": "velo", "z": 0.0, "text": f"His {PNAME[top]} averages {_num(v.velo.iloc[0])} mph (league {_num(pool[0])})."}
+        if fam == "results":
+            if a is not None and a.pa >= 60 and respool is not None and len(respool) >= 20:
+                return {"pt": None, "metric": "kline", "z": 0.0,
+                        "text": f"Struck out {_num(a.k)}% of hitters and walked {_num(a.bb)}% (league {_num(respool.k.mean())}% and {_num(respool.bb.mean())}%)."}
+            w = allrows[(allrows.swing >= 40) & allrows.pt.isin(PNAME)]
+            if len(w):
+                bst = w.loc[w.whiff_r.idxmax()]
+                return {"pt": bst.pt, "metric": "best", "z": 0.0, "text": f"His {PNAME[bst.pt]} gets the most misses: {_num(bst.whiff_r)}% of swings."}
+        return None
+
+    by_fam = {fam: sorted([f for f in facts if f["fam"] == fam and f["raw"] >= 0.9], key=lambda f: -f["score"]) for fam in ("shape", "usage", "results")}
+    if kn:
+        by_fam["usage"] = []
+    picked, used = [], {}
+    for fam in sorted(by_fam, key=lambda k: -(by_fam[k][0]["score"] if by_fam[k] else 0)):
+        cands = by_fam[fam]
+        for f in cands:
+            f["adj"] = f["score"] * (0.7 ** used.get(f["pt"], 0) if f["pt"] else 1.0)
+        best = max(cands, key=lambda f: f["adj"]) if cands else None
+        if best is None or best["adj"] < 0.9:
+            best = plain(fam)
+            if best is not None:
+                best["adj"] = best.get("score", 0.0)
+        if best is None:
             continue
         picked.append(best)
         if best["pt"]:
-            seen_pt[best["pt"]] = seen_pt.get(best["pt"], 0) + 1
-        seen_fam[best["fam"]] = seen_fam.get(best["fam"], 0) + 1
-    # Nothing else unusual: say plainly what he throws and what works.
-    allrows = rows[rows.bh == "A"]
-    if len(picked) < 3 and usage and not lead:
-        top = max(usage, key=usage.get)
-        v = allrows[allrows.pt == top]
-        if top in PNAME and len(v) and not any(p["pt"] == top and p["metric"] in ("use", "velo") for p in picked):
-            picked.append({"pt": top, "metric": "lead", "z": 0.0, "text": f"Leans on a {_num(v.velo.iloc[0])} mph {PNAME[top]}, {_num(usage[top])}% of his pitches."})
-    if len(picked) < 3:
-        w = allrows[(allrows.swing >= 60) & allrows.pt.isin(PNAME) & ~allrows.pt.isin([p["pt"] for p in picked if p["metric"] == "whiff"])]
-        if len(w):
-            b = w.loc[w.whiff_r.idxmax()]
-            picked.append({"pt": b.pt, "metric": "best", "z": 0.0, "text": f"His {PNAME[b.pt]} gets the most misses: {_num(b.whiff_r)}% of swings."})
-    if len(picked) < 3 and a is not None and a.pa >= 100 and respool is not None and len(respool) >= 20 and not any(p["metric"] == "k" for p in picked):
-        picked.append({"pt": None, "metric": "kline", "z": 0.0, "text": f"Struck out {_num(a.k)}% of hitters and walked {_num(a.bb)}% (league {_num(respool.k.mean())}% and {_num(respool.bb.mean())}%)."})
-    return [{"t": f["pt"], "text": f["text"], "z": round(f.get("z", 0.0), 2), "m": f["metric"]} for f in picked[:3]]
+            used[best["pt"]] = used.get(best["pt"], 0) + 1
+    picked.sort(key=lambda f: -f.get("adj", 0.0))
+    return [{"t": f["pt"], "text": f["text"], "z": round(f.get("z", 0.0), 2), "m": f["metric"], "k": f.get("fam") or FAMILY.get(f["metric"], "usage" if f["metric"] in ("lead", "kn") else "results")} for f in picked[:3]]
 
 
 # ---------------------------------------------------------------- build
@@ -516,7 +543,13 @@ def build(season, write_pitches=True):
         ex = float(f.ext.iloc[0])
         rows.append((pid, info.hand[pid], code, len(f), rz, rx, ex, arm_angle(rz, hin, rx, ex), hin))
     fbrel = pd.DataFrame(rows, columns=["pid", "hand", "code", "n", "relZ", "relX", "ext", "armAngle", "h"]).set_index("pid", drop=False)
-    hands = {h: hand_refs(d, res, h, fbrel) for h in ("R", "L")}
+    spin = pd.read_csv(ROOT / "spin.csv")
+    meas = spin[(spin.basis == "measured") & (spin.readings >= 50)]
+    spinref = {k: g.spin.values for k, g in meas.groupby(["hand", "pitch_type"])}
+    spin = spin[spin.season == season]
+    spin_by = {pid: {r.pitch_type: {"v": int(r.spin), "b": r.basis[0], "y": int(r.basis_season) if pd.notna(r.basis_season) else None}
+                     for r in g.itertuples() if pd.notna(r.spin)} for pid, g in spin.groupby("pitcher_id")}
+    hands = {h: hand_refs(d, res, h, fbrel, spinref) for h in ("R", "L")}
 
     ptc = pd.read_csv(ROOT / "pitch_types.csv")
     ptc = ptc[ptc.season == season].assign(c=lambda x: pd.to_numeric(x.confidence, errors="coerce").fillna(1.0))
@@ -573,7 +606,8 @@ def build(season, write_pitches=True):
             "meta": {"name": info.name[pid], "id": int(pid), "team": team, "teamId": team_id, "hand": hand, "heightIn": hin, "season": season,
                      "pitches": int(allp.pitches[pid]), "tracked": int(len(me)), "games": int(allp.games[pid])},
             "box": box, "calc": calc, "fb": fb, "armAngle": round(float(fr.armAngle), 1),
-            "types": [{"type": t, "name": NAMES.get(t, t), "usage": round(usage[t], 2)} for t in types], "summary": []}
+            "types": [{"type": t, "name": NAMES.get(t, t), "usage": round(usage[t], 2), "spin": spin_by.get(pid, {}).get(t)} for t in types],
+            "summary": []}
         if write_pitches:
             (OUT / str(season) / "p" / f"{int(pid)}.json").write_text(json.dumps(pack(me, types, park), separators=(",", ":")))
     league = {"season": season, "consts": consts, "hands": hands, "players": players}
