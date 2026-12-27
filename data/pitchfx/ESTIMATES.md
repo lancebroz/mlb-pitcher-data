@@ -20,6 +20,7 @@ PITCHf/x (2008–2016) tracked each pitch's path, speed and location. It did not
 - **Merged fastballs.** When a four-seamer and sinker overlap in this tracking they become one pitch (about 1 in 5 pitchers MLB gave both). Its movement and efficiency are a blend.
 - **Pitch names can change** between a pitcher's seasons (a cutter one year, four-seamer the next).
 - **2008–10 shift.** The same pitcher's pitches read 0.96 in less vertical in 2010 than in 2009, on every pitch type, with smaller steps in 2009 and 2011. Ordinary seasons differ by about 0.1 in. "Published" on the Break plot shows the original values.
+- **Sideways offset.** PITCHf/x horizontal movement sits toward the first-base side for everyone: about 0.6 in in 2008–10 and 1.4 in from 2011. Right-handers show that much less arm-side run than they had, left-handers that much more. It is removed inside spin efficiency; the Break plot still shows it.
 - **Carried-back numbers assume he did not change.** A pitcher who lost velocity by 2016 probably had a little more spin earlier (a few dozen rpm on a fastball).
 - **Movement-only efficiency is compressed.** True values under 80% come out about 4 points high; values over 94% about 2 low.
 - **Not available for these seasons:** exit velocity, barrels, expected stats (xwOBA, xRV), Stuff+ and Location+. FIP and xFIP use FanGraphs constants for the season; run values use that season's league.

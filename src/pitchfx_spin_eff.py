@@ -16,6 +16,9 @@ Movement is the season-mean Magnus acceleration from the nine-parameter fit (gra
 removed), park-adjusted in both eras: Savant's active spin does not drop at Coors, raw movement does.
 Old seasons are also put on the 2011-16 tracking scale first (see season_shift: the same pitchers'
 fastballs read about 1.5 ft/s^2 more vertical in 2008-09 than from 2011 on). Vertical only.
+They are then made mirror images by hand, as modern tracking is: PITCHf/x movement sits 0.3-1.5 ft/s^2
+toward the first-base side for everyone (hand_offset), and right-handers' fastballs read up to
+1 ft/s^2 lower than left-handers' (hand_vertical). Without this left-handers come out 5 points higher.
 
 Run from the repo root (about 4 minutes):
 
@@ -97,7 +100,7 @@ def modern(root):
     p = p.merge(sc[sc.n >= 3000][["season", "venue", "scale"]], on=["season", "venue"], how="left")
     p["scale"] = p.scale.fillna(1.0); p["mx"] /= p.scale; p["mz"] /= p.scale
     g = p.groupby(KEY).agg(n=("v", "size"), mx=("mx", "mean"), mz=("mz", "mean"), v=("v", "mean"), velo=("start_speed", "mean"),
-                           spin=("spin_rate", lambda x: trimmed(x.values))).reset_index()
+                           spin=("spin_rate", lambda x: trimmed(x.values)), pitcher_hand=("pitcher_hand", "first")).reset_index()
     return g[g.n >= MIN_TRAIN].reset_index(drop=True), sc
 
 
@@ -182,6 +185,32 @@ def season_shift(g, ref_from=2011):
     return add, {str(y): {"d_horizontal": round(v[0], 3), "d_vertical": round(v[1], 3), "pairs": v[2]} for y, v in d.items()}
 
 
+def hand_offset(g, min_n=300):
+    """League-wide sideways offset in the tracking, by season (ft/s^2, catcher's view).
+
+    Right- and left-handers' fastballs should be mirror images on average; on 2023-26 Hawk-Eye data they are,
+    within 0.2 ft/s^2. So the midpoint between the two hands' mean horizontal movement, in the catcher's
+    frame, is the offset. In PITCHf/x it is about +0.6 in 2008-10 and +1.4 from 2011, on every pitch type.
+    """
+    x = g[g.n >= min_n].assign(c=lambda d: d.mx * np.where(d.pitcher_hand == "L", 1.0, -1.0))
+    out = {}
+    for y, d in x.groupby("season"):
+        m = d.groupby(["pitch_type", "pitcher_hand"]).c.agg(["mean", "size"]).unstack()
+        mid = (m[("mean", "R")] + m[("mean", "L")]) / 2; w = np.minimum(m[("size", "R")], m[("size", "L")])
+        out[int(y)] = float(np.average(mid, weights=w))
+    return out
+
+
+def hand_vertical(g, min_n=300):
+    """Right-handers' minus left-handers' mean vertical movement, by season and fastball type (ft/s^2).
+
+    About zero for four-seamers and sinkers on 2023-26 tracking. In PITCHf/x right-handers read about
+    1 ft/s^2 lower than left-handers from 2011 to 2014.
+    """
+    m = g[g.n >= min_n].groupby(["season", "pitch_type", "pitcher_hand"]).mz.agg(["mean", "size"]).unstack()
+    return (m[("mean", "R")] - m[("mean", "L")]).rename("d").to_frame().assign(w=np.minimum(m[("size", "R")], m[("size", "L")])).reset_index()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--modern-root", default="data/raw")
@@ -212,6 +241,19 @@ def main():
     for y, (dx, dz) in add.items():
         o.loc[o.season == y, "mx"] += dx; o.loc[o.season == y, "mz"] += dz
     print("season shift added (horizontal, vertical ft/s^2):", add, flush=True)
+    base = float(np.mean(list(hand_offset(g).values())))                 # what mirror-image hands look like on modern tracking
+    off = {y: round(v - base, 3) for y, v in hand_offset(o).items()}
+    for y, dlt in off.items():                                           # arm side is -x for a right-hander, +x for a left-hander
+        m = o.season == y
+        o.loc[m, "mx"] -= dlt * np.where(o.pitcher_hand[m] == "L", 1.0, -1.0)
+    print("sideways offset removed (ft/s^2, catcher's view):", off, "| modern midpoint:", round(base, 3), flush=True)
+    hv_m = hand_vertical(g).groupby("pitch_type").apply(lambda d: np.average(d.d, weights=d.w))      # modern gap by pitch type
+    hv = hand_vertical(o); hv["excess"] = hv.d - hv.pitch_type.map(hv_m)
+    vgap = {int(y): round(float(np.average(d.excess, weights=d.w)), 3) for y, d in hv.groupby("season")}
+    for y, dlt in vgap.items():                                          # split so the season's pitch-weighted mean does not move
+        m = o.season == y; wl = float(o.n[m & (o.pitcher_hand == "L")].sum() / o.n[m].sum())
+        o.loc[m, "mz"] += np.where(o.pitcher_hand[m] == "L", dlt * (1 - wl), -dlt * wl)
+    print("right minus left vertical gap removed (ft/s^2):", vgap, flush=True)
     sp = pd.read_csv(ROOT / "spin.csv")[KEY + ["spin", "basis", "basis_season"]]
     o = o.merge(sp, on=KEY, how="left")
     o = o[o.n >= MIN_OUT].reset_index(drop=True)
@@ -249,7 +291,13 @@ def main():
     j = m[m.season == 2015].merge(m[m.season == 2016], on=["pitcher_id", "pitch_type"], suffixes=("_a", "_b"))
     chk["2015_vs_2016_same_pitch"] = {pt: {"n": len(x), "r": round(float(np.corrcoef(x.efficiency_a, x.efficiency_b)[0, 1]), 2), "rmse": round(rms(x.efficiency_a - x.efficiency_b), 1)} for pt, x in j.groupby("pitch_type")}
     chk["2015_16_movement_only_vs_with_spin"] = {pt: {"n": len(x), "r": round(float(np.corrcoef(x.efficiency, x.eff_movement_only)[0, 1]), 2), "rmse": round(rms(x.efficiency - x.eff_movement_only), 1)} for pt, x in m.groupby("pitch_type")}
-    log = {"rows": len(out), "basis": out.basis.value_counts().to_dict(), "noise_ft_s2": NOISE, "accuracy_on_2025_26": acc, "spin_change_rmse_by_gap": spin_rmse,
+    chk["by_hand_300_plus"] = {pt: {h: round(float(x.efficiency.mean()), 1) for h, x in d.groupby("hand")} for pt, d in out[out.pitches >= 300].groupby("pitch_type")}
+    th = t.groupby(["pitch_type", "pitcher_hand"]).active_spin.mean()
+    chk["savant_2025_26_by_hand"] = {pt: {h: round(float(th[(pt, h)]), 1) for h in ("L", "R")} for pt in FB}
+    ffh = out[(out.pitch_type == "FF") & (out.pitches >= 300)].groupby(["season", "hand"]).efficiency.mean().unstack()
+    chk["ff_left_minus_right_by_season"] = {str(y): round(float(v), 1) for y, v in (ffh.L - ffh.R).items()}
+    log = {"rows": len(out), "basis": out.basis.value_counts().to_dict(), "noise_ft_s2": NOISE, "sideways_offset_removed": {str(k): v for k, v in off.items()}, "modern_hand_midpoint": round(base, 3),
+           "right_minus_left_vertical_removed": {str(k): v for k, v in vgap.items()}, "accuracy_on_2025_26": acc, "spin_change_rmse_by_gap": spin_rmse,
            "season_shift_added": {str(k): v for k, v in add.items()}, "year_to_year_same_pitcher": shifts, "checks": chk}
     (ROOT / "_logs" / "spin_efficiency.json").write_text(json.dumps(log, indent=1))
     print(json.dumps(chk, indent=1))

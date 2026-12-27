@@ -1,10 +1,10 @@
 {
- "rows": 20058,
+ "rows": 20104,
  "basis_counts": {
-  "estimated": 8554,
-  "later_season": 6781,
+  "estimated": 8586,
+  "later_season": 6797,
   "measured": 4648,
-  "none": 75
+  "none": 73
  },
  "pitch_share_2008_2014": {
   "estimated": 0.428,
@@ -13,18 +13,18 @@
  },
  "pitch_share_by_season": {
   "2008": {
-   "estimated": 0.701,
+   "estimated": 0.702,
    "later_season": 0.295,
-   "none": 0.005
+   "none": 0.003
   },
   "2009": {
-   "estimated": 0.627,
-   "later_season": 0.368,
-   "none": 0.005
+   "estimated": 0.626,
+   "later_season": 0.371,
+   "none": 0.003
   },
   "2010": {
-   "estimated": 0.538,
-   "later_season": 0.461,
+   "estimated": 0.54,
+   "later_season": 0.46,
    "none": 0.001
   },
   "2011": {
@@ -62,7 +62,7 @@
  "model_check_pitcher_held_out": {
   "CH": {
    "groups": 688,
-   "model_rmse": 200.0,
+   "model_rmse": 199.8,
    "league_avg_rmse": 258.9,
    "movement_spin_rmse": 274.3,
    "mean_measured": 1730,
@@ -70,7 +70,7 @@
   },
   "CU": {
    "groups": 498,
-   "model_rmse": 251.4,
+   "model_rmse": 251.7,
    "league_avg_rmse": 284.2,
    "movement_spin_rmse": 1183.7,
    "mean_measured": 2448,
@@ -78,7 +78,7 @@
   },
   "FC": {
    "groups": 316,
-   "model_rmse": 166.7,
+   "model_rmse": 167.5,
    "league_avg_rmse": 185.3,
    "movement_spin_rmse": 1261.9,
    "mean_measured": 2306,
@@ -86,7 +86,7 @@
   },
   "FF": {
    "groups": 1112,
-   "model_rmse": 133.7,
+   "model_rmse": 133.8,
    "league_avg_rmse": 139.1,
    "movement_spin_rmse": 315.7,
    "mean_measured": 2246,
@@ -94,7 +94,7 @@
   },
   "FS": {
    "groups": 61,
-   "model_rmse": 211.2,
+   "model_rmse": 207.5,
    "league_avg_rmse": 254.2,
    "movement_spin_rmse": 248.5,
    "mean_measured": 1527,
@@ -102,7 +102,7 @@
   },
   "KC": {
    "groups": 93,
-   "model_rmse": 234.3,
+   "model_rmse": 231.4,
    "league_avg_rmse": 249.0,
    "movement_spin_rmse": 1037.6,
    "mean_measured": 2389,
@@ -110,7 +110,7 @@
   },
   "SI": {
    "groups": 672,
-   "model_rmse": 137.6,
+   "model_rmse": 138.2,
    "league_avg_rmse": 136.1,
    "movement_spin_rmse": 287.2,
    "mean_measured": 2129,
@@ -118,7 +118,7 @@
   },
   "SL": {
    "groups": 686,
-   "model_rmse": 186.2,
+   "model_rmse": 187.7,
    "league_avg_rmse": 215.6,
    "movement_spin_rmse": 1641.8,
    "mean_measured": 2341,
@@ -126,7 +126,7 @@
   },
   "ST": {
    "groups": 125,
-   "model_rmse": 250.5,
+   "model_rmse": 245.3,
    "league_avg_rmse": 244.1,
    "movement_spin_rmse": 1234.2,
    "mean_measured": 2520,

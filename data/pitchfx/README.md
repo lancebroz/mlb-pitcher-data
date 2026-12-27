@@ -196,8 +196,11 @@ taking out the ordinary +0.09: **2008 -1.65 in, 2009 -1.34 in, 2010 -0.29 in**. 
 to about 0.2 in.
 
 `load_season()` adds it to `pfx_z_adj` (pass `season_shift=False` for the park adjustment alone).
-`pfx_z` (published) is untouched. The stored pitch types were built before this existed and
-`pitchfx_types.py` still reads unshifted movement, so a re-run reproduces them.
+`pfx_z` (published) is untouched. Pitch types for 2008-10 were re-run on the shifted scale
+(Dec 27, 2026): 3-6% of pitches changed name, mostly a second fastball separating from the
+four-seamer, and the league fastball mix is now steady across all nine seasons (four-seam
+37-39%, sinker 18-21%; 2008-09 had read 41% and 18%). Measuring the shift again on the new types
+gives -1.68 / -1.39 / -0.33; the file keeps the original values.
 
 ## Spin rate
 
@@ -252,10 +255,21 @@ Two adjustments matter:
   script measures the shift itself on the trajectory-fit acceleration: -1.75 ft/s^2 for 2008,
   -1.50 for 2009, -0.37 for 2010 (1 ft/s^2 is about 1 in of movement).
 
-Checks on the real seasons: league four-seam mean 90.1 in 2015-16 (Savant 2025-26: 90.3), 87.4
-in 2008; same pitch 2015 vs 2016, r 0.86 and RMSE 3.8 (four-seam); 107 fastballs thrown in both
-2015-16 and 2025-26 differ from Savant's modern value by -0.1 on average (r 0.75 across ten years).
-Seasons where two fastballs were merged into one pitch type get a blended value.
+- Hands are made mirror images, as they are on modern tracking (right- and left-handers' mean
+  fastball movement mirrors within 0.2 ft/s^2 in 2023-26). PITCHf/x movement sits toward the
+  first-base side for everyone: 0.3-0.6 ft/s^2 in 2008-10, 1.2-1.5 from 2011, on every pitch type
+  (in inches of Savant-convention movement: about 0.6, then 1.4). Right-handers' fastballs also
+  read about 1 ft/s^2 lower than left-handers' in 2011-14. Both are removed here, per season.
+  Without this, left-handed four-seamers averaged 92.5 against 87.6 for right-handers; Savant's
+  2025-26 values are 91.1 and 90.0. **Displayed movement (`pfx_x_adj`, the Throwback Break plot)
+  does not have the sideways offset removed.**
+
+Checks on the real seasons: league four-seam mean 91.1-91.3 in 2015-16 (Savant 2025-26: 90.3), 88.0
+in 2008; by hand, four-seam 90.4 left / 89.6 right, sinker 86.8 / 84.7, cutter 44.5 / 49.2 (Savant
+2025-26: 91.1 / 90.0, 86.2 / 85.3, 45.9 / 47.8); same pitch 2015 vs 2016, r 0.84 and RMSE 3.9
+(four-seam); 107 fastballs thrown in both 2015-16 and 2025-26 are 1.1 above Savant's modern value on
+average (r 0.76 across ten years). Seasons where two fastballs were merged into one pitch type get a
+blended value.
 
 Rebuild: `python src/pitchfx_spin_eff.py --modern-root data/raw` (under a minute).
 
