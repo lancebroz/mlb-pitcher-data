@@ -11,6 +11,8 @@ and postseason (`game_type`: R, F, D, L, W).
 | `park_adjust.csv` | per-game camera offset and per-park-season scale, see below | `src/pitchfx_park.py` |
 | `types/{season}.parquet`, `pitch_types.csv` | rebuilt pitch types, see below | `src/pitchfx_types.py` |
 | `spin.csv` | a Statcast-scale spin rate per pitcher-season-pitch, see below | `src/pitchfx_spin.py` |
+| `spin_efficiency.csv` | estimated active spin % for every fastball (FF, SI, FC) with 100+ pitches, see below | `src/pitchfx_spin_eff.py` |
+| `ref/savant_active_spin.csv` | Savant active spin, 2025-26 fastballs: the training target for the estimate | from the Command Center's `overviewData.js` |
 | `season_lines.csv` | official season pitching lines (ERA, IP, BF, SO, BB, HBP, HR, team) from the Stats API | `src/fetch_pitchfx_lines.py` (workflow: Fetch PITCHf/x-era Season Lines) |
 | `throwback/` | static files behind the Command Center's Throwback tab, see below | `src/pitchfx_throwback.py` |
 | (helpers) | movement formula, season loader | `src/pitchfx_tools.py` |
@@ -195,6 +197,44 @@ pitcher's pitch agrees between 2015 and 2016 to 56 rpm (four-seam), 82 (slider),
 106 (changeup). 2016 is preferred as the source for that reason. Carrying back is not scaled by
 velocity: on 2023-26 data scaling made it worse. The Throwback tab ranks spin against measured
 2015-16 values for the same pitch and pitcher hand.
+
+## Spin efficiency (estimated)
+
+Nothing measured the spin axis in these seasons, so `spin_efficiency.csv` is a model estimate of
+Savant's active spin %. It is trained on 2025-26 fastballs (Savant publishes the answer) using only
+inputs that exist for 2008-16: season-mean spin-induced acceleration (size and direction),
+velocity, and a spin rate where `spin.csv` has one. `basis` follows `spin.csv`:
+
+| `basis` | Spin rate used | Typical miss, four-seam (points) | Sinker | Cutter |
+|---|---|---|---|---|
+| `measured` (2015-16) | his own that season | 2.8 | 4.9 | 5.8 |
+| `later_season` (2008-14) | carried back from 2016 / 2015 | 3.3 at one season back, 4.1 at eight | 4.5-5.0 | 4.9-6.2 |
+| `estimated` | none: movement and velocity only | 4.4 | 5.5 | 6.9 |
+
+Typical miss is RMSE against Savant on 2025-26 pitchers held out of the model, with old-era
+movement noise added (0.4 ft/s^2 on the season mean); it is repeated per row as `expected_error`.
+Gaps of four to eight seasons are imitated by adding the expected extra spin change to
+three-season pairs. For scale: Savant's four-seam values have an SD of 7.7 across pitchers and
+move 2.8 for the same pitcher from one season to the next. Movement-only estimates are
+compressed: true values under 80 come out about 4 high, values over 94 about 2 low.
+`eff_movement_only` is on every row for comparison.
+
+Two adjustments matter:
+
+- Movement is park-adjusted in both eras. Savant's active spin does not fall at Coors; raw
+  movement does (about 20%).
+- 2008-10 are moved to the 2011-16 tracking scale first. The same pitcher's fastball reads
+  1.07 ft/s^2 less vertical in 2010 than in 2009 and another 0.32 less in 2011 (300+ pitcher
+  pairs each; every other pair of seasons is within 0.2). Added to the season mean, vertical /
+  arm-side, in ft/s^2 (1 ft/s^2 is about 1 in of movement): 2008 -1.75 / -0.43, 2009 -1.50 / -0.66,
+  2010 -0.37 / -0.30. This is applied here only, not to `park_adjust.csv` or the Throwback tab.
+
+Checks on the real seasons: league four-seam mean 90.1 in 2015-16 (Savant 2025-26: 90.3), 87.4
+in 2008; same pitch 2015 vs 2016, r 0.86 and RMSE 3.8 (four-seam); 107 fastballs thrown in both
+2015-16 and 2025-26 differ from Savant's modern value by -0.1 on average (r 0.75 across ten years).
+Seasons where two fastballs were merged into one pitch type get a blended value.
+
+Rebuild: `python src/pitchfx_spin_eff.py --modern-root data/raw` (under a minute).
 
 ## Throwback tab files
 
