@@ -10,6 +10,8 @@ and postseason (`game_type`: R, F, D, L, W).
 | `extension.csv` | measured where it exists, model otherwise, see below | `src/pitchfx_extension.py` |
 | `park_adjust.csv` | per-game camera offset and per-park-season scale, see below | `src/pitchfx_park.py` |
 | `types/{season}.parquet`, `pitch_types.csv` | rebuilt pitch types, see below | `src/pitchfx_types.py` |
+| `season_lines.csv` | official season pitching lines (ERA, IP, BF, SO, BB, HBP, HR, team) from the Stats API | `src/fetch_pitchfx_lines.py` (workflow: Fetch PITCHf/x-era Season Lines) |
+| `throwback/` | static files behind the Command Center's Throwback tab, see below | `src/pitchfx_throwback.py` |
 | (helpers) | movement formula, season loader | `src/pitchfx_tools.py` |
 | `_logs/` | run summaries: games, pitch counts, share of each column filled | |
 
@@ -168,3 +170,34 @@ better than the table. Agreement with MLBAM's original tags is 76% for 2008, 80%
 Rebuild: `python src/pitchfx_types.py --train` (about 12 min, needs `data/raw/`), then
 `python src/pitchfx_types.py` (about 10 min). `types/models.joblib` holds the trained
 models (scikit-learn 1.9.1). Details in `_logs/pitch_types.json`.
+
+## Throwback tab files
+
+`throwback/` is what the Command Center's Throwback tab reads, straight from this repo
+(`raw.githubusercontent.com/.../data/pitchfx/throwback/`). Nothing on the backend.
+
+| File | Contents |
+|---|---|
+| `index.json` | every pitcher with a page, and his seasons (`[season, team, tracked pitches]`) |
+| `{season}/league.json` | league references for both pitcher hands (release, results percentiles, rates and run value by pitch × batter side × count, velocity and spin pools) and one record per pitcher: official line, pitch list, release-model inputs, three-line summary |
+| `{season}/p/{id}.json` | his typed, tracked regular-season pitches, packed |
+
+A pitcher-season gets a page with 100+ tracked, typed pitches (5,462 pages, 1,624 pitchers).
+
+Packed pitch file: one character per pitch for pitch type (`t`, index into `types`), count and
+batter side (`c` = 12 × left-handed batter + 3 × balls + strikes) and batted-ball result (`e`: 0
+none, 1 single … 4 home run); two characters per pitch (12 bits, base 64, `A-Za-z0-9-_`) for the
+flags (`f`) and for plate x/z, movement, velocity, movement-based spin and run value, each scaled
+across a fixed range (4095 = missing). Movement is park-adjusted; `g` lists each game with its
+camera offset and park scale so the published value can be rebuilt. `decodePitches()` in
+`pitcher-live-hub/frontend/src/throwbackView.js` is the reader.
+
+The three-line summary scores every fact about a pitcher against league norms for the same
+season, pitcher hand, pitch type and batter side (usage, two-strike usage, velocity, movement,
+whiffs, chases, ground balls, release point, strikeout / walk / ground-ball / zone rates, and
+the strikeout gap between batter sides), then keeps the three most unusual, one of each kind
+before doubling up. Lines about one batter side get a small edge. With nothing unusual it falls
+back to what he throws most and what gets the most misses.
+
+Rebuild: `python src/pitchfx_throwback.py` (about 3 minutes). After a change to the summary
+wording only, `--no-pitches` rewrites the league files and leaves the 5,462 pitch files alone.
