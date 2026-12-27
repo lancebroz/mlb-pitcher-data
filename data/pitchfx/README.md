@@ -13,6 +13,8 @@ and postseason (`game_type`: R, F, D, L, W).
 | `spin.csv` | a Statcast-scale spin rate per pitcher-season-pitch, see below | `src/pitchfx_spin.py` |
 | `spin_efficiency.csv` | estimated active spin % for every fastball (FF, SI, FC) with 100+ pitches, see below | `src/pitchfx_spin_eff.py` |
 | `ref/savant_active_spin.csv` | Savant active spin, 2025-26 fastballs: the training target for the estimate | from the Command Center's `overviewData.js` |
+| `season_shift.csv` | inches added to park-adjusted vertical movement to put 2008-10 on the 2011-16 tracking scale, see below | `src/pitchfx_season_shift.py` |
+| `ESTIMATES.md` | one-page plain-language summary of every estimated number; the Throwback tab links to it | by hand |
 | `season_lines.csv` | official season pitching lines (ERA, IP, BF, SO, BB, HBP, HR, team) from the Stats API | `src/fetch_pitchfx_lines.py` (workflow: Fetch PITCHf/x-era Season Lines) |
 | `throwback/` | static files behind the Command Center's Throwback tab, see below | `src/pitchfx_throwback.py` |
 | (helpers) | movement formula, season loader | `src/pitchfx_tools.py` |
@@ -174,6 +176,29 @@ Rebuild: `python src/pitchfx_types.py --train` (about 12 min, needs `data/raw/`)
 `python src/pitchfx_types.py` (about 10 min). `types/models.joblib` holds the trained
 models (scikit-learn 1.9.1). Details in `_logs/pitch_types.json`.
 
+## Season shift (2008-2010)
+
+The park adjustment centres each season on its own league average, so it cannot see a change
+that hit every park at once. The same pitcher's pitch in consecutive seasons can
+(`src/pitchfx_season_shift.py`, 200+ pitches each season, 640-720 pairs per pair of seasons):
+
+| Seasons | Change in park-adjusted vertical movement (in) | Fastball / breaking / offspeed |
+|---|---|---|
+| 2008 to 2009 | -0.22 | -0.16 / -0.23 / -0.39 |
+| 2009 to 2010 | -0.96 | -0.98 / -0.81 / -1.26 |
+| 2010 to 2011 | -0.20 | -0.30 / -0.05 / -0.36 |
+| 2011 to 2016, each pair | -0.02 to +0.20 (mean +0.09) | |
+
+It is an offset, the same on every pitch type (no slope against the size of the movement).
+Horizontal movement changes by 0.25 in or less with no consistent direction across pitch types and
+is not touched. `season_shift.csv` holds what is added to put a season on the 2011-16 scale, after
+taking out the ordinary +0.09: **2008 -1.65 in, 2009 -1.34 in, 2010 -0.29 in**. The size is good
+to about 0.2 in.
+
+`load_season()` adds it to `pfx_z_adj` (pass `season_shift=False` for the park adjustment alone).
+`pfx_z` (published) is untouched. The stored pitch types were built before this existed and
+`pitchfx_types.py` still reads unshifted movement, so a re-run reproduces them.
+
 ## Spin rate
 
 The `spin_rate` column in the season files is inferred from movement, so it only counts spin
@@ -223,11 +248,9 @@ Two adjustments matter:
 
 - Movement is park-adjusted in both eras. Savant's active spin does not fall at Coors; raw
   movement does (about 20%).
-- 2008-10 are moved to the 2011-16 tracking scale first. The same pitcher's fastball reads
-  1.07 ft/s^2 less vertical in 2010 than in 2009 and another 0.32 less in 2011 (300+ pitcher
-  pairs each; every other pair of seasons is within 0.2). Added to the season mean, vertical /
-  arm-side, in ft/s^2 (1 ft/s^2 is about 1 in of movement): 2008 -1.75 / -0.43, 2009 -1.50 / -0.66,
-  2010 -0.37 / -0.30. This is applied here only, not to `park_adjust.csv` or the Throwback tab.
+- 2008-10 are moved to the 2011-16 tracking scale first (vertical only; see "Season shift"). The
+  script measures the shift itself on the trajectory-fit acceleration: -1.75 ft/s^2 for 2008,
+  -1.50 for 2009, -0.37 for 2010 (1 ft/s^2 is about 1 in of movement).
 
 Checks on the real seasons: league four-seam mean 90.1 in 2015-16 (Savant 2025-26: 90.3), 87.4
 in 2008; same pitch 2015 vs 2016, r 0.86 and RMSE 3.8 (four-seam); 107 fastballs thrown in both

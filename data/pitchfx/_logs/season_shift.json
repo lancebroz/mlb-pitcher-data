@@ -1,0 +1,112 @@
+{
+ "ordinary_change_in": 0.09,
+ "ivb_add_in": {
+  "2008": -1.65,
+  "2009": -1.34,
+  "2010": -0.29,
+  "2011": 0.0,
+  "2012": 0.0,
+  "2013": 0.0,
+  "2014": 0.0,
+  "2015": 0.0,
+  "2016": 0.0
+ },
+ "same_pitch_next_season": {
+  "2008->2009": {
+   "pairs": 638,
+   "d_ivb_in": -0.219,
+   "se": 0.056,
+   "d_hb_arm_side_in": 0.163,
+   "d_ivb_by_family": {
+    "fastball": -0.16,
+    "cutter": -0.34,
+    "breaking": -0.23,
+    "offspeed": -0.39
+   }
+  },
+  "2009->2010": {
+   "pairs": 664,
+   "d_ivb_in": -0.96,
+   "se": 0.059,
+   "d_hb_arm_side_in": -0.121,
+   "d_ivb_by_family": {
+    "fastball": -0.98,
+    "cutter": -0.8,
+    "breaking": -0.81,
+    "offspeed": -1.26
+   }
+  },
+  "2010->2011": {
+   "pairs": 677,
+   "d_ivb_in": -0.203,
+   "se": 0.061,
+   "d_hb_arm_side_in": -0.242,
+   "d_ivb_by_family": {
+    "fastball": -0.3,
+    "cutter": 0.4,
+    "breaking": -0.05,
+    "offspeed": -0.36
+   }
+  },
+  "2011->2012": {
+   "pairs": 675,
+   "d_ivb_in": 0.074,
+   "se": 0.055,
+   "d_hb_arm_side_in": 0.163,
+   "d_ivb_by_family": {
+    "fastball": 0.08,
+    "cutter": 0.13,
+    "breaking": 0.0,
+    "offspeed": 0.17
+   }
+  },
+  "2012->2013": {
+   "pairs": 722,
+   "d_ivb_in": 0.198,
+   "se": 0.056,
+   "d_hb_arm_side_in": 0.062,
+   "d_ivb_by_family": {
+    "fastball": 0.16,
+    "cutter": 0.34,
+    "breaking": 0.26,
+    "offspeed": 0.16
+   }
+  },
+  "2013->2014": {
+   "pairs": 707,
+   "d_ivb_in": -0.019,
+   "se": 0.054,
+   "d_hb_arm_side_in": 0.06,
+   "d_ivb_by_family": {
+    "fastball": -0.05,
+    "cutter": -0.04,
+    "breaking": 0.05,
+    "offspeed": -0.03
+   }
+  },
+  "2014->2015": {
+   "pairs": 684,
+   "d_ivb_in": 0.152,
+   "se": 0.054,
+   "d_hb_arm_side_in": 0.091,
+   "d_ivb_by_family": {
+    "fastball": 0.03,
+    "cutter": -0.07,
+    "breaking": 0.46,
+    "offspeed": 0.18
+   }
+  },
+  "2015->2016": {
+   "pairs": 685,
+   "d_ivb_in": 0.047,
+   "se": 0.051,
+   "d_hb_arm_side_in": 0.004,
+   "d_ivb_by_family": {
+    "fastball": 0.02,
+    "cutter": 0.11,
+    "breaking": 0.12,
+    "offspeed": 0.01
+   }
+  }
+ }
+}

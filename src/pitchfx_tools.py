@@ -54,7 +54,7 @@ def release_at(y, y0, x0, z0, vx0, vy0, vz0, ax, ay, az):
     return x0 + vx0 * t + 0.5 * ax * t * t, z0 + vz0 * t + 0.5 * az * t * t, speed
 
 
-def load_season(season, root=ROOT, types=True):
+def load_season(season, root=ROOT, types=True, season_shift=True):
     """Season file joined to its Savant companion, with these columns on Savant's convention:
 
     pitch_type               rebuilt pitch type (see src/pitchfx_types.py) when types=True and
@@ -97,10 +97,10 @@ def load_season(season, root=ROOT, types=True):
         df["pitch_type"] = new.where(new.notna(), df.pitch_type)
         df["pitch_type_basis"] = df.pitch_type_basis.astype(object).fillna("kept")
         df = df.drop(columns=["pitch_type_new"])
-    return add_park_adjusted(df, root)
+    return add_park_adjusted(df, root, season_shift)
 
 
-def add_park_adjusted(df, root=ROOT):
+def add_park_adjusted(df, root=ROOT, season_shift=True):
     """Add park-adjusted columns (ft), as the pitch would read in a league-average park:
 
     pfx_x_adj, pfx_z_adj                    movement
@@ -109,6 +109,10 @@ def add_park_adjusted(df, root=ROOT):
     Uses data/pitchfx/park_adjust.csv (built by src/pitchfx_park.py): a per-game camera
     offset, plus a per-park-season scale for movement. Pitches from games with no entry
     are left as is.
+
+    With season_shift, vertical movement for 2008-2010 is also moved onto the 2011-16 tracking
+    scale (data/pitchfx/season_shift.csv, built by src/pitchfx_season_shift.py): the whole
+    league read 1.3-1.7 in higher in 2008-09 and 0.3 in higher in 2010.
     """
     path = Path(root) / "park_adjust.csv"
     if not path.exists():
@@ -121,6 +125,10 @@ def add_park_adjusted(df, root=ROOT):
     oz, ox = df.offset_z_in.fillna(0.0) / 12.0, df.offset_x_in.fillna(0.0) / 12.0
     df["pfx_z_adj"] = ((df.pfx_z - oz) / sz).astype("float32")
     df["pfx_x_adj"] = ((df.pfx_x - ox) / sx).astype("float32")
+    shift = Path(root) / "season_shift.csv"
+    if season_shift and shift.exists() and "season" in df.columns:
+        add = df.season.map(pd.read_csv(shift).set_index("season").ivb_add_in).fillna(0.0)
+        df["pfx_z_adj"] = (df.pfx_z_adj + add / 12.0).astype("float32")
     if "offset_rel_z_in" in df.columns and "release_pos_z" in df.columns:
         df["release_pos_z_adj"] = (df.release_pos_z - df.offset_rel_z_in.fillna(0.0) / 12.0).astype("float32")
         df["release_pos_x_adj"] = (df.release_pos_x - df.offset_rel_x_in.fillna(0.0) / 12.0).astype("float32")

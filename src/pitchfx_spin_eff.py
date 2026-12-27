@@ -15,7 +15,7 @@ data/pitchfx/spin.csv:
 Movement is the season-mean Magnus acceleration from the nine-parameter fit (gravity and drag
 removed), park-adjusted in both eras: Savant's active spin does not drop at Coors, raw movement does.
 Old seasons are also put on the 2011-16 tracking scale first (see season_shift: the same pitchers'
-fastballs read about 1.5 ft/s^2 more vertical in 2008-09 than from 2011 on).
+fastballs read about 1.5 ft/s^2 more vertical in 2008-09 than from 2011 on). Vertical only.
 
 Run from the repo root (about 4 minutes):
 
@@ -75,7 +75,8 @@ def feats(d, spin=None):
 
 def hgb():
     from sklearn.ensemble import HistGradientBoostingRegressor
-    return HistGradientBoostingRegressor(max_iter=350, learning_rate=0.04, max_depth=4, min_samples_leaf=20, l2_regularization=1.0)
+    return HistGradientBoostingRegressor(max_iter=350, learning_rate=0.04, max_depth=4, min_samples_leaf=20, l2_regularization=1.0,
+                                         early_stopping=False, random_state=0)    # same answer on every run
 
 
 # ---------------------------------------------------------------- 2023+ training table
@@ -147,7 +148,7 @@ def old_table():
     pa = pd.read_csv(ROOT / "park_adjust.csv")[["game_pk", "scale_z", "offset_z_in", "scale_x", "offset_x_in"]]
     rows = []
     for y in range(2008, 2017):
-        d = T.load_season(y, ROOT)
+        d = T.load_season(y, ROOT, season_shift=False)     # movement here comes from the trajectory fit; the shift is measured below in the same units
         tot = d.groupby("pitcher_id").size()
         d = d[d.pitch_type.isin(FB) & d.ax.notna() & d.pfx_x.notna()].merge(pa, on="game_pk", how="left")
         mx, mz, v = magnus(*[d[c].values for c in ("vx0", "vy0", "vz0", "ax", "ay", "az")])
@@ -166,7 +167,9 @@ def old_table():
 def season_shift(g, ref_from=2011):
     """League-wide tracking shift by season, from the same pitcher's fastball in consecutive seasons (300+ pitches each).
 
-    Returns the amount to add to each season's mean mx / mz to put it on the 2011-16 scale.
+    Returns the amount to add to each season's mean mz to put it on the 2011-16 scale. Only the vertical
+    is moved: across all pitch types the horizontal change is small and not consistent (see
+    pitchfx_season_shift.py, which does the same job in inches for the displayed movement).
     """
     x = g[g.n >= 300]; d = {}
     for y in range(2008, 2016):
@@ -175,7 +178,7 @@ def season_shift(g, ref_from=2011):
     base = np.mean([d[y][:2] for y in range(ref_from, 2016)], axis=0)      # ordinary year-to-year change (ageing)
     add, cx, cz = {}, 0.0, 0.0
     for y in range(ref_from - 1, 2007, -1):
-        cx += d[y][0] - base[0]; cz += d[y][1] - base[1]; add[y] = (round(cx, 3), round(cz, 3))
+        cz += d[y][1] - base[1]; add[y] = (0.0, round(cz, 3))
     return add, {str(y): {"d_horizontal": round(v[0], 3), "d_vertical": round(v[1], 3), "pairs": v[2]} for y, v in d.items()}
 
 

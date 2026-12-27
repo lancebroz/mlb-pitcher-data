@@ -1,30 +1,30 @@
 {
  "rows": 20058,
  "basis_counts": {
-  "estimated": 8562,
-  "later_season": 6773,
+  "estimated": 8554,
+  "later_season": 6781,
   "measured": 4648,
   "none": 75
  },
  "pitch_share_2008_2014": {
-  "estimated": 0.429,
-  "later_season": 0.569,
+  "estimated": 0.428,
+  "later_season": 0.57,
   "none": 0.002
  },
  "pitch_share_by_season": {
   "2008": {
-   "estimated": 0.704,
-   "later_season": 0.291,
+   "estimated": 0.701,
+   "later_season": 0.295,
    "none": 0.005
   },
   "2009": {
-   "estimated": 0.628,
-   "later_season": 0.367,
+   "estimated": 0.627,
+   "later_season": 0.368,
    "none": 0.005
   },
   "2010": {
-   "estimated": 0.54,
-   "later_season": 0.46,
+   "estimated": 0.538,
+   "later_season": 0.461,
    "none": 0.001
   },
   "2011": {

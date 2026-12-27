@@ -104,7 +104,7 @@ def modern(root):
 
 def old(season):
     """One PITCHf/x season with park-adjusted movement and release point."""
-    d = T.load_season(season, ROOT, types=False)
+    d = T.load_season(season, ROOT, types=False, season_shift=False)   # the stored types were built before season_shift.csv existed; set True to rebuild on the shifted scale
     fit = [d[c].values for c in ("release_y", "vx0", "vy0", "vz0", "ax", "ay", "az")]
     out = _frame(season, d.game_pk.values, d.pitcher_id.values, d.pitcher_name.values, d.pitcher_hand.values,
                  d.batter_hand.values, fit, (d.release_x.values, d.release_z.values), d.pfx_x_adj.values,
