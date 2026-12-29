@@ -112,7 +112,9 @@ def add_park_adjusted(df, root=ROOT, season_shift=True):
 
     With season_shift, vertical movement for 2008-2010 is also moved onto the 2011-16 tracking
     scale (data/pitchfx/season_shift.csv, built by src/pitchfx_season_shift.py): the whole
-    league read 1.3-1.7 in higher in 2008-09 and 0.3 in higher in 2010.
+    league read 1.3-1.7 in higher in 2008-09 and 0.3 in higher in 2010. And the league-wide
+    sideways offset is removed from horizontal movement in every season (0.5-0.7 in toward the
+    first-base side in 2008-10, 1.3-1.5 in from 2011), which makes the two hands mirror images.
     """
     path = Path(root) / "park_adjust.csv"
     if not path.exists():
@@ -127,8 +129,10 @@ def add_park_adjusted(df, root=ROOT, season_shift=True):
     df["pfx_x_adj"] = ((df.pfx_x - ox) / sx).astype("float32")
     shift = Path(root) / "season_shift.csv"
     if season_shift and shift.exists() and "season" in df.columns:
-        add = df.season.map(pd.read_csv(shift).set_index("season").ivb_add_in).fillna(0.0)
-        df["pfx_z_adj"] = (df.pfx_z_adj + add / 12.0).astype("float32")
+        sh = pd.read_csv(shift).set_index("season")
+        df["pfx_z_adj"] = (df.pfx_z_adj + df.season.map(sh.ivb_add_in).fillna(0.0) / 12.0).astype("float32")
+        if "hb_add_in" in sh.columns:      # league-wide sideways offset: catcher's view, same sign for both hands
+            df["pfx_x_adj"] = (df.pfx_x_adj + df.season.map(sh.hb_add_in).fillna(0.0) / 12.0).astype("float32")
     if "offset_rel_z_in" in df.columns and "release_pos_z" in df.columns:
         df["release_pos_z_adj"] = (df.release_pos_z - df.offset_rel_z_in.fillna(0.0) / 12.0).astype("float32")
         df["release_pos_x_adj"] = (df.release_pos_x - df.offset_rel_x_in.fillna(0.0) / 12.0).astype("float32")

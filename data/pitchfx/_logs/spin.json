@@ -1,50 +1,50 @@
 {
- "rows": 20104,
+ "rows": 20112,
  "basis_counts": {
-  "estimated": 8586,
-  "later_season": 6797,
-  "measured": 4648,
-  "none": 73
+  "estimated": 8594,
+  "later_season": 6773,
+  "measured": 4669,
+  "none": 76
  },
  "pitch_share_2008_2014": {
-  "estimated": 0.428,
-  "later_season": 0.57,
+  "estimated": 0.429,
+  "later_season": 0.568,
   "none": 0.002
  },
  "pitch_share_by_season": {
   "2008": {
-   "estimated": 0.702,
-   "later_season": 0.295,
-   "none": 0.003
+   "estimated": 0.708,
+   "later_season": 0.29,
+   "none": 0.002
   },
   "2009": {
-   "estimated": 0.626,
-   "later_season": 0.371,
+   "estimated": 0.627,
+   "later_season": 0.37,
    "none": 0.003
   },
   "2010": {
-   "estimated": 0.54,
-   "later_season": 0.46,
-   "none": 0.001
+   "estimated": 0.544,
+   "later_season": 0.456,
+   "none": 0.0
   },
   "2011": {
-   "estimated": 0.442,
+   "estimated": 0.441,
    "later_season": 0.556,
-   "none": 0.002
+   "none": 0.003
   },
   "2012": {
-   "estimated": 0.342,
-   "later_season": 0.656,
+   "estimated": 0.341,
+   "later_season": 0.657,
    "none": 0.002
   },
   "2013": {
-   "estimated": 0.232,
-   "later_season": 0.768,
-   "none": 0.001
+   "estimated": 0.231,
+   "later_season": 0.766,
+   "none": 0.003
   },
   "2014": {
-   "estimated": 0.118,
-   "later_season": 0.881,
+   "estimated": 0.119,
+   "later_season": 0.88,
    "none": 0.001
   },
   "2015": {
@@ -62,109 +62,105 @@
  "model_check_pitcher_held_out": {
   "CH": {
    "groups": 688,
-   "model_rmse": 199.8,
-   "league_avg_rmse": 258.9,
-   "movement_spin_rmse": 274.3,
-   "mean_measured": 1730,
-   "mean_movement_spin": 1682
+   "model_rmse": 186.8,
+   "league_avg_rmse": 263.3,
+   "movement_spin_rmse": 285.8,
+   "mean_measured": 1731,
+   "mean_movement_spin": 1679
   },
   "CU": {
-   "groups": 498,
-   "model_rmse": 251.7,
-   "league_avg_rmse": 284.2,
-   "movement_spin_rmse": 1183.7,
-   "mean_measured": 2448,
-   "mean_movement_spin": 1327
+   "groups": 504,
+   "model_rmse": 240.6,
+   "league_avg_rmse": 281.2,
+   "movement_spin_rmse": 1190.5,
+   "mean_measured": 2450,
+   "mean_movement_spin": 1323
   },
   "FC": {
-   "groups": 316,
-   "model_rmse": 167.5,
-   "league_avg_rmse": 185.3,
-   "movement_spin_rmse": 1261.9,
+   "groups": 309,
+   "model_rmse": 155.1,
+   "league_avg_rmse": 167.4,
+   "movement_spin_rmse": 1260.6,
    "mean_measured": 2306,
-   "mean_movement_spin": 1093
+   "mean_movement_spin": 1091
   },
   "FF": {
-   "groups": 1112,
-   "model_rmse": 133.8,
-   "league_avg_rmse": 139.1,
-   "movement_spin_rmse": 315.7,
-   "mean_measured": 2246,
-   "mean_movement_spin": 2107
+   "groups": 1105,
+   "model_rmse": 132.8,
+   "league_avg_rmse": 139.2,
+   "movement_spin_rmse": 323.3,
+   "mean_measured": 2249,
+   "mean_movement_spin": 2106
   },
   "FS": {
-   "groups": 61,
-   "model_rmse": 207.5,
-   "league_avg_rmse": 254.2,
-   "movement_spin_rmse": 248.5,
-   "mean_measured": 1527,
-   "mean_movement_spin": 1432
+   "groups": 62,
+   "model_rmse": 213.7,
+   "league_avg_rmse": 259.7,
+   "movement_spin_rmse": 301.7,
+   "mean_measured": 1541,
+   "mean_movement_spin": 1418
   },
   "KC": {
    "groups": 93,
-   "model_rmse": 231.4,
-   "league_avg_rmse": 249.0,
-   "movement_spin_rmse": 1037.6,
+   "model_rmse": 206.8,
+   "league_avg_rmse": 249.9,
+   "movement_spin_rmse": 1039.0,
    "mean_measured": 2389,
-   "mean_movement_spin": 1401
+   "mean_movement_spin": 1400
   },
   "SI": {
-   "groups": 672,
-   "model_rmse": 138.2,
-   "league_avg_rmse": 136.1,
-   "movement_spin_rmse": 287.2,
-   "mean_measured": 2129,
-   "mean_movement_spin": 2067
+   "groups": 686,
+   "model_rmse": 138.7,
+   "league_avg_rmse": 136.2,
+   "movement_spin_rmse": 283.0,
+   "mean_measured": 2130,
+   "mean_movement_spin": 2069
   },
   "SL": {
-   "groups": 686,
-   "model_rmse": 187.7,
-   "league_avg_rmse": 215.6,
-   "movement_spin_rmse": 1641.8,
+   "groups": 693,
+   "model_rmse": 183.6,
+   "league_avg_rmse": 218.2,
+   "movement_spin_rmse": 1638.3,
    "mean_measured": 2341,
-   "mean_movement_spin": 720
+   "mean_movement_spin": 723
   },
   "ST": {
-   "groups": 125,
-   "model_rmse": 245.3,
-   "league_avg_rmse": 244.1,
-   "movement_spin_rmse": 1234.2,
-   "mean_measured": 2520,
-   "mean_movement_spin": 1327
+   "groups": 109,
+   "model_rmse": 247.0,
+   "league_avg_rmse": 247.7,
+   "movement_spin_rmse": 1242.9,
+   "mean_measured": 2536,
+   "mean_movement_spin": 1335
   }
  },
  "same_pitch_2015_vs_2016": {
   "CH": {
-   "pairs": 233,
-   "rmse": 105.9
+   "pairs": 232,
+   "rmse": 114.3
   },
   "CU": {
-   "pairs": 165,
-   "rmse": 102.0
+   "pairs": 166,
+   "rmse": 94.1
   },
   "FC": {
-   "pairs": 89,
-   "rmse": 64.0
+   "pairs": 92,
+   "rmse": 66.7
   },
   "FF": {
-   "pairs": 385,
-   "rmse": 56.9
+   "pairs": 384,
+   "rmse": 56.8
   },
   "KC": {
    "pairs": 38,
-   "rmse": 81.4
+   "rmse": 79.7
   },
   "SI": {
-   "pairs": 203,
-   "rmse": 55.7
+   "pairs": 209,
+   "rmse": 59.6
   },
   "SL": {
    "pairs": 211,
-   "rmse": 81.8
-  },
-  "ST": {
-   "pairs": 33,
-   "rmse": 83.3
+   "rmse": 83.9
   }
  }
 }

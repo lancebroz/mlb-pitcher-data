@@ -13,7 +13,7 @@ and postseason (`game_type`: R, F, D, L, W).
 | `spin.csv` | a Statcast-scale spin rate per pitcher-season-pitch, see below | `src/pitchfx_spin.py` |
 | `spin_efficiency.csv` | estimated active spin % for every fastball (FF, SI, FC) with 100+ pitches, see below | `src/pitchfx_spin_eff.py` |
 | `ref/savant_active_spin.csv` | Savant active spin, 2025-26 fastballs: the training target for the estimate | from the Command Center's `overviewData.js` |
-| `season_shift.csv` | inches added to park-adjusted vertical movement to put 2008-10 on the 2011-16 tracking scale, see below | `src/pitchfx_season_shift.py` |
+| `season_shift.csv` | league-wide corrections by season: inches added to park-adjusted vertical movement (2008-10) and to horizontal movement (every season), see below | `src/pitchfx_season_shift.py` |
 | `ESTIMATES.md` | one-page plain-language summary of every estimated number; the Throwback tab links to it | by hand |
 | `season_lines.csv` | official season pitching lines (ERA, IP, BF, SO, BB, HBP, HR, team) from the Stats API | `src/fetch_pitchfx_lines.py` (workflow: Fetch PITCHf/x-era Season Lines) |
 | `throwback/` | static files behind the Command Center's Throwback tab, see below | `src/pitchfx_throwback.py` |
@@ -198,9 +198,48 @@ to about 0.2 in.
 `load_season()` adds it to `pfx_z_adj` (pass `season_shift=False` for the park adjustment alone).
 `pfx_z` (published) is untouched. Pitch types for 2008-10 were re-run on the shifted scale
 (Dec 27, 2026): 3-6% of pitches changed name, mostly a second fastball separating from the
-four-seamer, and the league fastball mix is now steady across all nine seasons (four-seam
-37-39%, sinker 18-21%; 2008-09 had read 41% and 18%). Measuring the shift again on the new types
-gives -1.68 / -1.39 / -0.33; the file keeps the original values.
+four-seamer, and the league fastball mix is now steady across all nine seasons. Measuring the
+shift again on the new types gives -1.68 / -1.39 / -0.33; the file keeps the original values.
+
+### Sideways offset (every season)
+
+The same script measures a second league-wide error, this one between hands. Right- and
+left-handers' pitches are mirror images on average: on 2023-26 tracking the midpoint of the two
+hands' mean horizontal movement (catcher's view) is 0.0-0.2 in for every pitch type but the curve
+(0.4). In PITCHf/x that midpoint, less the modern one, is:
+
+| Season | FF | SI | FC | SL | CU | CH | Removed (`hb_add_in`) |
+|---|---|---|---|---|---|---|---|
+| 2008 | 0.62 | 0.32 | -0.13 | 0.31 | 0.83 | 1.04 | -0.57 |
+| 2009 | 0.33 | 0.43 | -0.08 | 0.51 | 0.40 | 0.97 | -0.47 |
+| 2010 | 0.55 | 0.76 | -0.05 | 0.59 | 0.96 | 0.90 | -0.66 |
+| 2011 | 1.14 | 1.35 | 1.09 | 1.33 | 1.32 | 1.79 | -1.32 |
+| 2012 | 0.92 | 1.49 | 1.12 | 1.48 | 1.86 | 1.56 | -1.33 |
+| 2013 | 1.45 | 1.39 | 1.40 | 1.20 | 1.12 | 1.94 | -1.45 |
+| 2014 | 1.31 | 1.22 | 1.48 | 1.02 | 1.33 | 1.88 | -1.34 |
+| 2015 | 1.13 | 1.11 | 1.33 | 1.19 | 1.98 | 1.71 | -1.30 |
+| 2016 | 1.51 | 1.17 | 1.60 | 1.34 | 1.43 | 1.80 | -1.48 |
+
+So all movement sat toward the first-base side: right-handers showed less arm-side run than they
+had and left-handers more. It is additive (fastballs and curves move the same way), and it is in
+the published values too. `load_season()` adds `hb_add_in` to `pfx_x_adj` for both hands;
+`pfx_x` is untouched.
+
+How sure: the pitch-type midpoints depend a little on where the type boundaries fall. Measured
+again after re-running pitch types on corrected movement they are about 0.1 in larger (0.2 in
+2016). A type-free version (each pitcher's FF + SI pooled, MLBAM tags) gives about 0.3 in less
+(0.0-0.3 in 2008-10, 0.85-1.2 in 2011-15, 1.5 in 2016), but pooled midpoints wander by 0.15 in
+from year to year on modern data because pitch mix differs by hand. Treat the size as good to
+about 0.3 in.
+
+Pitch types for all nine seasons were re-run on the corrected movement (Dec 28, 2026): 3-5% of
+pitches changed name per season, mostly FF to SI for right-handers; agreement with MLBAM's tags
+moved by less than half a point either way.
+
+`pitchfx_spin_eff.py` does not use `pfx_x_adj`; it measures and removes the same offset itself, in
+ft/s^2 on the trajectory-fit acceleration, and also evens out a vertical difference between
+hands on fastballs (right-handers about 1 ft/s^2 lower in 2011-14) that is not a clean offset
+across pitch types and is not applied to displayed movement.
 
 ## Spin rate
 
@@ -261,8 +300,7 @@ Two adjustments matter:
   (in inches of Savant-convention movement: about 0.6, then 1.4). Right-handers' fastballs also
   read about 1 ft/s^2 lower than left-handers' in 2011-14. Both are removed here, per season.
   Without this, left-handed four-seamers averaged 92.5 against 87.6 for right-handers; Savant's
-  2025-26 values are 91.1 and 90.0. **Displayed movement (`pfx_x_adj`, the Throwback Break plot)
-  does not have the sideways offset removed.**
+  2025-26 values are 91.1 and 90.0. Displayed movement has the sideways offset removed separately (see "Sideways offset").
 
 Checks on the real seasons: league four-seam mean 91.1-91.3 in 2015-16 (Savant 2025-26: 90.3), 88.0
 in 2008; by hand, four-seam 90.4 left / 89.6 right, sinker 86.8 / 84.7, cutter 44.5 / 49.2 (Savant

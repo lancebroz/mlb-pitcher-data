@@ -502,13 +502,13 @@ def summarise(pid, hand, rows, pools, usage, conf, rel, relpool, res, respool, p
 
 # ---------------------------------------------------------------- build
 
-def pack(me, types, park, shift=0.0):
+def pack(me, types, park, shift=0.0, xshift=0.0):
     tix = {t: i for i, t in enumerate(types)}
     games = []
     for gpk, g in me.groupby("game_pk", sort=False):
         p = park.get(gpk, (1.0, 0.0, 1.0, 0.0))
-        # shown ivb = (published - offset) / scale + season shift, so published = ivb * scale + (offset - shift * scale)
-        games.append([g.game_date.iloc[0][5:], int(len(g)), round(p[0], 4), round(p[1], 2), round(p[2], 4), round(p[3] - shift * p[2], 2)])
+        # shown value = (published - offset) / scale + season shift, so published = shown * scale + (offset - shift * scale), on both axes
+        games.append([g.game_date.iloc[0][5:], int(len(g)), round(p[0], 4), round(p[1] - xshift * p[0], 2), round(p[2], 4), round(p[3] - shift * p[2], 2)])
     flags = (me.swing * 1 + me.whiff * 2 + me.cstr * 4 + me.inzone * 8 + me.inplay * 16 + me.ball * 32 + me.gb * 64 + me.fb * 128
              + me.hbp * 256 + me.ooz * 512 + me.ab * 1024).astype(int).values
     count = ((me.batter_hand == "L").astype(int) * 12 + me.balls.clip(0, 3).astype(int) * 3 + me.strikes.clip(0, 2).astype(int)).values
@@ -560,7 +560,9 @@ def build(season, write_pitches=True):
     park = pd.read_csv(ROOT / "park_adjust.csv")
     park = {r.game_pk: (r.scale_x, r.offset_x_in, r.scale_z, r.offset_z_in) for r in park[park.season == season].itertuples()}
     sh = ROOT / "season_shift.csv"
-    shift = float(pd.read_csv(sh).set_index("season").ivb_add_in.get(season, 0.0)) if sh.exists() else 0.0
+    sht = pd.read_csv(sh).set_index("season") if sh.exists() else None
+    shift = float(sht.ivb_add_in.get(season, 0.0)) if sht is not None else 0.0
+    xshift = float(sht.hb_add_in.get(season, 0.0)) if sht is not None and "hb_add_in" in sht.columns else 0.0
     eff = pd.read_csv(ROOT / "spin_efficiency.csv") if (ROOT / "spin_efficiency.csv").exists() else None
     eff_by = {}
     if eff is not None:
@@ -620,8 +622,9 @@ def build(season, write_pitches=True):
             "types": [{"type": t, "name": NAMES.get(t, t), "usage": round(usage[t], 2), "spin": spin_by.get(pid, {}).get(t), "eff": eff_by.get(pid, {}).get(t)} for t in types],
             "summary": []}
         if write_pitches:
-            (OUT / str(season) / "p" / f"{int(pid)}.json").write_text(json.dumps(pack(me, types, park, shift), separators=(",", ":")))
+            (OUT / str(season) / "p" / f"{int(pid)}.json").write_text(json.dumps(pack(me, types, park, shift, xshift), separators=(",", ":")))
     consts["ivbShift"] = shift                          # inches added to vertical movement to put this season on the 2011-16 scale
+    consts["hbShift"] = -xshift                         # inches of league-wide sideways offset removed (it sat toward the first-base side)
     league = {"season": season, "consts": consts, "hands": hands, "players": players}
     print(f"{season}: {len(players)} pitchers ({time.time() - t0:.0f}s)", flush=True)
     return league, pending, pools, splits
