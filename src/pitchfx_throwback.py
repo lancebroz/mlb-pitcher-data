@@ -627,7 +627,49 @@ def build(season, write_pitches=True):
     consts["hbShift"] = -xshift                         # inches of league-wide sideways offset removed (it sat toward the first-base side)
     league = {"season": season, "consts": consts, "hands": hands, "players": players}
     print(f"{season}: {len(players)} pitchers ({time.time() - t0:.0f}s)", flush=True)
-    return league, pending, pools, splits
+    return league, pending, pools, splits, rv_cells(v)
+
+
+# ---------------------------------------------------------------- league run value by location ("Vs League" Success view)
+RVB = dict(x0=-2.0, z0=0.5, d=0.125, nx=32, nz=32)          # same grid as the modern tab's table (frontend overviewRvBase.js)
+RVB_MIN, RVB_WINDOW = 2500, 1                               # pitches a key needs across the window; seasons either side that are pooled
+
+
+def rv_cells(v):
+    """Per pitch type x pitcher hand x batter side: run-value sums and pitch counts by location cell, for one season."""
+    v = v[v.plate_x.notna() & v.plate_z.notna() & v.rv.notna()]
+    xi = np.clip(np.floor((v.plate_x.values - RVB["x0"]) / RVB["d"]), 0, RVB["nx"] - 1).astype(int)
+    zi = np.clip(np.floor((v.plate_z.values - RVB["z0"]) / RVB["d"]), 0, RVB["nz"] - 1).astype(int)
+    out = {}
+    for key, ix in v.assign(_i=np.arange(len(v))).groupby(["pitch_type", "pitcher_hand", "batter_hand"])._i:
+        sm = np.zeros((RVB["nz"], RVB["nx"])); ct = np.zeros_like(sm)
+        np.add.at(sm, (zi[ix.values], xi[ix.values]), v.rv.values[ix.values]); np.add.at(ct, (zi[ix.values], xi[ix.values]), 1)
+        out["|".join(key)] = (sm, ct)
+    return out
+
+
+def write_rvbase(season, cells):
+    """League-average run value (batter-positive, runs x 1000) by location for the season's Success maps.
+
+    The modern table averages expected run value cell by cell. These seasons only have actual results, which are
+    too noisy for that (held-out tests: a smooth surface predicts better than any cell average, for every pitch),
+    so each table is a Gaussian-smoothed surface of the deviation from the key's mean, pooled over the season and
+    its neighbours, added to the season's own mean for that pitch type and matchup. Smoothing is wider for rarer keys.
+    """
+    from scipy.ndimage import gaussian_filter
+    win = [y for y in range(season - RVB_WINDOW, season + RVB_WINDOW + 1) if y in cells]
+    t = {}
+    for key, (sm0, ct0) in cells[season].items():
+        sm = sum(cells[y][key][0] for y in win if key in cells[y]); ct = sum(cells[y][key][1] for y in win if key in cells[y])
+        n = ct.sum()
+        if n < RVB_MIN or ct0.sum() < 200:
+            continue
+        sig = 1.0 if n >= 150000 else 1.3 if n >= 60000 else 1.7 if n >= 20000 else 2.4      # cells of 1.5 in
+        dev = sm - (sm.sum() / n) * ct
+        surf = gaussian_filter(dev, sig, mode="nearest") / (gaussian_filter(ct, sig, mode="nearest") + 25 / (2 * np.pi * sig * sig))
+        t[key] = [int(round(x * 1000)) for x in (sm0.sum() / ct0.sum() + surf).flatten()]
+    (OUT / str(season) / "rvbase.json").write_text(json.dumps({"v": 1, **RVB, "seasons": win, "t": t}, separators=(",", ":")))
+    return len(t)
 
 
 def finish(league, pending, pools, pooled):
@@ -681,8 +723,10 @@ def main():
     a = ap.parse_args()
     built = [build(season, write_pitches=not a.no_pitches and (a.pitches_for is None or season in a.pitches_for)) for season in a.seasons or SEASONS]
     pooled = split_pools(pd.concat([b[3] for b in built], ignore_index=True))
-    for league, pending, pools, _ in built:
+    cells = {b[0]["season"]: b[4] for b in built}
+    for league, pending, pools, _, _ in built:
         finish(league, pending, pools, pooled)
+        print(f"{league['season']}: rvbase.json with {write_rvbase(league['season'], cells)} tables", flush=True)
     write_index()
 
 

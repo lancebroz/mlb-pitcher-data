@@ -321,6 +321,7 @@ Rebuild: `python src/pitchfx_spin_eff.py --modern-root data/raw` (under a minute
 | `index.json` | every pitcher with a page, and his seasons (`[season, team, tracked pitches]`) |
 | `{season}/league.json` | league references for both pitcher hands (release, results percentiles, rates and run value by pitch × batter side × count, velocity and spin pools) and one record per pitcher: official line, pitch list, release-model inputs, three-line summary |
 | `{season}/p/{id}.json` | his typed, tracked regular-season pitches, packed |
+| `{season}/rvbase.json` | league-average run value by location for the Success map's "Vs League" view, fetched when that view is first opened |
 
 A pitcher-season gets a page with 100+ tracked, typed pitches (5,462 pages, 1,624 pitchers).
 
@@ -331,6 +332,19 @@ flags (`f`) and for plate x/z, movement, velocity, movement-based spin and run v
 across a fixed range (4095 = missing). Movement is park-adjusted; `g` lists each game with its
 camera offset and park scale so the published value can be rebuilt. `decodePitches()` in
 `pitcher-live-hub/frontend/src/throwbackView.js` is the reader.
+
+`rvbase.json`: for each pitch type × pitcher hand × batter side with 2,500+ pitches across the
+season and its two neighbours, the league's average run value per pitch (runs × 1,000,
+batter-positive) in 32 × 32 cells of 1.5 in (`plate_x` from -2 ft, catcher's view; `plate_z` from
+0.5 ft; row-major from the bottom), the same grid as the modern tab's table. The modern table
+averages expected run value cell by cell. These seasons have only actual results, which are too
+noisy for that: in a held-out test a smoothed surface predicted better than any cell average for
+every pitch type. So each table is the season's own mean for that pitch type and matchup plus a
+Gaussian-smoothed surface of the deviation from the mean, pooled over three seasons and smoothed
+more for rarer matchups (1.5 in for the commonest, 3.6 in for the rarest). 35-37 tables a season;
+99.8% of pitches have one. Check on 2013: across the league the average pitch misses the table by
+0.005 runs per cell, against 0.018 for the flat per-type baseline; pitches more than 1 ft off
+the centre of the plate read about 0.005 runs worse than the table says, for everyone.
 
 The three-line summary scores every fact about a pitcher against league norms for the same
 season, pitcher hand, pitch type and batter side (usage, two-strike usage, velocity, movement,
