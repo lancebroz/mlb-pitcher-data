@@ -586,11 +586,21 @@ def main():
     # Stamp the weekly refresh only when every day came back whole; otherwise the next run retries.
     last_full_refresh = today.strftime('%Y-%m-%d') if (full_refresh and refresh_complete) else last_full
 
-    # ── A postponed game stays on the schedule of its original date, so its pitches
-    # land in two daily files: the original date and the date it was played. Find the
-    # games that have a copy under their own official date; the stray copy is dropped
-    # from the monthly files and the aggregates below (never from the daily files, so
-    # no game can be lost).
+    # ── A postponed game stays on the schedule of its original date (and a suspended
+    # game is also listed on the date it resumed), so its pitches land in two daily
+    # files. Remove the stray copy from the daily files themselves. A copy is removed
+    # only when the same game also sits under its own official date, so no game can
+    # be lost. A re-fetched day brings its stray back; this pass takes it out again.
+    try:
+        from dedupe_raw import clean_daily
+        n_files, n_rows = clean_daily(daily_path)
+        if n_rows:
+            print(f"  [dedupe] Removed {n_rows} repeated pitches from {n_files} daily files")
+    except Exception as e:
+        print(f"  [dedupe] Daily clean-up skipped: {e}")
+
+    # Belt and braces for the monthly files and aggregates below: skip any stray copy
+    # the pass above could not remove.
     home_games = set()
     for daily_file in sorted(daily_path.glob('*.parquet')):
         try:

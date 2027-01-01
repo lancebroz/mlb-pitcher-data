@@ -79,6 +79,12 @@ def main():
         total_rows += len(day_rows)
         print(f"  {ds}: {len(game_ids)} games, {len(day_rows):,} pitches")
 
+    # A postponed or suspended game is listed under two dates; keep it only under its own.
+    from dedupe_raw import clean_daily
+    n_files, n_rows = clean_daily(daily_dir)
+    if n_rows:
+        print(f"Removed {n_rows:,} repeated pitches from {n_files} daily files")
+
     # Rebuild monthly files from dailies
     print("\nRebuilding monthly files...")
     by_month = {}
